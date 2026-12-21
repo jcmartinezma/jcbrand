@@ -4,13 +4,13 @@ description: >-
   Applies JC's personal brand (@jcmartinezma/jcbrand), installed as a direct
   GitHub dependency. Use it when creating or editing UI, CSS, SCSS, Tailwind,
   Next.js, Astro or React; when installing or updating the dependency; and when
-  auditing hardcoded colors, sizes or fonts. It does not copy styles/ or src/fonts/
-  into the target project.
+  auditing hardcoded colors, sizes or fonts. It does not copy styles/, src/fonts/,
+  src/components/ or src/icons/ into the target project.
 ---
 
 # jcbrand
 
-JC's brand (José Carlos Martínez). The target project **installs** it as a GitHub dependency (`@jcmartinezma/jcbrand`). Do not copy `styles/` or `src/fonts/` into its code.
+JC's brand (José Carlos Martínez). The target project **installs** it as a GitHub dependency (`@jcmartinezma/jcbrand`). Do not copy `styles/`, `src/fonts/`, `src/components/` or `src/icons/` into its code.
 
 Before writing styles, open:
 
@@ -29,6 +29,7 @@ npm install github:jcmartinezma/jcbrand#semver:^0.3.0
 
 - Always use `#semver:…` or `#v<version>`. Without `#`, npm installs `main`, which changes without a version. Check the latest tag in Releases to write the range.
 - Import in the global entry, in this order: fonts first, then tokens (use the recipe for the stack).
+- Components: `import { Button } from "@jcmartinezma/jcbrand/components/Button"` (same shape for Badge, LinkCard, LinkRow, Modal, Popover, Snackbar, SystemCard, Toggle). Icons: `@jcmartinezma/jcbrand/icons/<file>` and `@jcmartinezma/jcbrand/icons/social|stack/<file>`.
 - Dark theme is the default: do not set any attribute. Light is opt-in with `data-theme="light"` on `<html>`. Do not use `prefers-color-scheme`.
 - Update: `npm update @jcmartinezma/jcbrand` (within the range). For another version, change the range. Read the CHANGELOG: if it renamed or removed tokens, run the audit.
 
@@ -57,7 +58,7 @@ Families: `--text-face-display` and `--text-face-base` (Rethink Sans), `--text-f
 
 ## What not to do
 
-- Copy `styles/` or `src/fonts/` into the target repo.
+- Copy `styles/`, `src/fonts/`, `src/components/` or `src/icons/` into the target repo.
 - A generic UI: Inter, system-ui as the main family, link blue, shadows or radii from another system.
 - Accent (green) in large blocks or on every link: one emphasis per view. Prefer `--color-text-action-base-*`, `--color-text-feedback-*` or `--color-text-data-*`. In light, put strong neutral text on an accent surface instead of green text on the page background.
 - Text below WCAG AA 4.5:1, or border, icon and focus below 3:1.

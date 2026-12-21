@@ -14,7 +14,7 @@ npm install github:jcmartinezma/jcbrand#semver:^0.3.0
 
 The repo is public: no `.npmrc`, token or registry is needed. Always use `#semver:…` or `#v<version>`; without `#` it installs `main`, which has no version. If the project still has the old GitHub Packages `.npmrc`, uninstall the package, install with the command above and delete those lines.
 
-What gets installed lives in `node_modules/@jcmartinezma/jcbrand/` (`styles/` and `src/fonts/`). Do not edit it or copy its files: the next `npm install` overwrites it. Mixins and component CSS live in the target project.
+What gets installed lives in `node_modules/@jcmartinezma/jcbrand/` (`styles/`, `src/fonts/`, `src/components/` and `src/icons/`). Do not edit it or copy its files: the next `npm install` overwrites it.
 
 ### Import and base
 
@@ -23,6 +23,14 @@ Fonts first, tokens after, **once** in the global entry. In a CSS Module the bun
 ```js
 import '@jcmartinezma/jcbrand/fonts.css';
 import '@jcmartinezma/jcbrand/styles/css/tokens.css';
+import { Button } from '@jcmartinezma/jcbrand/components/Button';
+```
+
+Icons use the same package. One path segment for the root set, two for `social/` and `stack/`:
+
+```js
+import brand from '@jcmartinezma/jcbrand/icons/icon-brand.svg';
+import github from '@jcmartinezma/jcbrand/icons/social/icon-github.svg';
 ```
 
 ```css

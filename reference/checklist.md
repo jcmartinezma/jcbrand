@@ -2,7 +2,7 @@
 
 Check it in the target project. Never edit `node_modules/@jcmartinezma/jcbrand`. The detail for each item is in the [guide](guide.md).
 
-- [ ] The dependency is installed with `#semver:^<version>` or `#v<version>`, and `styles/` and `src/fonts/` have not been copied into the project code. There is no `.npmrc` or token for it.
+- [ ] The dependency is installed with `#semver:^<version>` or `#v<version>`, and `styles/`, `src/fonts/`, `src/components/` and `src/icons/` have not been copied into the project code. There is no `.npmrc` or token for it.
 - [ ] The global entry imports fonts and tokens (see [Import and base](guide.md#import-and-base)). There is no new `@font-face` and no Google Fonts.
 - [ ] The `body` uses the base from the guide.
 - [ ] Components only name semantic tokens: no hand-written hex, primitives or scale px values. The audit in `jcbrand-skill/SKILL.md` has been run outside `node_modules`, and every hardcoded value has a proposed token or is flagged because the value is not in the palette.

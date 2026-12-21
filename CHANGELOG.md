@@ -8,6 +8,7 @@ A change that only touches the skill or the README does not need a new version.
 
 ### Added
 
+- Package exports for Storybook components and icons: `@jcmartinezma/jcbrand/components/<Name>` and `@jcmartinezma/jcbrand/icons/…`. `files` now ships `src/components` and `src/icons` with the tokens and fonts. React 19 is a peer dependency.
 - Semantic illustration colors: `--color-illustration-backdrop`, `--color-illustration-fill(-subtle|-strong)`, `--color-illustration-highlight(-subtle)`, `--color-illustration-line(-subtle|-strong)`, `--color-illustration-text(-subtle|-accent)`, with light overrides. Mapped to the Z-index What's new SVG primitives (`gray.800` / `gray.50` / `gray.300`, …).
 
 ### Changed

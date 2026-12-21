@@ -13,6 +13,8 @@ npm install github:jcmartinezma/jcbrand#semver:^0.3.0
 ```js
 import '@jcmartinezma/jcbrand/fonts.css';
 import '@jcmartinezma/jcbrand/styles/css/tokens.css';
+import { Button } from '@jcmartinezma/jcbrand/components/Button';
+import brand from '@jcmartinezma/jcbrand/icons/icon-brand.svg';
 ```
 
 ```css

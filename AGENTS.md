@@ -27,7 +27,7 @@ Design system for José Carlos Martínez ([jcmartinez.net](https://jcmartinez.ne
 | `pages/` + `.storybook/` | Storybook visual reference |
 | `jcbrand-skill/` | Agent skill for **consumer** projects |
 
-Published package name: `@jcmartinezma/jcbrand`. Consumers install from GitHub with a version pin (`#semver:…` or `#v…`). Only `styles/css/tokens.css` and `src/fonts/` ship in the package (`package.json` → `files`).
+Published package name: `@jcmartinezma/jcbrand`. Consumers install from GitHub with a version pin (`#semver:…` or `#v…`). The package ships `styles/css/tokens.css`, `src/fonts/`, `src/components/` and `src/icons/` (`package.json` → `files` and `exports`).
 
 ## Design-system reference
 
@@ -102,7 +102,7 @@ Done checklist: [`reference/checklist.md`](reference/checklist.md).
 
 **Location:** [`jcbrand-skill/SKILL.md`](jcbrand-skill/SKILL.md)
 
-That skill is for agents working in **target projects** that install `@jcmartinezma/jcbrand`. It covers install, imports, which tokens to use, what not to do, and how to audit hardcoded values. It does **not** tell the agent to copy `styles/` or `src/fonts/` into the target repo.
+That skill is for agents working in **target projects** that install `@jcmartinezma/jcbrand`. It covers install, imports, which tokens to use, what not to do, and how to audit hardcoded values. It does **not** tell the agent to copy `styles/`, `src/fonts/`, `src/components/` or `src/icons/` into the target repo.
 
 | Doc | Audience |
 |---|---|
@@ -116,7 +116,7 @@ The skill points agents at `reference/guide.md`, `reference/tokens.md`, `referen
 ## Do not
 
 - Hand-edit generated files under `styles/`.
-- Copy this package’s `styles/` or `src/fonts/` into a consumer codebase as a substitute for the dependency.
+- Copy this package’s `styles/`, `src/fonts/`, `src/components/` or `src/icons/` into a consumer codebase as a substitute for the dependency.
 - Change brand values in `node_modules` of a consumer project.
 - Ship generic UI defaults (Inter/system-ui as primary, generic link blue, foreign radii/shadows) in Storybook demos or docs examples.
 - Treat `AGENTS.md` as a substitute for the consumer skill — point consumer work at `jcbrand-skill/`.
