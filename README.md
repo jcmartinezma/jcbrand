@@ -1,5 +1,7 @@
 # jcbrand
 
+**0.3.3**
+
 Design system for the brand of José Carlos Martínez, [jcmartinez.net](https://jcmartinez.net). It includes **tokens** (a single CSS file generated from JSON with [Style Dictionary](https://styledictionary.com)), **fonts** (Rethink Sans and IBM Plex Mono) and a **Storybook** as a visual reference.
 
 ## Install
