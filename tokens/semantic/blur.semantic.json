@@ -1,13 +1,29 @@
 {
   "$schema": "../../schemas/dtcg-format.2025.10.json",
   "blur": {
-    "$description": "Semantic blur scale. Each token aliases a core blur step",
     "$type": "dimension",
-    "xs": { "$value": "{blur.100}" },
-    "sm": { "$value": "{blur.200}" },
-    "md": { "$value": "{blur.300}" },
-    "lg": { "$value": "{blur.400}" },
-    "xl": { "$value": "{blur.500}" },
-    "2xl": { "$value": "{blur.600}" }
+    "none": {
+      "$value": "{blur.0}"
+    },
+    "sm": {
+      "$value": "{blur.200}",
+      "$description": "8px"
+    },
+    "md": {
+      "$value": "{blur.300}",
+      "$description": "16px default backdrop"
+    },
+    "lg": {
+      "$value": "{blur.400}",
+      "$description": "24px"
+    },
+    "xl": {
+      "$value": "{blur.500}",
+      "$description": "40px"
+    },
+    "2xl": {
+      "$value": "{blur.600}",
+      "$description": "64px"
+    }
   }
 }

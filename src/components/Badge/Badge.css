@@ -1,0 +1,78 @@
+.badge {
+	--badge-bg: var(--color-bg-feedback-base-idle-subtle);
+	--badge-color: var(--color-text-feedback-base-idle-default);
+	--badge-border: var(--color-border-feedback-base-idle-subtle);
+	--badge-pad-y: var(--spacing-2xs);
+	--badge-pad-x: var(--spacing-xs);
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	padding: var(--badge-pad-y) var(--badge-pad-x);
+	border: var(--border-width-sm) solid var(--badge-border);
+	border-radius: var(--radius-sm);
+	background-color: var(--badge-bg);
+	color: var(--badge-color);
+	font: var(--typo-caption);
+	letter-spacing: var(--text-letterSpacing-sm);
+	white-space: nowrap;
+}
+
+.badge--small {
+	--badge-pad-y: 0;
+	--badge-pad-x: var(--spacing-2xs);
+}
+
+.badge--medium {
+	--badge-pad-y: var(--spacing-2xs);
+	--badge-pad-x: var(--spacing-xs);
+}
+
+.badge--neutral.badge--subtle {
+	--badge-bg: var(--color-bg-feedback-base-idle-subtle);
+	--badge-color: var(--color-text-feedback-base-idle-default);
+	--badge-border: var(--color-border-feedback-base-idle-subtle);
+}
+
+.badge--neutral.badge--solid {
+	--badge-bg: var(--color-bg-feedback-base-idle-default);
+	--badge-color: var(--color-text-neutral-base-idle-strong);
+	--badge-border: var(--color-border-feedback-base-idle-default);
+}
+
+.badge--info.badge--subtle {
+	--badge-bg: var(--color-bg-feedback-info-idle-subtle);
+	--badge-color: var(--color-text-feedback-info-idle-default);
+	--badge-border: var(--color-border-feedback-info-idle-subtle);
+}
+
+.badge--info.badge--solid {
+	--badge-bg: var(--color-bg-feedback-info-idle-default);
+	--badge-color: var(--color-text-neutral-base-idle-strong);
+	--badge-border: var(--color-border-feedback-info-idle-default);
+}
+
+.badge--success.badge--subtle {
+	--badge-bg: var(--color-bg-feedback-success-idle-subtle);
+	--badge-color: var(--color-text-feedback-success-idle-default);
+	--badge-border: var(--color-border-feedback-success-idle-subtle);
+}
+
+.badge--success.badge--solid {
+	--badge-bg: var(--color-bg-feedback-success-idle-default);
+	--badge-color: var(--color-text-neutral-base-idle-strong);
+	--badge-border: var(--color-border-feedback-success-idle-default);
+}
+
+.badge--danger.badge--subtle {
+	--badge-bg: var(--color-bg-feedback-error-idle-subtle);
+	--badge-color: var(--color-text-feedback-error-idle-default);
+	--badge-border: var(--color-border-feedback-error-idle-subtle);
+}
+
+.badge--danger.badge--solid {
+	--badge-bg: var(--color-bg-feedback-error-idle-default);
+	--badge-color: var(--color-text-neutral-base-idle-strong);
+	--badge-border: var(--color-border-feedback-error-idle-default);
+}

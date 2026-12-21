@@ -1,0 +1,223 @@
+.modal {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--spacing-md);
+}
+
+.modal__scrim {
+	position: absolute;
+	inset: 0;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	background: var(--color-bg-surface-overlay);
+	backdrop-filter: blur(var(--blur-md));
+	-webkit-backdrop-filter: blur(var(--blur-md));
+	cursor: pointer;
+}
+
+.modal__dialog {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	width: min(
+		100%,
+		calc(var(--spacing-5xl) + var(--spacing-xl) * 3 + var(--spacing-md))
+	);
+	max-height: min(100%, calc(100vh - var(--spacing-md) * 2));
+	overflow: auto;
+	background: var(--color-bg-surface-raised);
+	box-shadow: var(--shadow-lg);
+	color: var(--color-text-neutral-base-idle-strong);
+	outline: none;
+}
+
+.modal__dialog:focus-visible {
+	outline: var(--border-width-sm) solid var(--color-outline);
+	outline-offset: 0;
+}
+
+.modal__close {
+	position: absolute;
+	top: var(--spacing-md);
+	right: var(--spacing-md);
+	z-index: 2;
+}
+
+.modal__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	flex-shrink: 0;
+	aspect-ratio: 620 / 292;
+	object-fit: cover;
+	background: var(--color-illustration-backdrop);
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.modal__image > svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.modal__eyebrow {
+	margin: 0;
+	font: var(--typo-body);
+	letter-spacing: var(--text-letterSpacing-sm);
+	color: var(--color-text-neutral-base-idle-default);
+}
+
+.modal__title {
+	margin: 0;
+	font: var(--typo-heading-2);
+	color: var(--color-text-neutral-base-idle-strong);
+}
+
+.modal__description {
+	margin: 0;
+	font: var(--typo-body);
+	color: var(--color-text-neutral-base-idle-strong);
+}
+
+.modal__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-md);
+	font: var(--typo-body);
+	color: var(--color-text-neutral-base-idle-strong);
+}
+
+.modal__body > :first-child {
+	margin-block-start: 0;
+}
+
+.modal__body > :last-child {
+	margin-block-end: 0;
+}
+
+.modal__steps {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--spacing-xs);
+	margin: 0;
+	padding: var(--spacing-lg) 0 var(--spacing-sm);
+	list-style: none;
+	flex-shrink: 0;
+}
+
+.modal__step {
+	display: block;
+	width: 6px;
+	height: 6px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius-rounded);
+	background: var(--color-border-neutral-base-idle-default);
+	cursor: pointer;
+	transition:
+		width var(--transition-fast),
+		border-radius var(--transition-fast),
+		background-color var(--transition-fast);
+}
+
+.modal__step[aria-current="step"] {
+	width: 17px;
+	border-radius: var(--radius-sm);
+	background: var(--color-border-neutral-base-idle-strong);
+	cursor: default;
+}
+
+.modal__step:focus-visible {
+	outline: var(--border-width-sm) solid var(--color-outline);
+	outline-offset: 2px;
+}
+
+/* Feature (What's new): image → steps → content + actions start */
+.modal--feature .modal__panel {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--spacing-lg);
+	flex-shrink: 0;
+	padding: var(--spacing-md) var(--spacing-xl) var(--spacing-xl);
+}
+
+.modal--feature .modal__content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-xs);
+	align-items: flex-start;
+	width: 100%;
+}
+
+.modal--feature .modal__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-start;
+	gap: var(--spacing-sm);
+}
+
+/* Default: header → body → footer actions end */
+.modal--default .modal__header {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--spacing-xs);
+	flex-shrink: 0;
+	padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-md);
+}
+
+.modal--default .modal__main {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-md);
+	flex: 1 1 auto;
+	padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+.modal--default .modal__footer {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--spacing-lg);
+	flex-shrink: 0;
+	padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-xl);
+}
+
+.modal--default .modal__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--spacing-sm);
+}
+
+.modal--default .modal__steps {
+	padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.modal__scrim {
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+
+	.modal__step {
+		transition: none;
+	}
+
+	.modal__image,
+	.modal__image * {
+		animation: none !important;
+	}
+}

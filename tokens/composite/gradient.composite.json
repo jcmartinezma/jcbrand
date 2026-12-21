@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/dtcg-format.2025.10.json",
+  "gradient": {
+    "$description": "Linear gradients, top to bottom.",
+    "$type": "gradient",
+    "primary": {
+      "$value": [
+        {
+          "color": "{color.green.50}",
+          "position": 0
+        },
+        {
+          "color": "{color.green.700}",
+          "position": 1
+        }
+      ],
+      "$description": "Accent wash"
+    },
+    "secondary": {
+      "$value": [
+        {
+          "color": "{color.gray.50}",
+          "position": 0
+        },
+        {
+          "color": "{color.gray.200}",
+          "position": 1
+        }
+      ],
+      "$description": "Neutral wash"
+    },
+    "tertiary": {
+      "$value": [
+        {
+          "color": "{color.gray.950}",
+          "position": 0
+        },
+        {
+          "color": "{color.gray.900}",
+          "position": 1
+        }
+      ],
+      "$description": "Dark wash"
+    }
+  }
+}

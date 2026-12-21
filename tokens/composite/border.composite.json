@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/dtcg-format.2025.10.json",
+  "border": {
+    "default": {
+      "$type": "border",
+      "$description": "Default neutral outline",
+      "$value": {
+        "color": "{color.border.neutral.base.idle.subtle}",
+        "width": "{border.width.sm}",
+        "style": "solid"
+      }
+    },
+    "strong": {
+      "$type": "border",
+      "$description": "High-contrast neutral outline",
+      "$value": {
+        "color": "{color.border.neutral.base.idle.strong}",
+        "width": "{border.width.sm}",
+        "style": "solid"
+      }
+    }
+  }
+}

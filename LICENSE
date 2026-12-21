@@ -13,16 +13,16 @@ split below applies to their content.
 
 This part covers:
 
-  - The code and tooling: scripts/, sd.config.mjs, .storybook/, stories/,
-    .github/, package.json and package-lock.json.
-  - The documentation: README.md, SKILL.md, CHANGELOG.md, FONTS.md,
-    tokens/README.md, reference/checklist.md, and the "Integración" part of
+  - The code and tooling: scripts/, sd.config.mjs, .storybook/, pages/,
+    src/components/, .github/, package.json and package-lock.json.
+  - The documentation: README.md, AGENTS.md, jcbrand-skill/SKILL.md,
+    CHANGELOG.md, reference/checklist.md, and the "Integration" part of
     reference/guide.md (installation and recipes per stack).
   - The structure of the design system: the file layout of tokens/ and
-    dist/, the W3C DTCG format, the core / semantic / theme layers, the names
-    of the tokens and of the CSS custom properties, the alias relationships
-    between tokens, the light/dark theme mechanism, and the way the system is
-    built and published.
+    styles/, the W3C DTCG format, the core / semantic / theme / composite
+    layers, the names of the tokens and of the CSS custom properties, the
+    alias relationships between tokens, the light/dark theme mechanism, and
+    the way the system is built and published.
 
 You can reuse the skeleton as the base of your own design system, as long as
 you replace the brand values of part 2 with your own.
@@ -54,13 +54,13 @@ NOT covered by the MIT License above:
 
   - The names and marks "jcbrand", "JC", "José Carlos Martínez" and
     "jcmartinez.net", and any logo, icon or illustration, including
-    everything in assets/ now or in the future.
+    everything in src/icons/ now or in the future.
   - The values of the design tokens, which are what defines the look of the
     brand: the colors (the palette, in core and in both themes), the choice
     of typefaces, and the values of the type scale, spacing, radius, shadow,
-    motion, blur and opacity. They are in tokens/ and dist/, and are listed
+    motion, blur and opacity. They are in tokens/ and styles/, and are listed
     in reference/tokens.md.
-  - The brand guidelines: the "Reglas de marca" part of reference/guide.md
+  - The brand guidelines: the "Brand rules" part of reference/guide.md
     (palette, contrast, typography and use of the values).
 
 Copyright (c) 2026 José Carlos Martínez. All rights reserved.
@@ -82,7 +82,13 @@ To ask for permission, contact the author through https://jcmartinez.net.
 3. FONTS - SIL Open Font License 1.1
 ====================================
 
-The files in fonts/files/ (Rethink Sans and IBM Plex Mono) are NOT written by
-the author of this repository, and are not covered by parts 1 or 2. They keep
-their own license, the SIL Open Font License 1.1, whose texts are in
-fonts/licenses/. "Plex" is a Reserved Font Name of IBM.
+The files in src/fonts/files/ (Rethink Sans and IBM Plex Mono) are NOT written
+by the author of this repository, and are not covered by parts 1 or 2. They
+keep their own license, the SIL Open Font License 1.1, whose texts are in
+src/fonts/licenses/. They may be redistributed inside this package as long as
+those license files remain. They may not be sold on their own. "Plex" is a
+Reserved Font Name of IBM: do not rename or modify the font under that name.
+
+Origin: the official Google Fonts repository (ofl/rethinksans, ofl/ibmplexmono).
+What belongs to JC in part 2 is the choice and combination of families in the
+tokens, not the font files themselves.

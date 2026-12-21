@@ -1,0 +1,12 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TokenSpecimens } from "./lib/TokenSpecimens";
+
+<Meta title="Foundations/Opacity" />
+
+# Opacity
+
+It only exists as a primitive. There is no semantic layer, and no 100%. For a modal scrim use `--color-bg-overlay`, which already carries alpha, instead of inventing an opacity token.
+
+The build writes the JSON number as a percentage. Each token card shows that percentage.
+
+<TokenSpecimens category="opacity" layer="core" />

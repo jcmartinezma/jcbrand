@@ -1,0 +1,22 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TokenSpecimens } from "./lib/TokenSpecimens";
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+Duration, delay and easing. The dot moves with that row's custom property. On delay rows, the sample duration is `--motion-speed-slow` so the wait is noticeable; the row token is still the delay.
+
+For reduced motion, use `--motion-speed-instant`. If the system has `prefers-reduced-motion: reduce`, this page's animation stops.
+
+## Primitives
+
+<TokenSpecimens category="motion" layer="core" />
+
+## Semantic
+
+<TokenSpecimens category="motion" layer="semantic" />
+
+## Transitions
+
+<TokenSpecimens category="motion" layer="composite" />

@@ -1,0 +1,974 @@
+{
+  "$schema": "../../../schemas/dtcg-format.2025.10.json",
+  "color": {
+    "$description": "Light theme overrides. Only tokens that differ from the dark default. Selector: [data-theme=\"light\"].",
+    "$type": "color",
+    "bg": {
+      "surface": {
+        "canvas": {
+          "$value": "{color.white}",
+          "$description": "Page background"
+        },
+        "raised": {
+          "$value": "{color.gray.50}",
+          "$description": "Raised panels, dialogs and cards"
+        },
+        "overlay": {
+          "$value": "color-mix(in srgb, {color.gray.50} 80%, transparent)",
+          "$description": "Modal scrim"
+        }
+      },
+      "neutral": {
+        "base": {
+          "idle": {
+            "subtle": {
+              "$value": "{color.gray.50}",
+              "$description": "Subtle neutral fill"
+            },
+            "strong": {
+              "$value": "{color.gray.100}",
+              "$description": "Strong neutral fill and section bands"
+            }
+          },
+          "hover": {
+            "subtle": {
+              "$value": "{color.gray.100}",
+              "$description": "Subtle neutral fill on hover"
+            },
+            "strong": {
+              "$value": "{color.gray.200}",
+              "$description": "Strong neutral fill on hover"
+            }
+          },
+          "active": {
+            "subtle": {
+              "$value": "{color.gray.100}",
+              "$description": "Subtle neutral fill while pressed"
+            },
+            "strong": {
+              "$value": "{color.gray.200}",
+              "$description": "Strong neutral fill while pressed"
+            }
+          },
+          "selected": {
+            "subtle": {
+              "$value": "{color.gray.50}",
+              "$description": "Selected subtle fill"
+            },
+            "strong": {
+              "$value": "{color.gray.100}",
+              "$description": "Selected strong fill"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.50}",
+              "$description": "Disabled neutral fill"
+            }
+          }
+        }
+      },
+      "action": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.green.100}",
+              "$description": "Accent fill"
+            },
+            "subtle": {
+              "$value": "{color.green.50}",
+              "$description": "Quiet accent fill"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.green.200}",
+              "$description": "Accent fill on hover"
+            },
+            "subtle": {
+              "$value": "{color.green.100}",
+              "$description": "Quiet accent fill on hover"
+            }
+          },
+          "active": {
+            "default": {
+              "$value": "{color.green.300}",
+              "$description": "Accent fill while pressed"
+            },
+            "subtle": {
+              "$value": "{color.green.200}",
+              "$description": "Quiet accent fill while pressed"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.100}",
+              "$description": "Disabled accent fill"
+            }
+          }
+        },
+        "error": {
+          "idle": {
+            "default": {
+              "$value": "{color.red.100}",
+              "$description": "Danger fill"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.red.200}",
+              "$description": "Danger fill on hover"
+            }
+          },
+          "active": {
+            "default": {
+              "$value": "{color.red.300}",
+              "$description": "Danger fill while pressed"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.100}",
+              "$description": "Disabled danger fill"
+            }
+          }
+        }
+      },
+      "feedback": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "Neutral feedback fill"
+            },
+            "subtle": {
+              "$value": "{color.gray.100}",
+              "$description": "Quiet neutral feedback fill"
+            }
+          }
+        },
+        "error": {
+          "idle": {
+            "default": {
+              "$value": "{color.red.100}",
+              "$description": "Error feedback fill"
+            },
+            "subtle": {
+              "$value": "{color.red.50}",
+              "$description": "Quiet error feedback fill"
+            }
+          }
+        },
+        "info": {
+          "idle": {
+            "default": {
+              "$value": "{color.blue.100}",
+              "$description": "Info feedback fill"
+            },
+            "subtle": {
+              "$value": "{color.blue.50}",
+              "$description": "Quiet info feedback fill"
+            }
+          }
+        },
+        "success": {
+          "idle": {
+            "default": {
+              "$value": "{color.green.100}",
+              "$description": "Success feedback fill"
+            },
+            "subtle": {
+              "$value": "{color.green.50}",
+              "$description": "Quiet success feedback fill"
+            }
+          }
+        }
+      },
+      "input": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.white}",
+              "$description": "Field background"
+            },
+            "subtle": {
+              "$value": "{color.gray.50}",
+              "$description": "Quiet field background"
+            },
+            "strong": {
+              "$value": "{color.gray.900}",
+              "$description": "Emphasized field background"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.gray.50}",
+              "$description": "Field background on hover"
+            },
+            "subtle": {
+              "$value": "{color.gray.100}",
+              "$description": "Quiet field background on hover"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.100}",
+              "$description": "Disabled field background"
+            }
+          }
+        }
+      }
+    },
+    "border": {
+      "neutral": {
+        "base": {
+          "idle": {
+            "strong": {
+              "$value": "{color.gray.300}",
+              "$description": "Most visible neutral border"
+            },
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "Default neutral border"
+            },
+            "subtle": {
+              "$value": "{color.gray.100}",
+              "$description": "Soft divider"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.gray.300}",
+              "$description": "Default border on hover"
+            },
+            "subtle": {
+              "$value": "{color.gray.200}",
+              "$description": "Soft divider on hover"
+            },
+            "strong": {
+              "$value": "{color.gray.600}",
+              "$description": "Strong border on hover"
+            }
+          },
+          "selected": {
+            "default": {
+              "$value": "{color.green.100}",
+              "$description": "Selected neutral border"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.100}",
+              "$description": "Disabled border"
+            }
+          }
+        }
+      },
+      "action": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.green.500}",
+              "$description": "Accent border"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.green.600}",
+              "$description": "Accent border on hover"
+            }
+          },
+          "active": {
+            "default": {
+              "$value": "{color.green.700}",
+              "$description": "Accent border while pressed"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "Disabled accent border"
+            }
+          }
+        },
+        "error": {
+          "idle": {
+            "default": {
+              "$value": "{color.red.500}",
+              "$description": "Danger border"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.red.600}",
+              "$description": "Danger border on hover"
+            }
+          },
+          "active": {
+            "default": {
+              "$value": "{color.red.700}",
+              "$description": "Danger border while pressed"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "Disabled danger border"
+            }
+          }
+        },
+        "success": {
+          "idle": {
+            "default": {
+              "$value": "{color.green.100}",
+              "$description": "Success border"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.green.200}",
+              "$description": "Success border on hover"
+            }
+          },
+          "active": {
+            "default": {
+              "$value": "{color.green.400}",
+              "$description": "Success border while pressed"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "Disabled success border"
+            }
+          }
+        }
+      },
+      "feedback": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "Neutral feedback stroke"
+            },
+            "subtle": {
+              "$value": "{color.gray.100}",
+              "$description": "Quiet feedback stroke"
+            }
+          }
+        },
+        "error": {
+          "idle": {
+            "default": {
+              "$value": "{color.red.300}",
+              "$description": "Error feedback stroke"
+            },
+            "subtle": {
+              "$value": "{color.red.50}",
+              "$description": "Quiet error stroke"
+            }
+          }
+        },
+        "info": {
+          "idle": {
+            "default": {
+              "$value": "{color.blue.300}",
+              "$description": "Info feedback stroke"
+            },
+            "subtle": {
+              "$value": "{color.blue.50}",
+              "$description": "Quiet info stroke"
+            }
+          }
+        },
+        "success": {
+          "idle": {
+            "default": {
+              "$value": "{color.green.100}",
+              "$description": "Success feedback stroke"
+            },
+            "subtle": {
+              "$value": "{color.green.50}",
+              "$description": "Quiet success stroke"
+            }
+          }
+        }
+      },
+      "input": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "Field border"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.gray.300}",
+              "$description": "Field border on hover"
+            }
+          },
+          "focus": {
+            "default": {
+              "$value": "{color.gray.300}",
+              "$description": "Field border on focus"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.100}",
+              "$description": "Disabled field border"
+            }
+          }
+        },
+        "error": {
+          "idle": {
+            "default": {
+              "$value": "{color.red.300}",
+              "$description": "Invalid field border"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.red.500}",
+              "$description": "Invalid field border on hover"
+            }
+          }
+        },
+        "success": {
+          "idle": {
+            "default": {
+              "$value": "{color.green.100}",
+              "$description": "Valid field border"
+            }
+          }
+        }
+      },
+      "surface": {
+        "canvas": {
+          "$value": "{color.gray.100}",
+          "$description": "Stroke on the page background"
+        },
+        "raised": {
+          "$value": "{color.gray.200}",
+          "$description": "Stroke on a raised surface"
+        }
+      }
+    },
+    "icon": {
+      "neutral": {
+        "base": {
+          "idle": {
+            "strong": {
+              "$value": "{color.gray.600}",
+              "$description": "Primary icon"
+            },
+            "default": {
+              "$value": "{color.gray.700}",
+              "$description": "Secondary icon"
+            },
+            "subtle": {
+              "$value": "{color.gray.300}",
+              "$description": "Tertiary icon"
+            }
+          },
+          "hover": {
+            "strong": {
+              "$value": "{color.gray.900}",
+              "$description": "Primary icon on hover"
+            },
+            "default": {
+              "$value": "{color.gray.600}",
+              "$description": "Secondary icon on hover"
+            },
+            "subtle": {
+              "$value": "{color.gray.700}",
+              "$description": "Tertiary icon on hover"
+            }
+          },
+          "selected": {
+            "strong": {
+              "$value": "{color.gray.600}",
+              "$description": "Selected primary icon"
+            },
+            "default": {
+              "$value": "{color.gray.700}",
+              "$description": "Selected secondary icon"
+            },
+            "subtle": {
+              "$value": "{color.gray.300}",
+              "$description": "Selected tertiary icon"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "Disabled icon"
+            }
+          }
+        }
+      },
+      "action": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.green.600}",
+              "$description": "Accent icon"
+            },
+            "inverse": {
+              "$value": "{color.gray.50}",
+              "$description": "Icon on an inverse surface"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.green.700}",
+              "$description": "Accent icon on hover"
+            },
+            "inverse": {
+              "$value": "{color.gray.50}",
+              "$description": "Inverse icon on hover"
+            }
+          },
+          "active": {
+            "default": {
+              "$value": "{color.green.800}",
+              "$description": "Accent icon while pressed"
+            },
+            "inverse": {
+              "$value": "{color.gray.100}",
+              "$description": "Inverse icon while pressed"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.300}",
+              "$description": "Disabled accent icon"
+            },
+            "inverse": {
+              "$value": "{color.gray.200}",
+              "$description": "Disabled inverse icon"
+            }
+          }
+        },
+        "error": {
+          "idle": {
+            "default": {
+              "$value": "{color.red.600}",
+              "$description": "Danger icon"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.red.600}",
+              "$description": "Danger icon on hover"
+            }
+          },
+          "active": {
+            "default": {
+              "$value": "{color.red.600}",
+              "$description": "Danger icon while pressed"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.300}",
+              "$description": "Disabled danger icon"
+            }
+          }
+        }
+      },
+      "data": {
+        "base": {
+          "idle": {
+            "1": {
+              "$value": "{color.blue.600}",
+              "$description": "Data series 1 icon"
+            },
+            "2": {
+              "$value": "{color.green.400}",
+              "$description": "Data series 2 icon"
+            },
+            "3": {
+              "$value": "{color.red.600}",
+              "$description": "Data series 3 icon"
+            },
+            "4": {
+              "$value": "{color.gray.700}",
+              "$description": "Data series 4 icon"
+            }
+          }
+        }
+      },
+      "feedback": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.900}",
+              "$description": "Neutral feedback icon"
+            },
+            "strong": {
+              "$value": "{color.gray.950}",
+              "$description": "Strong feedback icon"
+            }
+          }
+        },
+        "error": {
+          "idle": {
+            "default": {
+              "$value": "{color.red.600}",
+              "$description": "Error icon"
+            },
+            "strong": {
+              "$value": "{color.red.600}",
+              "$description": "Strong error icon"
+            }
+          }
+        },
+        "info": {
+          "idle": {
+            "default": {
+              "$value": "{color.blue.600}",
+              "$description": "Info icon"
+            },
+            "strong": {
+              "$value": "{color.blue.600}",
+              "$description": "Strong info icon"
+            }
+          }
+        },
+        "success": {
+          "idle": {
+            "default": {
+              "$value": "{color.green.600}",
+              "$description": "Success icon"
+            },
+            "strong": {
+              "$value": "{color.green.400}",
+              "$description": "Strong success icon"
+            }
+          }
+        }
+      },
+      "input": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.900}",
+              "$description": "Icon inside a field"
+            },
+            "subtle": {
+              "$value": "{color.gray.600}",
+              "$description": "Quiet icon inside a field"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "Disabled field icon"
+            }
+          }
+        }
+      },
+      "surface": {
+        "default": {
+          "$value": "{color.gray.700}",
+          "$description": "Icon on a surface"
+        },
+        "subtle": {
+          "$value": "{color.gray.300}",
+          "$description": "Quiet icon on a surface"
+        },
+        "strong": {
+          "$value": "{color.gray.900}",
+          "$description": "Strong icon on a surface"
+        }
+      }
+    },
+    "text": {
+      "neutral": {
+        "base": {
+          "idle": {
+            "strong": {
+              "$value": "{color.gray.900}",
+              "$description": "Primary text"
+            },
+            "default": {
+              "$value": "{color.gray.600}",
+              "$description": "Secondary text"
+            },
+            "subtle": {
+              "$value": "{color.gray.300}",
+              "$description": "Tertiary text"
+            }
+          },
+          "hover": {
+            "strong": {
+              "$value": "{color.gray.950}",
+              "$description": "Primary text on hover"
+            },
+            "default": {
+              "$value": "{color.gray.300}",
+              "$description": "Secondary text on hover"
+            },
+            "subtle": {
+              "$value": "{color.gray.600}",
+              "$description": "Tertiary text on hover"
+            }
+          },
+          "selected": {
+            "strong": {
+              "$value": "{color.gray.900}",
+              "$description": "Selected primary text"
+            },
+            "default": {
+              "$value": "{color.gray.600}",
+              "$description": "Selected secondary text"
+            },
+            "subtle": {
+              "$value": "{color.gray.300}",
+              "$description": "Selected tertiary text"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "Disabled text"
+            }
+          }
+        }
+      },
+      "surface": {
+        "default": {
+          "$value": "{color.gray.600}",
+          "$description": "Text on a surface"
+        },
+        "subtle": {
+          "$value": "{color.gray.300}",
+          "$description": "Quiet text on a surface"
+        },
+        "strong": {
+          "$value": "{color.gray.900}",
+          "$description": "Strong text on a surface"
+        }
+      },
+      "action": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.green.600}",
+              "$description": "Accent text"
+            },
+            "inverse": {
+              "$value": "{color.gray.50}",
+              "$description": "Text on an inverse surface"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.green.700}",
+              "$description": "Accent text on hover"
+            },
+            "inverse": {
+              "$value": "{color.gray.50}",
+              "$description": "Inverse text on hover"
+            }
+          },
+          "active": {
+            "default": {
+              "$value": "{color.green.800}",
+              "$description": "Accent text while pressed"
+            },
+            "inverse": {
+              "$value": "{color.gray.100}",
+              "$description": "Inverse text while pressed"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.300}",
+              "$description": "Disabled accent text"
+            },
+            "inverse": {
+              "$value": "{color.gray.200}",
+              "$description": "Disabled inverse text"
+            }
+          }
+        },
+        "error": {
+          "idle": {
+            "default": {
+              "$value": "{color.red.600}",
+              "$description": "Danger text"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.red.600}",
+              "$description": "Danger text on hover"
+            }
+          },
+          "active": {
+            "default": {
+              "$value": "{color.red.600}",
+              "$description": "Danger text while pressed"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.300}",
+              "$description": "Disabled danger text"
+            }
+          }
+        }
+      },
+      "data": {
+        "base": {
+          "idle": {
+            "1": {
+              "$value": "{color.blue.600}",
+              "$description": "Data series 1 text"
+            },
+            "2": {
+              "$value": "{color.green.400}",
+              "$description": "Data series 2 text"
+            },
+            "3": {
+              "$value": "{color.red.600}",
+              "$description": "Data series 3 text"
+            },
+            "4": {
+              "$value": "{color.gray.700}",
+              "$description": "Data series 4 text"
+            }
+          }
+        }
+      },
+      "feedback": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.900}",
+              "$description": "Neutral feedback text"
+            },
+            "strong": {
+              "$value": "{color.gray.950}",
+              "$description": "Strong feedback text"
+            }
+          }
+        },
+        "error": {
+          "idle": {
+            "default": {
+              "$value": "{color.red.600}",
+              "$description": "Error text"
+            },
+            "strong": {
+              "$value": "{color.red.600}",
+              "$description": "Strong error text"
+            }
+          }
+        },
+        "info": {
+          "idle": {
+            "default": {
+              "$value": "{color.blue.600}",
+              "$description": "Info text"
+            },
+            "strong": {
+              "$value": "{color.blue.600}",
+              "$description": "Strong info text"
+            }
+          }
+        },
+        "success": {
+          "idle": {
+            "default": {
+              "$value": "{color.green.600}",
+              "$description": "Success text"
+            },
+            "strong": {
+              "$value": "{color.green.400}",
+              "$description": "Strong success text"
+            }
+          }
+        }
+      },
+      "input": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.950}",
+              "$description": "Field value"
+            },
+            "subtle": {
+              "$value": "{color.gray.300}",
+              "$description": "Placeholder"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "Disabled field text"
+            }
+          }
+        }
+      }
+    },
+    "outline": {
+      "$value": "{color.gray.300}",
+      "$description": "Keyboard focus ring"
+    },
+    "illustration": {
+      "$description": "Light illustration palette (inverted relative to dark artwork).",
+      "backdrop": {
+        "$value": "{color.gray.50}",
+        "$description": "Illustration ground and panel behind the artwork"
+      },
+      "fill-subtle": {
+        "$value": "{color.gray.50}",
+        "$description": "Quiet shape fill (dots, secondary planes)"
+      },
+      "fill": {
+        "$value": "{color.white}",
+        "$description": "Default shape fill"
+      },
+      "fill-strong": {
+        "$value": "{color.gray.100}",
+        "$description": "Emphasized shape fill"
+      },
+      "highlight": {
+        "$value": "{color.gray.900}",
+        "$description": "Primary highlight plane"
+      },
+      "highlight-subtle": {
+        "$value": "{color.gray.700}",
+        "$description": "Secondary highlight"
+      },
+      "line-subtle": {
+        "$value": "{color.gray.100}",
+        "$description": "Quiet stroke"
+      },
+      "line": {
+        "$value": "{color.gray.300}",
+        "$description": "Default stroke"
+      },
+      "line-strong": {
+        "$value": "{color.gray.700}",
+        "$description": "Strong stroke"
+      },
+      "text": {
+        "$value": "{color.gray.900}",
+        "$description": "Primary label in an illustration"
+      },
+      "text-subtle": {
+        "$value": "{color.gray.600}",
+        "$description": "Secondary label in an illustration"
+      },
+      "text-accent": {
+        "$value": "{color.green.600}",
+        "$description": "Accent label in an illustration"
+      }
+    }
+  }
+}

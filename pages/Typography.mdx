@@ -1,0 +1,22 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TokenSpecimens } from "./lib/TokenSpecimens";
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+Rethink Sans is the sans (`--text-face-display` and `--text-face-base`). IBM Plex Mono is the mono (`--text-face-mono`). Light (300) exists only on the mono. Extrabold (800) exists only on the sans.
+
+Composite `--typo-*` tokens combine family, size, weight and line height. Tracking is a separate `--text-letterSpacing-*` token set beside them (the CSS `font` shorthand cannot carry letter-spacing).
+
+## Primitives
+
+<TokenSpecimens category="typography" layer="core" />
+
+## Semantic
+
+<TokenSpecimens category="typography" layer="semantic" />
+
+## Composite
+
+<TokenSpecimens category="typography" layer="composite" />

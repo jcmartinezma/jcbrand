@@ -2,9 +2,10 @@
 // Validates the DTCG token JSON and proves it regenerates JC's original CSS custom properties 1:1.
 // Usage: node scripts/check-tokens.mjs [path/to/original/scss/tokens] [--emit out.css]
 // No dependencies (Node >= 18).
-import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, existsSync, statSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { formatTokenValue } from "./format-css.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "tokens");
 const args = process.argv.slice(2);
@@ -17,12 +18,19 @@ const fail = (m) => { errors++; console.error("✗ " + m); };
 
 // ---------- load + flatten
 const files = [];
-for (const layer of ["core", "semantic"])
-  for (const f of readdirSync(join(ROOT, layer)).filter((f) => f.endsWith(".json")).sort()) {
-    const p = join(ROOT, layer, f);
-    try { files.push({ rel: `${layer}/${f}`, json: JSON.parse(readFileSync(p, "utf8")) }); }
-    catch (e) { fail(`${layer}/${f}: invalid JSON (${e.message})`); }
+function collect(dir) {
+  for (const name of readdirSync(dir).sort()) {
+    if (name.startsWith(".")) continue;
+    const abs = join(dir, name);
+    if (statSync(abs).isDirectory()) collect(abs);
+    else if (name.endsWith(".json")) {
+      const rel = relative(ROOT, abs);
+      try { files.push({ rel, json: JSON.parse(readFileSync(abs, "utf8")) }); }
+      catch (e) { fail(`${rel}: invalid JSON (${e.message})`); }
+    }
   }
+}
+collect(ROOT);
 // A token without its own $type inherits the nearest parent group's $type (DTCG).
 const flatten = (node, path = [], out = [], type = node.$type) => {
   for (const [k, v] of Object.entries(node)) {
@@ -39,7 +47,7 @@ const base = new Map();   // core + semantic default (:root)
 const light = new Map();  // [data-theme="light"] overrides
 for (const f of files) {
   // <name>.semantic.light.json holds only the light-theme overrides; every other file is :root.
-  const sel = f.rel.endsWith(".semantic.light.json") ? '[data-theme="light"]' : ":root";
+  const sel = f.rel.includes("theme/light/") ? '[data-theme="light"]' : ":root";
   const target = sel === ":root" ? base : light;
   for (const t of flatten(f.json)) {
     t.file = f.rel; t.selector = sel;
@@ -53,56 +61,50 @@ for (const [p, t] of light) if (!base.has(p)) fail(`light override ${p} has no :
 
 // ---------- aliases
 const ALIAS = /^\{([^}]+)\}$/;
-const resolve = (t, seen = new Set()) => {
-  const m = typeof t.tok.$value === "string" && t.tok.$value.match(ALIAS);
-  if (!m) return t;
-  if (seen.has(t.path)) { fail(`alias cycle at ${t.path}`); return t; }
-  seen.add(t.path);
-  const target = base.get(m[1]);
-  if (!target) { fail(`${t.path}: alias {${m[1]}} does not resolve`); return t; }
-  if (target.tok.$type !== t.tok.$type) fail(`${t.path}: type ${t.tok.$type} ≠ alias target ${target.tok.$type}`);
-  return resolve(target, seen);
-};
+function refsIn(value, out = []) {
+  if (typeof value === "string") {
+    for (const match of value.matchAll(/\{([^}]+)\}/g)) out.push(match[1].trim());
+    return out;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) refsIn(item, out);
+    return out;
+  }
+  if (value && typeof value === "object") {
+    for (const item of Object.values(value)) refsIn(item, out);
+  }
+  return out;
+}
 let aliasCount = 0;
 for (const t of [...base.values(), ...light.values()]) {
-  if (typeof t.tok.$value === "string" && ALIAS.test(t.tok.$value)) aliasCount++;
-  resolve(t);
+  const refs = refsIn(t.tok.$value);
+  aliasCount += refs.length;
+  const seen = new Set();
+  for (const ref of refs) {
+    if (seen.has(ref)) continue;
+    seen.add(ref);
+    if (!base.has(ref)) fail(`${t.path}: alias {${ref}} does not resolve`);
+  }
+  const pure = typeof t.tok.$value === "string" && t.tok.$value.match(ALIAS);
+  if (pure) {
+    const target = base.get(pure[1]);
+    if (target && target.tok.$type !== t.tok.$type) fail(`${t.path}: type ${t.tok.$type} ≠ alias target ${target.tok.$type}`);
+  }
 }
 
 // No token has a cssVar: the name comes from the path (color.gray.100 -> --color-gray-100).
 const cssVarOf = (t) => t.tok.$extensions?.[NS]?.cssVar ?? `--${t.path.replaceAll(".", "-")}`;
 
-// DTCG shadow -> CSS box-shadow. Dimensions are {value, unit}; colors are {colorSpace: "srgb", components, alpha}.
-// A zero spread is left out, so `0 1px 2px rgb(0 0 0 / 0.16)` stays exactly as authored.
-const dimCss = (d) => (typeof d === "string" ? d : d.value === 0 ? "0" : `${d.value}${d.unit}`);
-const colorCss = (c) => {
-  if (typeof c === "string") return c;
-  if (c.colorSpace !== "srgb") throw new Error(`shadow color space "${c.colorSpace}" is not supported`);
-  const rgb = c.components.map((part) => Math.round(part * 255)).join(" ");
-  return `rgb(${rgb}${c.alpha != null && c.alpha < 1 ? ` / ${c.alpha}` : ""})`;
-};
-const shadowCss = (value) => [].concat(value)
-  .map((layer) => {
-    const spread = layer.spread == null || (typeof layer.spread === "object" && layer.spread.value === 0) ? null : dimCss(layer.spread);
-    return [dimCss(layer.offsetX), dimCss(layer.offsetY), dimCss(layer.blur), spread, colorCss(layer.color)].filter((part) => part != null).join(" ");
-  })
-  .join(", ");
-
-// ---------- CSS formatter (reproduces JC's authored values)
 const cssValue = (t) => {
-  const v = t.tok.$value, ext = t.tok.$extensions?.[NS] ?? {};
-  const m = typeof v === "string" && v.match(ALIAS);
-  if (m) {
-    const ref = `var(${cssVarOf(base.get(m[1]))})`;
-    return ext.alpha != null ? `rgb(from ${ref} r g b / ${Math.round(ext.alpha * 100)}%)` : ref;
-  }
-  switch (t.tok.$type) {
-    case "fontFamily": return [].concat(v).map((f) => (/\s/.test(f) ? `"${f}"` : f)).join(", ");
-    case "fontWeight": return String(v);
-    case "cubicBezier": return `cubic-bezier(${v.join(", ")})`;
-    case "number": return ext.cssFormat === "percent" ? `${Math.round(v * 100)}%` : String(v);
-    case "shadow": return shadowCss(v);
-    default: return String(v);
+  try {
+    return formatTokenValue(t.tok.$type, t.tok.$value, (path) => {
+      const target = base.get(path);
+      if (!target) throw new Error(`${t.path}: alias {${path}} does not resolve`);
+      return cssVarOf(target);
+    }, t.tok.$extensions?.[NS] ?? {});
+  } catch (error) {
+    fail(error.message);
+    return "";
   }
 };
 const generated = new Map(); // key "source|selector" -> [[var, value]]

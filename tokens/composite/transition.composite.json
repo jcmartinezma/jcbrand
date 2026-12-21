@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/dtcg-format.2025.10.json",
+  "transition": {
+    "$description": "Duration, easing and delay as one transition value.",
+    "$type": "transition",
+    "fast": {
+      "$value": {
+        "duration": "{motion.speed.fast}",
+        "delay": "{motion.delay.none}",
+        "timingFunction": "{motion.easing.out}"
+      },
+      "$description": "Hover and micro interactions"
+    },
+    "normal": {
+      "$value": {
+        "duration": "{motion.speed.normal}",
+        "delay": "{motion.delay.none}",
+        "timingFunction": "{motion.easing.out}"
+      },
+      "$description": "Standard UI"
+    },
+    "slow": {
+      "$value": {
+        "duration": "{motion.speed.slow}",
+        "delay": "{motion.delay.none}",
+        "timingFunction": "{motion.easing.in-out}"
+      },
+      "$description": "Larger moves"
+    }
+  }
+}

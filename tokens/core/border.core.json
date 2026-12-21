@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/dtcg-format.2025.10.json",
+  "border": {
+    "100": {
+      "$value": "1px"
+    },
+    "200": {
+      "$value": "2px"
+    },
+    "300": {
+      "$value": "3px"
+    },
+    "400": {
+      "$value": "4px"
+    },
+    "$description": "Primitive stroke widths.",
+    "$type": "dimension"
+  }
+}

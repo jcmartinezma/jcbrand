@@ -1,0 +1,26 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# jcbrand
+
+Visual reference for JC's brand (José Carlos Martínez). This Storybook runs locally and is not published. Install and import recipes live in the repo [`README`](https://github.com/jcmartinezma/jcbrand#readme) and in [`reference/guide.md`](https://github.com/jcmartinezma/jcbrand/blob/main/reference/guide.md).
+
+The package ships **tokens** and **fonts**. The Components section are demos for the catalog; React UI for consumers will come later.
+
+## Theme
+
+Dark is the default (`:root`). Use the **Theme** control in the toolbar to preview light (`data-theme="light"`). It applies to the canvas and to these docs pages.
+
+## Foundations
+
+Each page reads `tokens/` at startup. After a token change and `npm run build:tokens`, the specimens update with it. There is no second hand-written hex list.
+
+- Color: primitives and semantic roles, dark and light side by side.
+- Typography: families, sizes, weights, leading and tracking.
+- Iconography: UI, social and stack icons from `src/icons/`, tinted with `--color-icon-*`.
+- Spacing, radius, shadow, motion, blur and opacity.
+
+## License
+
+Mixed license — see `LICENSE` at the repo root. Skeleton MIT; brand values reserved; fonts SIL OFL 1.1.

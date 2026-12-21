@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schemas/dtcg-format.2025.10.json",
+  "typo": {
+    "$description": "Composite type styles. --typo-* is the font shorthand.",
+    "$type": "typography",
+    "heading": {
+      "1": {
+        "$value": {
+          "fontStyle": "normal",
+          "fontVariant": "normal",
+          "fontWeight": "{text.weight.extrabold}",
+          "fontWidth": "normal",
+          "fontSize": "{text.size.4xl}",
+          "lineHeight": "{text.leading.3xl}",
+          "fontFamily": "{text.face.display}",
+          "letterSpacing": "{text.letterSpacing.xs}"
+        },
+        "$description": "Display, 64px extrabold, tight tracking"
+      },
+      "2": {
+        "$value": {
+          "fontStyle": "normal",
+          "fontVariant": "normal",
+          "fontWeight": "{text.weight.bold}",
+          "fontWidth": "normal",
+          "fontSize": "{text.size.3xl}",
+          "lineHeight": "{text.leading.2xl}",
+          "fontFamily": "{text.face.display}",
+          "letterSpacing": "{text.letterSpacing.xs}"
+        },
+        "$description": "Title, 40px bold, tight tracking"
+      },
+      "3": {
+        "$value": {
+          "fontStyle": "normal",
+          "fontVariant": "normal",
+          "fontWeight": "{text.weight.semibold}",
+          "fontWidth": "normal",
+          "fontSize": "{text.size.2xl}",
+          "lineHeight": "{text.leading.2xl}",
+          "fontFamily": "{text.face.display}",
+          "letterSpacing": "{text.letterSpacing.sm}"
+        },
+        "$description": "Section title, 32px semibold"
+      },
+      "4": {
+        "$value": {
+          "fontStyle": "normal",
+          "fontVariant": "normal",
+          "fontWeight": "{text.weight.semibold}",
+          "fontWidth": "normal",
+          "fontSize": "{text.size.xl}",
+          "lineHeight": "{text.leading.lg}",
+          "fontFamily": "{text.face.display}",
+          "letterSpacing": "{text.letterSpacing.sm}"
+        },
+        "$description": "Minor heading, 24px semibold"
+      },
+      "$description": "Headings.",
+      "$type": "typography"
+    },
+    "body": {
+      "$value": {
+        "fontStyle": "normal",
+        "fontVariant": "normal",
+        "fontWeight": "{text.weight.normal}",
+        "fontWidth": "normal",
+        "fontSize": "{text.size.md}",
+        "lineHeight": "{text.leading.md}",
+        "fontFamily": "{text.face.base}",
+        "letterSpacing": "{text.letterSpacing.sm}"
+      },
+      "$description": "Body, 16px"
+    },
+    "body-small": {
+      "$value": {
+        "fontStyle": "normal",
+        "fontVariant": "normal",
+        "fontWeight": "{text.weight.normal}",
+        "fontWidth": "normal",
+        "fontSize": "{text.size.sm}",
+        "lineHeight": "{text.leading.sm}",
+        "fontFamily": "{text.face.base}",
+        "letterSpacing": "{text.letterSpacing.sm}"
+      },
+      "$description": "Supporting text, 14px"
+    },
+    "label": {
+      "$value": {
+        "fontStyle": "normal",
+        "fontVariant": "normal",
+        "fontWeight": "{text.weight.normal}",
+        "fontWidth": "normal",
+        "fontSize": "{text.size.sm}",
+        "lineHeight": "{text.leading.sm}",
+        "fontFamily": "{text.face.base}",
+        "letterSpacing": "{text.letterSpacing.md}"
+      },
+      "$description": "Buttons and controls, 14px, wide tracking"
+    },
+    "caption": {
+      "$value": {
+        "fontStyle": "normal",
+        "fontVariant": "normal",
+        "fontWeight": "{text.weight.normal}",
+        "fontWidth": "normal",
+        "fontSize": "{text.size.xs}",
+        "lineHeight": "{text.leading.xs}",
+        "fontFamily": "{text.face.base}",
+        "letterSpacing": "{text.letterSpacing.sm}"
+      },
+      "$description": "Captions, 12px"
+    },
+    "overline": {
+      "$value": {
+        "fontStyle": "normal",
+        "fontVariant": "normal",
+        "fontWeight": "{text.weight.light}",
+        "fontWidth": "normal",
+        "fontSize": "{text.size.md}",
+        "lineHeight": "{text.leading.md}",
+        "fontFamily": "{text.face.mono}",
+        "letterSpacing": "{text.letterSpacing.lg}"
+      },
+      "$description": "Mono eyebrow, 16px light, wider tracking"
+    },
+    "code": {
+      "$value": {
+        "fontStyle": "normal",
+        "fontVariant": "normal",
+        "fontWeight": "{text.weight.normal}",
+        "fontWidth": "normal",
+        "fontSize": "{text.size.sm}",
+        "lineHeight": "{text.leading.sm}",
+        "fontFamily": "{text.face.mono}",
+        "letterSpacing": "{text.letterSpacing.md}"
+      },
+      "$description": "Inline code, 14px mono, wide tracking"
+    }
+  }
+}

@@ -5,79 +5,73 @@
     "$type": "color",
     "gray": {
       "$description": "Neutral ramp",
-      "100": { "$value": "#EFEFEF" },
-      "200": { "$value": "#D5D5D5" },
-      "300": { "$value": "#AAAAAA" },
-      "400": { "$value": "#8A8A8A" },
-      "500": { "$value": "#636363" },
-      "600": { "$value": "#4A4A4A" },
-      "700": { "$value": "#242424" },
-      "800": { "$value": "#141414" },
-      "100-60": {
-        "$value": "{color.gray.100}",
-        "$extensions": {
-          "com.jcbrand": {
-            "alpha": 0.6
-          }
-        }
-      },
-      "100-80": {
-        "$value": "{color.gray.100}",
-        "$extensions": {
-          "com.jcbrand": {
-            "alpha": 0.8
-          }
-        }
-      },
-      "800-60": {
-        "$value": "{color.gray.800}",
-        "$extensions": {
-          "com.jcbrand": {
-            "alpha": 0.6
-          }
-        }
-      },
-      "800-80": {
-        "$value": "{color.gray.800}",
-        "$extensions": {
-          "com.jcbrand": {
-            "alpha": 0.8
-          }
-        }
-      }
+      "50": { "$value": "#D1D1D1", "$description": "OKLCH 0.860 0.000 283" },
+      "100": { "$value": "#BCBCBC", "$description": "OKLCH 0.794 0.000 283" },
+      "200": { "$value": "#A7A7A7", "$description": "OKLCH 0.728 0.000 283" },
+      "300": { "$value": "#939393", "$description": "OKLCH 0.662 0.000 283" },
+      "400": { "$value": "#7F7F7F", "$description": "OKLCH 0.596 0.000 283" },
+      "500": { "$value": "#6C6C6C", "$description": "OKLCH 0.530 0.000 283" },
+      "600": { "$value": "#595959", "$description": "OKLCH 0.464 0.000 283" },
+      "700": { "$value": "#474747", "$description": "OKLCH 0.398 0.000 283" },
+      "800": { "$value": "#363636", "$description": "OKLCH 0.332 0.000 283" },
+      "900": { "$value": "#1F1F1F", "$description": "OKLCH 0.240 0.000 283" },
+      "950": { "$value": "#161616", "$description": "OKLCH 0.200 0.000 283" }
     },
-    "red": {
-      "$description": "Red ramp",
-      "100": { "$value": "#DFDADA" },
-      "200": { "$value": "#EDB8B8" },
-      "300": { "$value": "#DE8A8A" },
-      "400": { "$value": "#CB5C5C" },
-      "500": { "$value": "#A83030" },
-      "600": { "$value": "#8C2222" },
-      "700": { "$value": "#420F0F" },
-      "800": { "$value": "#0E0202" }
+    "orange": {
+      "$description": "Orange ramp",
+      "50": { "$value": "#EDAD89", "$description": "OKLCH 0.800 0.090 51" },
+      "100": { "$value": "#E9935F", "$description": "OKLCH 0.740 0.124 51" },
+      "200": { "$value": "#E1782F", "$description": "OKLCH 0.680 0.155 51" },
+      "300": { "$value": "#CF6300", "$description": "OKLCH 0.620 0.162 51" },
+      "400": { "$value": "#B55500", "$description": "OKLCH 0.560 0.146 51" },
+      "500": { "$value": "#9B4800", "$description": "OKLCH 0.500 0.130 51" },
+      "600": { "$value": "#823C00", "$description": "OKLCH 0.440 0.115 51" },
+      "700": { "$value": "#6A2F00", "$description": "OKLCH 0.380 0.099 51" },
+      "800": { "$value": "#532300", "$description": "OKLCH 0.320 0.083 51" },
+      "900": { "$value": "#3D1800", "$description": "OKLCH 0.260 0.068 51" },
+      "950": { "$value": "#280D00", "$description": "OKLCH 0.200 0.052 51" }
     },
     "green": {
       "$description": "Green ramp",
-      "100": { "$value": "#F3F8DE" },
-      "200": { "$value": "#DEEEA0" },
-      "300": { "$value": "#C8E169" },
-      "400": { "$value": "#B4D249" },
-      "500": { "$value": "#A1BE2C" },
-      "600": { "$value": "#7D9420" },
-      "700": { "$value": "#485612" },
-      "800": { "$value": "#0D1003" }
+      "50": { "$value": "#CADA96", "$description": "OKLCH 0.860 0.090 119" },
+      "100": { "$value": "#B3C767", "$description": "OKLCH 0.794 0.124 119" },
+      "200": { "$value": "#9DB42E", "$description": "OKLCH 0.728 0.155 119" },
+      "300": { "$value": "#899F00", "$description": "OKLCH 0.662 0.156 119" },
+      "400": { "$value": "#778A00", "$description": "OKLCH 0.596 0.140 119" },
+      "500": { "$value": "#657500", "$description": "OKLCH 0.530 0.125 119" },
+      "600": { "$value": "#536100", "$description": "OKLCH 0.464 0.109 119" },
+      "700": { "$value": "#424E00", "$description": "OKLCH 0.398 0.094 119" },
+      "800": { "$value": "#323B00", "$description": "OKLCH 0.332 0.078 119" },
+      "900": { "$value": "#222900", "$description": "OKLCH 0.266 0.063 119" },
+      "950": { "$value": "#141900", "$description": "OKLCH 0.200 0.047 119" }
+    },
+    "red": {
+      "$description": "Red ramp",
+      "50": { "$value": "#F2A7A4", "$description": "OKLCH 0.800 0.090 22" },
+      "100": { "$value": "#EF8A87", "$description": "OKLCH 0.740 0.124 22" },
+      "200": { "$value": "#E86C6C", "$description": "OKLCH 0.680 0.155 22" },
+      "300": { "$value": "#DD4E53", "$description": "OKLCH 0.620 0.179 22" },
+      "400": { "$value": "#CE2E3C", "$description": "OKLCH 0.560 0.195 22" },
+      "500": { "$value": "#BA0329", "$description": "OKLCH 0.500 0.200 22" },
+      "600": { "$value": "#9D0020", "$description": "OKLCH 0.440 0.177 22" },
+      "700": { "$value": "#810019", "$description": "OKLCH 0.380 0.153 22" },
+      "800": { "$value": "#650011", "$description": "OKLCH 0.320 0.129 22" },
+      "900": { "$value": "#4B000A", "$description": "OKLCH 0.260 0.105 22" },
+      "950": { "$value": "#320005", "$description": "OKLCH 0.200 0.081 22" }
     },
     "blue": {
       "$description": "Blue ramp",
-      "100": { "$value": "#DADCDF" },
-      "200": { "$value": "#B7CDED" },
-      "300": { "$value": "#89ABDE" },
-      "400": { "$value": "#5B88CB" },
-      "500": { "$value": "#305FA8" },
-      "600": { "$value": "#214C8C" },
-      "700": { "$value": "#0F2342" },
-      "800": { "$value": "#030B18" }
+      "50": { "$value": "#8CC4F4", "$description": "OKLCH 0.800 0.090 245" },
+      "100": { "$value": "#61B2F4", "$description": "OKLCH 0.740 0.124 245" },
+      "200": { "$value": "#2D9FF0", "$description": "OKLCH 0.680 0.155 245" },
+      "300": { "$value": "#008CDD", "$description": "OKLCH 0.620 0.156 245" },
+      "400": { "$value": "#007AC1", "$description": "OKLCH 0.560 0.141 245" },
+      "500": { "$value": "#0068A5", "$description": "OKLCH 0.500 0.126 245" },
+      "600": { "$value": "#00578B", "$description": "OKLCH 0.440 0.111 245" },
+      "700": { "$value": "#004671", "$description": "OKLCH 0.380 0.096 245" },
+      "800": { "$value": "#003659", "$description": "OKLCH 0.320 0.081 245" },
+      "900": { "$value": "#002641", "$description": "OKLCH 0.260 0.065 245" },
+      "950": { "$value": "#00182B", "$description": "OKLCH 0.200 0.050 245" }
     },
     "white": { "$value": "#FFFFFF" },
     "black": { "$value": "#000000" }

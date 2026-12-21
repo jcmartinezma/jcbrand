@@ -1,0 +1,210 @@
+{
+  "$schema": "../../schemas/dtcg-format.2025.10.json",
+  "shadow": {
+    "$type": "shadow",
+    "xs": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.16
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": "{shadow.y.100}",
+        "blur": "{shadow.blur.100}",
+        "spread": "{shadow.spread.0}"
+      },
+      "$description": "Hairline lift"
+    },
+    "sm": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.16
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": "{shadow.y.200}",
+          "blur": "{shadow.blur.200}",
+          "spread": "{shadow.spread.0}"
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.12
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": "{shadow.y.100}",
+          "blur": "{shadow.blur.100}",
+          "spread": "{shadow.spread.0}"
+        }
+      ],
+      "$description": "Cards and menus"
+    },
+    "md": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.18
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": "{shadow.y.400}",
+          "blur": "{shadow.blur.400}",
+          "spread": "{shadow.spread.0}"
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.12
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": "{shadow.y.200}",
+          "blur": "{shadow.blur.200}",
+          "spread": "{shadow.spread.0}"
+        }
+      ],
+      "$description": "Popovers"
+    },
+    "lg": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.2
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": "{shadow.y.600}",
+          "blur": "{shadow.blur.600}",
+          "spread": "{shadow.spread.0}"
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.12
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": "{shadow.y.300}",
+          "blur": "{shadow.blur.300}",
+          "spread": "{shadow.spread.0}"
+        }
+      ],
+      "$description": "Dialogs"
+    },
+    "xl": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.22
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": "{shadow.y.700}",
+          "blur": "{shadow.blur.700}",
+          "spread": "{shadow.spread.0}"
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.14
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": "{shadow.y.500}",
+          "blur": "{shadow.blur.500}",
+          "spread": "{shadow.spread.0}"
+        }
+      ],
+      "$description": "Highest elevation"
+    },
+    "focus": {
+      "$value": {
+        "color": "{color.outline}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 0,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": "{shadow.spread.100}"
+      },
+      "$description": "1px focus ring in the outline color"
+    }
+  }
+}

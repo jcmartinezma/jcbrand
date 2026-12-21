@@ -6,6 +6,30 @@ A change that only touches the skill or the README does not need a new version.
 
 ## Unreleased
 
+### Added
+
+- Semantic illustration colors: `--color-illustration-backdrop`, `--color-illustration-fill(-subtle|-strong)`, `--color-illustration-highlight(-subtle)`, `--color-illustration-line(-subtle|-strong)`, `--color-illustration-text(-subtle|-accent)`, with light overrides. Mapped to the Z-index What's new SVG primitives (`gray.800` / `gray.50` / `gray.300`, …).
+
+### Changed
+
+- Core letter spacing (`font.spacing`): `xs` `-0.4px`, `sm` `0px`, `md` `0.4px`, `lg` `0.8px` (was `-1` / `0` / `1` / `2`).
+- **Breaking:** removed `--color-text-accent-{green|red|blue}-*` (decorative accent text failed contrast on canvas, especially in light). Use `--color-text-action-base-*` (green), `--color-text-feedback-error-*` / `--color-text-action-error-*` (red), `--color-text-feedback-info-*` / `--color-text-data-base-*` (blue). For a readable green emphasis in light, put `--color-text-neutral-base-idle-strong` on `--color-bg-action-base-idle-default`.
+- Core color ramps rebuilt (OKLCH): gray, green, red and blue steps `50`–`950` with new hex values; orange ramp added (`--color-orange-*`).
+- Semantic color roles remapped to the new ramp: dark surfaces use `900`/`950` (e.g. canvas → `gray.950`, raised → `gray.900`); light/dark text and chromatic roles follow luminance-matched steps.
+- **Breaking:** Style Dictionary publishes a single CSS file (`styles/css/tokens.css`). Per-layer CSS sheets and the SCSS tree (`styles/scss/**`) are gone. Import remains `@jcmartinezma/jcbrand/styles/css/tokens.css`.
+- **Breaking:** published CSS move from `dist/` to `styles/` (`@jcmartinezma/jcbrand/styles/css/tokens.css`). Fonts live under `src/fonts/` (export paths `./fonts.css` and `./fonts/*` are unchanged for consumers).
+- **Breaking:** token paths now follow the Bravo layers: `tokens/core`, `tokens/semantic`, `tokens/composite` and `tokens/theme/light`. Dark stays on `:root`. Light overrides move from `color.semantic.light.json` to `tokens/theme/light/color.semantic.json`.
+- **Breaking:** semantic color roles are intent × emphasis × state (`--color-bg-surface-canvas`, `--color-text-neutral-base-idle-strong`, `--color-border-action-base-idle-default`, …). The old `--color-bg-primary` / `--color-text-primary` / `--color-surface-*` names are gone. Values for the previous roles are unchanged.
+- **Breaking:** type roles are `--text-face-*`, `--text-leading-*` and `--text-letterSpacing-*`. Sizes shift one step (`--text-size-sm` is now 14px; body 16px is `--text-size-md`). Composites `--typo-*` ship the font shorthand. Tracking stays a separate `--text-letterSpacing-*` token.
+- **Breaking:** radius is `--radius-*` (`sm` 4px, `lg` 16px, `rounded` for pills). Motion roles are `--motion-speed-*`, `--motion-easing-out|in|in-out` and `--transition-*`. Shadows stay `--shadow-xs` … `--shadow-xl`, now composed from core parts, plus `--shadow-focus`.
+- Storybook and demos read components, fonts and icons from `src/`. Brand chrome uses `src/icons/icon-brand.svg` instead of the removed `jc_logo.svg`.
+- Docs cleanup: font weight coverage and origin notes live in `reference/guide.md` and `LICENSE`; removed root `FONTS.md` and `tokens/README.md`. Storybook Introduction no longer repeats install recipes.
+
+### Added
+
+- Storybook component `Modal` aligned to the Portfolio Figma frame: media band, label/lg eyebrow, display/md title, body/md copy, centered actions and step dots, Escape/scrim dismiss and focus trap.
+- Typography composites declare `letterSpacing` in JSON (which `--text-letterSpacing-*` pairs with each `--typo-*`). The published CSS does not emit `--typo-*-letterSpacing` companions.
+
 ### Changed
 
 - **Breaking:** the core color variables now include the group name, derived from the token path: `--gray-100` → `--color-gray-100`, `--red-*`, `--green-*`, `--blue-*`, `--white` → `--color-white`, `--black` → `--color-black`. Semantic names (`--color-bg-primary`, …) and all non-color core names are unchanged.
@@ -39,6 +63,6 @@ First published version. Release `v0.1.0`.
 ### Added
 
 - DTCG tokens in `tokens/core` (primitives) and `tokens/semantic` (dark theme in `:root`, 26 overrides in `[data-theme="light"]`).
-- `dist/`: CSS (`tokens.css`, `core/` and `semantic/` sheets) and SCSS partials, generated with Style Dictionary 5.
-- Brand fonts in `fonts/`: Rethink Sans (variable, 400–800, normal and italic) and IBM Plex Mono (300, 400, 500, 600, 700), with `fonts.css` and the SIL OFL 1.1 licenses.
+- `dist/`: CSS (`tokens.css`, `core/` and `semantic/` sheets) and SCSS partials, generated with Style Dictionary 5. (Later moved to `styles/`.)
+- Brand fonts in `fonts/`: Rethink Sans (variable, 400–800, normal and italic) and IBM Plex Mono (300, 400, 500, 600, 700), with `fonts.css` and the SIL OFL 1.1 licenses. (Later moved to `src/fonts/`.)
 - Package exports: `./fonts.css`, `./fonts/*`, `./dist/css/tokens.css`, `./dist/css/*`, `./dist/scss`, `./dist/scss/core`, `./dist/scss/semantic`, `./dist/scss/*`.

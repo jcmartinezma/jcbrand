@@ -1,12 +1,12 @@
-// Compares dist CSS/SCSS with the token JSON. Independent of the Style Dictionary formatter:
+// Compares styles/css/tokens.css with the token JSON. Independent of the Style Dictionary formatter:
 // expected values are computed here from the JSON, the same way check-tokens.mjs would emit them.
-import { readFileSync, readdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { formatTokenValue } from './format-css.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NS = 'com.jcbrand';
-const ALIAS = /^\{([^}]+)\}$/;
 let errors = 0;
 const fail = (message) => {
   errors += 1;
@@ -14,14 +14,17 @@ const fail = (message) => {
 };
 
 const files = [];
-for (const layer of ['core', 'semantic']) {
-  for (const name of readdirSync(join(root, 'tokens', layer)).filter((name) => name.endsWith('.json')).sort()) {
-    files.push({
-      rel: `${layer}/${name}`,
-      json: JSON.parse(readFileSync(join(root, 'tokens', layer, name), 'utf8')),
-    });
+function collect(dir) {
+  for (const name of readdirSync(dir).sort()) {
+    if (name.startsWith('.')) continue;
+    const abs = join(dir, name);
+    if (statSync(abs).isDirectory()) collect(abs);
+    else if (name.endsWith('.json')) {
+      files.push({ rel: relative(join(root, 'tokens'), abs), json: JSON.parse(readFileSync(abs, 'utf8')) });
+    }
   }
 }
+collect(join(root, 'tokens'));
 
 // A token without its own $type inherits the nearest parent group's $type (DTCG).
 const flatten = (node, path = [], out = [], type = node.$type) => {
@@ -36,8 +39,7 @@ const flatten = (node, path = [], out = [], type = node.$type) => {
 const byPath = new Map();
 const byFile = new Map();
 for (const file of files) {
-  // <name>.semantic.light.json holds only the light-theme overrides; every other file is :root.
-  const selector = file.rel.endsWith('.semantic.light.json') ? '[data-theme="light"]' : ':root';
+  const selector = file.rel.includes('theme/light/') ? '[data-theme="light"]' : ':root';
   const tokens = flatten(file.json).map((token) => ({ ...token, selector, file: file.rel }));
   byFile.set(file.rel, tokens);
   for (const token of tokens) {
@@ -46,51 +48,18 @@ for (const file of files) {
   }
 }
 
-// No token has a cssVar: the name comes from the path (color.gray.100 -> --color-gray-100).
 const cssVarOf = (token) => token.tok.$extensions?.[NS]?.cssVar ?? `--${token.path.replaceAll('.', '-')}`;
 
-// DTCG shadow -> CSS box-shadow. Dimensions are {value, unit}; colors are {colorSpace: "srgb", components, alpha}.
-// A zero spread is left out, so `0 1px 2px rgb(0 0 0 / 0.16)` stays exactly as authored.
-const dimCss = (d) => (typeof d === 'string' ? d : d.value === 0 ? '0' : `${d.value}${d.unit}`);
-const colorCss = (c) => {
-  if (typeof c === 'string') return c;
-  if (c.colorSpace !== 'srgb') throw new Error(`shadow color space "${c.colorSpace}" is not supported`);
-  const rgb = c.components.map((part) => Math.round(part * 255)).join(' ');
-  return `rgb(${rgb}${c.alpha != null && c.alpha < 1 ? ` / ${c.alpha}` : ''})`;
-};
-const shadowCss = (value) => [].concat(value)
-  .map((layer) => {
-    const spread = layer.spread == null || (typeof layer.spread === 'object' && layer.spread.value === 0) ? null : dimCss(layer.spread);
-    return [dimCss(layer.offsetX), dimCss(layer.offsetY), dimCss(layer.blur), spread, colorCss(layer.color)].filter((part) => part != null).join(' ');
-  })
-  .join(', ');
-
 function cssValue(token) {
-  const ext = token.tok.$extensions?.[NS] ?? {};
-  const value = token.tok.$value;
-  const match = typeof value === 'string' && value.match(ALIAS);
-  if (match) {
-    const target = byPath.get(match[1]);
-    if (!target) {
-      fail(`${token.path}: alias {${match[1]}} does not resolve`);
-      return '';
-    }
-    const ref = `var(${cssVarOf(target)})`;
-    return ext.alpha != null ? `rgb(from ${ref} r g b / ${Math.round(ext.alpha * 100)}%)` : ref;
-  }
-  switch (token.tok.$type) {
-    case 'fontFamily':
-      return [].concat(value).map((family) => (/\s/.test(family) ? `"${family}"` : family)).join(', ');
-    case 'fontWeight':
-      return String(value);
-    case 'cubicBezier':
-      return `cubic-bezier(${value.join(', ')})`;
-    case 'number':
-      return ext.cssFormat === 'percent' ? `${Math.round(value * 100)}%` : String(value);
-    case 'shadow':
-      return shadowCss(value);
-    default:
-      return String(value);
+  try {
+    return formatTokenValue(token.tok.$type, token.tok.$value, (path) => {
+      const target = byPath.get(path);
+      if (!target) throw new Error(`${token.path}: alias {${path}} does not resolve`);
+      return cssVarOf(target);
+    }, token.tok.$extensions?.[NS] ?? {});
+  } catch (error) {
+    fail(error.message);
+    return '';
   }
 }
 
@@ -139,83 +108,40 @@ function compare(label, actualText, expected) {
   return count;
 }
 
-const fileToOutput = new Map([
-  ['core/color.core.json', 'core/color'],
-  ['core/typography.core.json', 'core/typography'],
-  ['core/spacing.core.json', 'core/spacing'],
-  ['core/radius.core.json', 'core/radius'],
-  ['core/motion.core.json', 'core/motion'],
-  ['core/blur.core.json', 'core/blur'],
-  ['core/opacity.core.json', 'core/opacity'],
-  ['core/shadow.core.json', 'core/shadow'],
-  ['semantic/typography.semantic.json', 'semantic/typography'],
-  ['semantic/spacing.semantic.json', 'semantic/spacing'],
-  ['semantic/radius.semantic.json', 'semantic/radius'],
-  ['semantic/motion.semantic.json', 'semantic/motion'],
-  ['semantic/blur.semantic.json', 'semantic/blur'],
-  ['semantic/shadow.semantic.json', 'semantic/shadow'],
-]);
-
-let compared = 0;
 const allExpected = new Map();
-for (const [rel, tokens] of byFile) {
-  const expected = expectedFrom(tokens);
-  for (const [selector, decls] of expected) {
+for (const [, tokens] of byFile) {
+  for (const [selector, decls] of expectedFrom(tokens)) {
     if (!allExpected.has(selector)) allExpected.set(selector, new Map());
     for (const [name, value] of decls) {
-      if (allExpected.get(selector).has(name)) fail(`duplicate ${name} in ${selector} (${rel})`);
+      if (allExpected.get(selector).has(name)) fail(`duplicate ${name} in ${selector}`);
       allExpected.get(selector).set(name, value);
     }
   }
-  if (rel === 'semantic/color.semantic.dark.json' || rel === 'semantic/color.semantic.light.json') continue;
-  const stem = fileToOutput.get(rel);
-  const cssPath = join(root, 'dist/css', `${stem}.css`);
-  const scssPath = join(root, 'dist/scss', `${stem.slice(0, stem.indexOf('/'))}/_${stem.slice(stem.indexOf('/') + 1)}.scss`);
-  const css = readFileSync(cssPath, 'utf8');
-  const scssText = readFileSync(scssPath, 'utf8');
-  compared += compare(`dist/css/${stem}.css`, css, expected);
-  compared += compare(`dist/scss/${stem.replace('/', '/_')}.scss`, scssText, expected);
 }
 
-const colorExpected = new Map();
-for (const rel of ['semantic/color.semantic.dark.json', 'semantic/color.semantic.light.json']) {
-  for (const [selector, decls] of expectedFrom(byFile.get(rel))) {
-    colorExpected.set(selector, decls);
-  }
-}
-compared += compare('dist/css/semantic/color.css', readFileSync(join(root, 'dist/css/semantic/color.css'), 'utf8'), colorExpected);
-compared += compare('dist/scss/semantic/_color.scss', readFileSync(join(root, 'dist/scss/semantic/_color.scss'), 'utf8'), colorExpected);
-compared += compare('dist/css/tokens.css', readFileSync(join(root, 'dist/css/tokens.css'), 'utf8'), allExpected);
+const tokensCss = readFileSync(join(root, 'styles/css/tokens.css'), 'utf8');
+const compared = compare('styles/css/tokens.css', tokensCss, allExpected);
 
-const forwardChecks = [
-  ['dist/scss/_index.scss', ['@forward "core";', '@forward "semantic";']],
-  ['dist/scss/core/_index.scss', ['@forward "color";', '@forward "typography";', '@forward "spacing";', '@forward "radius";', '@forward "motion";', '@forward "blur";', '@forward "opacity";', '@forward "shadow";']],
-  ['dist/scss/semantic/_index.scss', ['@forward "color";', '@forward "typography";', '@forward "spacing";', '@forward "radius";', '@forward "motion";', '@forward "blur";', '@forward "shadow";']],
-];
-for (const [rel, lines] of forwardChecks) {
-  const text = readFileSync(join(root, rel), 'utf8');
-  for (const line of lines) if (!text.includes(line)) fail(`${rel}: missing ${line}`);
-}
-
-const bundle = parseCss(readFileSync(join(root, 'dist/css/tokens.css'), 'utf8'));
+const bundle = parseCss(tokensCss);
 const spot = (selector, name) => bundle.get(selector)?.get(name);
 const expectSpot = (selector, name, value) => {
   const got = spot(selector, name);
   if (got !== value) fail(`spot ${selector} ${name}: "${got}" ≠ "${value}"`);
 };
-expectSpot(':root', '--motion-easing-0', 'cubic-bezier(0, 0.0009, 1, 1)');
-expectSpot(':root', '--color-gray-100-60', 'rgb(from var(--color-gray-100) r g b / 60%)');
+expectSpot(':root', '--motion-curve-linear', 'cubic-bezier(0, 0.0009, 1, 1)');
 expectSpot(':root', '--opacity-00', '0%');
 expectSpot(':root', '--opacity-100', '20%');
-expectSpot(':root', '--font-families-sans-1', '"Rethink Sans", sans-serif');
-expectSpot(':root', '--shadow-xs', '0 1px 2px rgb(0 0 0 / 0.16)');
-expectSpot(':root', '--color-bg-primary', 'var(--color-gray-800)');
-expectSpot('[data-theme="light"]', '--color-bg-primary', 'var(--color-white)');
-expectSpot(':root', '--text-line-height-lg', 'var(--font-line-height-500)');
-expectSpot(':root', '--text-line-height-xl', 'var(--font-line-height-400)');
+expectSpot(':root', '--font-family-font-1', '"Rethink Sans"');
+expectSpot(':root', '--shadow-xs', '0 var(--shadow-y-100) var(--shadow-blur-100) var(--shadow-spread-0) rgb(0 0 0 / 0.16)');
+expectSpot(':root', '--color-bg-surface-canvas', 'var(--color-gray-950)');
+expectSpot('[data-theme="light"]', '--color-bg-surface-canvas', 'var(--color-white)');
+expectSpot(':root', '--text-leading-lg', 'var(--font-height-500)');
+expectSpot(':root', '--text-leading-xl', 'var(--font-height-400)');
+expectSpot(':root', '--text-face-display', 'var(--font-family-font-1), sans-serif');
+expectSpot(':root', '--typo-heading-2', 'normal normal var(--text-weight-bold) normal var(--text-size-3xl)/var(--text-leading-2xl) var(--text-face-display)');
 
 const rootCount = allExpected.get(':root')?.size ?? 0;
 const lightCount = allExpected.get('[data-theme="light"]')?.size ?? 0;
 console.log(`compared ${compared} declarations · :root ${rootCount} · light ${lightCount}`);
-console.log(errors ? `FAILED: ${errors} error(s)` : 'OK: dist CSS/SCSS matches every cssVar name and value');
+console.log(errors ? `FAILED: ${errors} error(s)` : 'OK: styles/css/tokens.css matches every cssVar name and value');
 process.exit(errors ? 1 : 0);

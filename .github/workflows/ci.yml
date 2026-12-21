@@ -2,7 +2,7 @@ name: CI
 
 # Este repo se instala como dependencia directa de GitHub, así que lo que hay
 # en el repo es lo que se instala. No se publica en ningún registro.
-# Este workflow solo comprueba que dist/ (que se commitea) coincide con tokens/.
+# Este workflow solo comprueba que styles/ (que se commitea) coincide con tokens/.
 #
 # Cuándo corre:
 # - En cada push a main y en cada pull request.
@@ -36,11 +36,11 @@ jobs:
       - name: Build tokens and verify the output
         run: npm run build:tokens
 
-      - name: Check that dist/ is committed and up to date
+      - name: Check that styles/ is committed and up to date
         run: |
-          if [ -n "$(git status --porcelain -- dist)" ]; then
-            echo "::error::dist/ no coincide con tokens/. Ejecuta 'npm run build:tokens' y commitea dist/."
-            git status --short -- dist
+          if [ -n "$(git status --porcelain -- styles)" ]; then
+            echo "::error::styles/ no coincide con tokens/. Ejecuta 'npm run build:tokens' y commitea styles/."
+            git status --short -- styles
             exit 1
           fi
 

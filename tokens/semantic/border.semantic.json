@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/dtcg-format.2025.10.json",
+  "border": {
+    "width": {
+      "$description": "Widths.",
+      "$type": "dimension",
+      "sm": {
+        "$value": "{border.100}",
+        "$description": "1px hairline"
+      },
+      "md": {
+        "$value": "{border.200}",
+        "$description": "2px"
+      },
+      "lg": {
+        "$value": "{border.300}",
+        "$description": "3px"
+      },
+      "xl": {
+        "$value": "{border.400}",
+        "$description": "4px"
+      }
+    }
+  }
+}

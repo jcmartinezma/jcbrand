@@ -1,3 +1,88 @@
 {
-  "$schema": "../../schemas/dtcg-format.2025.10.json"
+  "$schema": "../../schemas/dtcg-format.2025.10.json",
+  "shadow": {
+    "$description": "Primitive shadow parts. Composites assemble them.",
+    "y": {
+      "100": {
+        "$value": "1px"
+      },
+      "200": {
+        "$value": "2px"
+      },
+      "300": {
+        "$value": "4px"
+      },
+      "400": {
+        "$value": "6px"
+      },
+      "500": {
+        "$value": "8px"
+      },
+      "600": {
+        "$value": "12px"
+      },
+      "700": {
+        "$value": "24px"
+      },
+      "$description": "Vertical offsets.",
+      "$type": "dimension"
+    },
+    "blur": {
+      "100": {
+        "$value": "2px"
+      },
+      "200": {
+        "$value": "4px"
+      },
+      "300": {
+        "$value": "8px"
+      },
+      "400": {
+        "$value": "12px"
+      },
+      "500": {
+        "$value": "16px"
+      },
+      "600": {
+        "$value": "24px"
+      },
+      "700": {
+        "$value": "48px"
+      },
+      "$description": "Blur radii.",
+      "$type": "dimension"
+    },
+    "spread": {
+      "0": {
+        "$value": "0px"
+      },
+      "100": {
+        "$value": "1px"
+      },
+      "$description": "Spreads.",
+      "$type": "dimension"
+    },
+    "opacity": {
+      "100": {
+        "$value": 0.12
+      },
+      "200": {
+        "$value": 0.14
+      },
+      "300": {
+        "$value": 0.16
+      },
+      "400": {
+        "$value": 0.18
+      },
+      "500": {
+        "$value": 0.2
+      },
+      "600": {
+        "$value": 0.22
+      },
+      "$description": "Shadow alphas. The composite color repeats the same fraction.",
+      "$type": "number"
+    }
+  }
 }

@@ -1,0 +1,28 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { IconColorRoles, IconGallery } from "./lib/IconGallery";
+
+<Meta title="Foundations/Iconography" />
+
+# Iconography
+
+Icons live in `src/icons/`. Storybook exposes them at `/icons/…` (see `staticDirs` in `.storybook/main.mjs`). UI and social marks are monochrome SVGs: paint them with a CSS mask and an `--color-icon-*` token. Stack logos keep their brand colors — render those as images.
+
+In components, prefer the same pattern as Button: a span with `mask` / `-webkit-mask` and `background-color: var(--color-icon-…)`.
+
+```css
+.icon {
+  width: var(--spacing-md);
+  height: var(--spacing-md);
+  background-color: var(--color-icon-neutral-base-idle-strong);
+  mask: url(/icons/icon-home.svg) center / contain no-repeat;
+  -webkit-mask: url(/icons/icon-home.svg) center / contain no-repeat;
+}
+```
+
+## Color roles
+
+<IconColorRoles />
+
+## Catalog
+
+<IconGallery />
