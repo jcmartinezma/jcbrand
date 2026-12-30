@@ -5,10 +5,12 @@ const ICON_OPTIONS = [
 	"/icons/icon-arrow-left.svg",
 	"/icons/icon-arrow-right.svg",
 	"/icons/icon-arrow-up-right.svg",
-		"/icons/icon-close.svg",
+	"/icons/icon-close.svg",
 	"/icons/icon-home.svg",
 	"/icons/icon-more.svg",
 ];
+
+const ROLES = ["brand", "primary", "secondary", "tertiary", "danger"];
 
 /** @type {import('@storybook/react-vite').Meta<typeof Button>} */
 const meta = {
@@ -16,25 +18,37 @@ const meta = {
 	component: Button,
 	parameters: {
 		layout: "centered",
+		docs: {
+			description: {
+				component:
+					"Action control from the JCBrand Button set. Roles are brand, primary, secondary, tertiary and danger. Sizes are medium (40) and small (32). The leading icon is optional. Icon-only buttons need a label for the accessible name.",
+			},
+		},
 	},
 	tags: ["autodocs"],
 	argTypes: {
 		role: {
 			control: "select",
-			options: ["primary", "secondary", "ghost", "danger"],
-			description: "Visual emphasis of the control",
+			options: ROLES,
+			description: "Visual role. Brand is the default.",
 		},
 		size: {
 			control: "select",
 			options: ["medium", "small"],
-			description: "Control size",
+			description: "Medium uses `--spacing-3xl`. Small uses `--spacing-2xl`.",
 		},
 		label: {
 			control: "text",
-			description: "Visible label; accessible name for icon-only",
+			description: "Visible label. Icon-only buttons use it as the accessible name.",
 		},
-		leadingIcon: { control: "boolean" },
-		iconOnly: { control: "boolean" },
+		leadingIcon: {
+			control: "boolean",
+			description: "Shows the icon before the label. The Figma default instance shows it.",
+		},
+		iconOnly: {
+			control: "boolean",
+			description: "Hides the label and keeps a square control.",
+		},
 		disabled: { control: "boolean" },
 		icon: {
 			control: "select",
@@ -53,74 +67,61 @@ const meta = {
 	},
 	args: {
 		onClick: fn(),
-		role: "primary",
+		role: "brand",
 		size: "medium",
 		label: "Button",
-		leadingIcon: false,
+		leadingIcon: true,
 		iconOnly: false,
 		disabled: false,
-		icon: "/icons/icon-arrow-right.svg",
+		icon: "/icons/icon-arrow-left.svg",
 	},
 };
 
 export default meta;
 
-export const Primary = {};
+export const Brand = {};
+
+export const Primary = {
+	args: {
+		role: "primary",
+	},
+};
 
 export const Secondary = {
 	args: {
 		role: "secondary",
-		label: "Learn more",
 	},
 };
 
-export const WithLeadingIcon = {
+export const Tertiary = {
 	args: {
-		label: "Back",
-		leadingIcon: true,
-		icon: "/icons/icon-arrow-left.svg",
-		role: "secondary",
+		role: "tertiary",
 	},
 };
 
-export const WithTrailingIcon = {
-	name: "With icon (default trailing)",
+export const Danger = {
 	args: {
-		label: "Continue",
-		leadingIcon: true,
-		icon: "/icons/icon-arrow-right.svg",
+		role: "danger",
+		label: "Delete",
+	},
+};
+
+export const WithoutIcon = {
+	args: {
+		leadingIcon: false,
 	},
 };
 
 export const IconOnly = {
 	args: {
-		label: "Go forward",
-		iconOnly: true,
-		icon: "/icons/icon-arrow-right.svg",
-	},
-};
-
-export const IconOnlySecondary = {
-	args: {
 		label: "Go back",
-		role: "secondary",
 		iconOnly: true,
-		icon: "/icons/icon-arrow-left.svg",
-	},
-};
-
-export const Ghost = {
-	args: {
-		role: "ghost",
-		label: "Close",
-		icon: "/icons/icon-close.svg",
 	},
 };
 
 export const Small = {
 	args: {
 		size: "small",
-		label: "Small",
 	},
 };
 
@@ -133,34 +134,9 @@ export const SmallIconOnly = {
 	},
 };
 
-export const Danger = {
-	args: {
-		role: "danger",
-		label: "Delete",
-	},
-};
-
-export const DangerWithIcon = {
-	args: {
-		role: "danger",
-		label: "Delete",
-		leadingIcon: true,
-		icon: "/icons/icon-close.svg",
-	},
-};
-
-export const DangerDisabled = {
-	args: {
-		role: "danger",
-		label: "Delete",
-		disabled: true,
-	},
-};
-
 export const Disabled = {
 	args: {
 		disabled: true,
-		label: "Unavailable",
 	},
 };
 
@@ -171,8 +147,7 @@ export const FocusRing = {
 	parameters: {
 		docs: {
 			description: {
-				story:
-					"Use keyboard focus to see the token-backed focus ring (`--color-outline`).",
+				story: "Keyboard focus draws the `--color-outline` ring outside the control.",
 			},
 		},
 	},
@@ -183,23 +158,66 @@ export const FocusRing = {
 };
 
 export const AllRoles = {
-	args: {
-		leadingIcon: false,
-		iconOnly: false,
-		disabled: false,
+	parameters: {
+		layout: "padded",
 	},
 	render: (args) => (
-		<div style={{ display: "flex", gap: "var(--spacing-sm)", flexWrap: "wrap", alignItems: "center" }}>
-			<Button {...args} role="primary" label="Primary" />
-			<Button {...args} role="secondary" label="Secondary" />
-			<Button {...args} role="danger" label="Danger" />
-			<Button {...args} role="primary" label="With icon" leadingIcon icon="/icons/icon-arrow-right.svg" />
-			<Button {...args} role="primary" label="Icon only" iconOnly icon="/icons/icon-arrow-right.svg" />
-			<Button {...args} role="ghost" label="Ghost" icon="/icons/icon-close.svg" />
-			<Button {...args} size="small" role="primary" label="Small" />
-			<Button {...args} size="small" role="primary" iconOnly label="More" icon="/icons/icon-more.svg" />
-			<Button {...args} role="primary" label="Disabled" disabled />
-			<Button {...args} role="danger" label="Danger disabled" disabled />
+		<div
+			style={{
+				display: "flex",
+				flexDirection: "column",
+				gap: "var(--spacing-md)",
+			}}
+		>
+			{["medium", "small"].map((size) => (
+				<div
+					key={size}
+					style={{
+						display: "flex",
+						flexWrap: "wrap",
+						gap: "var(--spacing-sm)",
+						alignItems: "center",
+					}}
+				>
+					{ROLES.map((role) => (
+						<Button
+							{...args}
+							key={`${size}-${role}`}
+							role={role}
+							size={size}
+							label={role}
+						/>
+					))}
+					{ROLES.map((role) => (
+						<Button
+							{...args}
+							key={`${size}-${role}-icon`}
+							role={role}
+							size={size}
+							iconOnly
+							label={role}
+						/>
+					))}
+				</div>
+			))}
+			<div
+				style={{
+					display: "flex",
+					flexWrap: "wrap",
+					gap: "var(--spacing-sm)",
+					alignItems: "center",
+				}}
+			>
+				{ROLES.map((role) => (
+					<Button
+						{...args}
+						key={`${role}-disabled`}
+						role={role}
+						label={role}
+						disabled
+					/>
+				))}
+			</div>
 		</div>
 	),
 };

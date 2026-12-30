@@ -1,7 +1,7 @@
 import "./Button.css";
 
 /**
- * @typedef {"primary" | "secondary" | "ghost" | "danger"} ButtonRole
+ * @typedef {"brand" | "primary" | "secondary" | "tertiary" | "danger"} ButtonRole
  * @typedef {"medium" | "small"} ButtonSize
  * @typedef {"button" | "submit" | "reset"} ButtonType
  *
@@ -26,13 +26,13 @@ import "./Button.css";
  * @param {ButtonProps} props
  */
 export function Button({
-	role = "primary",
+	role = "brand",
 	size = "medium",
 	label = "",
 	href,
 	iconOnly = false,
 	leadingIcon = false,
-	icon = "/icons/icon-arrow-right.svg",
+	icon = "/icons/icon-arrow-left.svg",
 	target,
 	rel,
 	type = "button",
@@ -41,30 +41,27 @@ export function Button({
 	"aria-label": ariaLabel,
 	onClick,
 }) {
-	const isGhost = role === "ghost";
-	const isIconOnly = iconOnly || isGhost;
-	const showLeading = !isIconOnly && leadingIcon;
-	const showLabel = !isIconOnly;
+	const showLeading = !iconOnly && leadingIcon;
 	const classes = [
 		"btn",
 		`btn--${role}`,
 		`btn--${size}`,
-		isIconOnly && "btn--icon-only",
+		iconOnly && "btn--icon-only",
 		disabled && "btn--disabled",
 		className,
 	]
 		.filter(Boolean)
 		.join(" ");
 	const accessibleLabel = ariaLabel || label;
-	const iconStyle = { "--btn-icon": `url(${icon})` };
+	const iconStyle = { "--btn-icon-src": `url(${icon})` };
 
 	const content = (
 		<>
 			{showLeading && (
 				<span className="btn__icon" style={iconStyle} aria-hidden="true" />
 			)}
-			{showLabel && <span className="btn__label">{label}</span>}
-			{isIconOnly && (
+			{!iconOnly && <span className="btn__label">{label}</span>}
+			{iconOnly && (
 				<span className="btn__icon" style={iconStyle} aria-hidden="true" />
 			)}
 		</>
@@ -77,7 +74,7 @@ export function Button({
 				className={classes}
 				target={target}
 				rel={rel}
-				aria-label={isIconOnly ? accessibleLabel : undefined}
+				aria-label={iconOnly ? accessibleLabel : undefined}
 				aria-disabled={disabled ? true : undefined}
 				tabIndex={disabled ? -1 : undefined}
 				onClick={disabled ? undefined : onClick}
@@ -92,7 +89,7 @@ export function Button({
 			type={type}
 			className={classes}
 			disabled={disabled}
-			aria-label={isIconOnly ? accessibleLabel : undefined}
+			aria-label={iconOnly ? accessibleLabel : undefined}
 			onClick={onClick}
 		>
 			{content}

@@ -14,6 +14,7 @@ A change that only touches the skill or the README does not need a new version.
 - Typography, gradient and shadow composites follow the Figma styles. `--typo-label` is medium. `--typo-overline` is 14px. Each elevation shadow is one layer, colored with `--color-shadow-*`.
 - `--border-default` uses `--color-border-primary`. `--border-strong` uses `--color-border-active`. `--transition-*` still points at the motion semantics.
 - Every token JSON entry carries a `$description`.
+- **Breaking:** Button roles are `brand`, `primary`, `secondary`, `tertiary` and `danger`. `ghost` is gone. Brand is the yellow fill, primary is the inverse fill, secondary is the outlined control, tertiary is the quiet control, and danger is the red fill. Default role is `brand`.
 
 ### Added
 

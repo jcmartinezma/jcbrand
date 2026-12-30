@@ -1,175 +1,164 @@
 .btn {
+	box-sizing: border-box;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: var(--spacing-xs);
-	height: 40px;
+	gap: var(--spacing-2xs);
+	height: var(--spacing-3xl);
 	padding: 0 var(--spacing-sm);
-	border: var(--border-default);
-	background: transparent;
-	color: var(--color-text-neutral-base-idle-strong);
+	border: 0;
+	border-radius: var(--radius-sm);
+	background: var(--btn-bg, transparent);
+	box-shadow: inset 0 0 0 var(--border-width-sm) var(--btn-border, transparent);
+	color: var(--btn-fg);
 	font: var(--typo-label);
 	letter-spacing: var(--text-letterSpacing-md);
 	text-decoration: none;
 	cursor: pointer;
 	transition:
-		border-color var(--transition-fast),
+		background-color var(--transition-fast),
+		box-shadow var(--transition-fast),
 		color var(--transition-fast);
 }
 
 .btn--small {
-	gap: var(--spacing-2xs);
-	height: var(--spacing-lg);
-	padding: 0 var(--spacing-xs);
-	font: var(--typo-caption);
-	letter-spacing: var(--text-letterSpacing-sm);
+	height: var(--spacing-2xl);
 }
 
-.btn--small .btn__icon {
-	width: var(--spacing-sm);
-	height: var(--spacing-sm);
-}
-
-.btn--small.btn--icon-only {
-	width: var(--spacing-lg);
+.btn--icon-only {
+	width: var(--spacing-3xl);
 	padding: 0;
 }
 
-.btn--small.btn--ghost {
-	width: var(--spacing-md);
-	height: var(--spacing-md);
-}
-
-.btn--small.btn--ghost .btn__icon {
-	width: var(--spacing-sm);
-	height: var(--spacing-sm);
+.btn--small.btn--icon-only {
+	width: var(--spacing-2xl);
 }
 
 .btn:hover {
 	text-decoration: none;
-	color: var(--color-text-neutral-base-idle-strong);
+	background: var(--btn-bg-hover, var(--btn-bg, transparent));
+	box-shadow: inset 0 0 0 var(--border-width-sm) var(--btn-border-hover, var(--btn-border, transparent));
+	color: var(--btn-fg-hover, var(--btn-fg));
 }
 
-.btn:hover .btn__icon {
-	background-color: var(--color-text-neutral-base-idle-strong);
+.btn:active {
+	background: var(--btn-bg-active, var(--btn-bg, transparent));
+	box-shadow: inset 0 0 0 var(--border-width-sm) var(--btn-border-active, var(--btn-border, transparent));
+	color: var(--btn-fg-active, var(--btn-fg));
 }
 
 .btn:focus-visible {
-	outline: var(--border-width-sm) solid var(--color-bg-surface-canvas);
-	outline-offset: 0;
-	box-shadow: 0 0 0 3px var(--color-outline);
+	outline: var(--border-width-sm) solid var(--color-outline);
+	outline-offset: var(--border-width-md);
+}
+
+.btn--brand {
+	--btn-bg: var(--color-bg-brand);
+	--btn-bg-hover: var(--color-bg-brand-hover);
+	--btn-bg-active: var(--color-bg-brand-active);
+	--btn-bg-disabled: var(--color-bg-brand-disabled);
+	--btn-fg: var(--color-text-on-brand);
+	--btn-fg-hover: var(--color-text-on-brand-hover);
+	--btn-fg-active: var(--color-text-on-brand-active);
+	--btn-fg-disabled: var(--color-text-on-brand-disabled);
+	--btn-icon: var(--color-icon-on-brand);
+	--btn-icon-hover: var(--color-icon-on-brand-hover);
+	--btn-icon-active: var(--color-icon-on-brand-active);
+	--btn-icon-disabled: var(--color-icon-on-brand-disabled);
+}
+
+.btn--primary {
+	--btn-bg: var(--color-bg-inverse);
+	--btn-bg-hover: var(--color-bg-inverse-hover);
+	--btn-bg-active: var(--color-bg-inverse-active);
+	--btn-bg-disabled: var(--color-bg-inverse-disabled);
+	--btn-fg: var(--color-text-on-inverse);
+	--btn-fg-hover: var(--color-text-on-inverse-hover);
+	--btn-fg-active: var(--color-text-on-inverse-active);
+	--btn-fg-disabled: var(--color-text-on-inverse-disabled);
+	--btn-icon: var(--color-icon-on-inverse);
+	--btn-icon-hover: var(--color-icon-on-inverse-hover);
+	--btn-icon-active: var(--color-icon-on-inverse-active);
+	--btn-icon-disabled: var(--color-icon-on-inverse-disabled);
+}
+
+.btn--secondary {
+	--btn-border: var(--color-border-primary);
+	--btn-border-hover: var(--color-border-hover);
+	--btn-border-active: var(--color-border-active);
+	--btn-border-disabled: var(--color-border-disabled);
+	--btn-fg: var(--color-text-primary);
+	--btn-fg-disabled: var(--color-text-disabled);
+	--btn-icon: var(--color-icon-primary);
+	--btn-icon-disabled: var(--color-icon-disabled);
+}
+
+.btn--tertiary {
+	--btn-bg-hover: var(--color-bg-highlight);
+	--btn-bg-active: var(--color-bg-highlight);
+	--btn-border-active: var(--color-border-secondary);
+	--btn-fg: var(--color-text-primary);
+	--btn-fg-disabled: var(--color-text-disabled);
+	--btn-icon: var(--color-icon-secondary);
+	--btn-icon-disabled: var(--color-icon-disabled);
+}
+
+.btn--danger {
+	--btn-bg: var(--color-bg-danger);
+	--btn-bg-hover: var(--color-bg-danger-hover);
+	--btn-bg-active: var(--color-bg-danger-active);
+	--btn-bg-disabled: var(--color-bg-danger-disabled);
+	--btn-fg: var(--color-text-on-danger);
+	--btn-fg-hover: var(--color-text-on-danger-hover);
+	--btn-fg-active: var(--color-text-on-danger-active);
+	--btn-fg-disabled: var(--color-text-on-danger-disabled);
+	--btn-icon: var(--color-icon-on-danger);
+	--btn-icon-hover: var(--color-icon-on-danger-hover);
+	--btn-icon-active: var(--color-icon-on-danger-active);
+	--btn-icon-disabled: var(--color-icon-on-danger-disabled);
 }
 
 .btn--disabled,
 .btn:disabled {
 	cursor: not-allowed;
 	pointer-events: none;
-	border-color: var(--color-border-neutral-base-disabled-default);
-	color: var(--color-text-neutral-base-disabled-default);
+	background: var(--btn-bg-disabled, transparent);
+	box-shadow: inset 0 0 0 var(--border-width-sm) var(--btn-border-disabled, transparent);
+	color: var(--btn-fg-disabled);
 }
 
-.btn--disabled .btn__icon,
-.btn:disabled .btn__icon {
-	background-color: var(--color-text-neutral-base-disabled-default);
-}
-
-.btn--primary {
-	border-color: var(--color-border-neutral-base-idle-default);
-}
-
-.btn--primary:hover {
-	border-color: var(--color-border-neutral-base-hover-default);
-}
-
-.btn--secondary {
-	border-color: transparent;
-}
-
-.btn--secondary:hover {
-	border-color: var(--color-border-neutral-base-idle-default);
-}
-
-.btn--danger {
-	border-color: var(--color-border-action-error-idle-default);
-	color: var(--color-text-action-error-idle-default);
-}
-
-.btn--danger:hover {
-	border-color: var(--color-border-action-error-hover-default);
-	color: var(--color-text-action-error-hover-default);
-}
-
-.btn--danger .btn__icon {
-	background-color: var(--color-icon-action-error-idle-default);
-}
-
-.btn--danger:hover .btn__icon {
-	background-color: var(--color-icon-action-error-hover-default);
-}
-
-.btn--danger.btn--disabled,
-.btn--danger:disabled {
-	border-color: var(--color-border-action-error-disabled-default);
-	color: var(--color-text-action-error-disabled-default);
-}
-
-.btn--danger.btn--disabled .btn__icon,
-.btn--danger:disabled .btn__icon {
-	background-color: var(--color-icon-action-error-disabled-default);
-}
-
-.btn--ghost {
-	width: var(--spacing-lg);
-	height: var(--spacing-lg);
-	padding: 0;
-	border-color: transparent;
-}
-
-.btn--ghost:hover {
-	border-color: transparent;
-}
-
-.btn--ghost.btn--disabled,
-.btn--ghost:disabled {
-	border-color: transparent;
-}
-
-.btn--ghost .btn__icon {
-	width: calc(var(--spacing-sm) + var(--spacing-2xs));
-	height: calc(var(--spacing-sm) + var(--spacing-2xs));
-	background-color: var(--color-icon-neutral-base-idle-default);
-}
-
-.btn--ghost:hover .btn__icon {
-	background-color: var(--color-icon-neutral-base-hover-strong);
-}
-
-.btn--ghost.btn--disabled .btn__icon,
-.btn--ghost:disabled .btn__icon {
-	background-color: var(--color-icon-neutral-base-disabled-default);
-}
-
-.btn--icon-only {
-	padding: 0 var(--spacing-xs);
-}
-
-.btn--ghost.btn--icon-only {
-	padding: 0;
+.btn__label {
+	padding-inline: var(--spacing-2xs);
+	white-space: nowrap;
 }
 
 .btn__icon {
 	display: block;
-	width: calc(var(--spacing-sm) + var(--spacing-2xs));
-	height: calc(var(--spacing-sm) + var(--spacing-2xs));
+	width: var(--spacing-xl);
+	height: var(--spacing-xl);
 	flex-shrink: 0;
-	background-color: var(--color-text-neutral-base-idle-default);
-	mask: var(--btn-icon) center / contain no-repeat;
-	-webkit-mask: var(--btn-icon) center / contain no-repeat;
+	background-color: var(--btn-icon);
+	mask: var(--btn-icon-src) center / contain no-repeat;
+	-webkit-mask: var(--btn-icon-src) center / contain no-repeat;
 	transition: background-color var(--transition-fast);
 }
 
-.btn__label {
-	white-space: nowrap;
+.btn--small .btn__icon {
+	width: var(--spacing-lg);
+	height: var(--spacing-lg);
+}
+
+.btn:hover .btn__icon {
+	background-color: var(--btn-icon-hover, var(--btn-icon));
+}
+
+.btn:active .btn__icon {
+	background-color: var(--btn-icon-active, var(--btn-icon));
+}
+
+.btn--disabled .btn__icon,
+.btn:disabled .btn__icon {
+	background-color: var(--btn-icon-disabled, var(--btn-icon));
 }
 
 @media (prefers-reduced-motion: reduce) {
