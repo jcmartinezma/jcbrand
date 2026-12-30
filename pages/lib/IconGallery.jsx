@@ -58,12 +58,12 @@ const GROUPS = [
 ];
 
 const COLOR_SAMPLES = [
-  { label: "strong", token: "--color-icon-neutral-base-idle-strong" },
-  { label: "default", token: "--color-icon-neutral-base-idle-default" },
-  { label: "subtle", token: "--color-icon-neutral-base-idle-subtle" },
-  { label: "accent", token: "--color-icon-action-base-idle-default" },
-  { label: "error", token: "--color-icon-action-error-idle-default" },
-  { label: "disabled", token: "--color-icon-neutral-base-disabled-default" },
+  { label: "primary", token: "--color-icon-primary" },
+  { label: "secondary", token: "--color-icon-secondary" },
+  { label: "tertiary", token: "--color-icon-tertiary" },
+  { label: "brand", token: "--color-icon-brand" },
+  { label: "on-error", token: "--color-icon-on-error" },
+  { label: "disabled", token: "--color-icon-disabled" },
 ];
 
 function IconGlyph({ src, render, color }) {
@@ -75,7 +75,7 @@ function IconGlyph({ src, render, color }) {
       className="jc-icon-mask"
       style={{
         "--jc-icon": `url(${src})`,
-        backgroundColor: color ? `var(${color})` : "var(--color-icon-neutral-base-idle-strong)",
+        backgroundColor: color ? `var(${color})` : "var(--color-icon-primary)",
       }}
       aria-hidden="true"
     />

@@ -1,33 +1,34 @@
 {
   "$schema": "../../schemas/dtcg-format.2025.10.json",
   "radius": {
+    "$description": "Corner radius.",
     "$type": "dimension",
     "none": {
-      "$value": "{radius.0}",
+      "$value": "0px",
       "$description": "Sharp corners"
     },
     "sm": {
-      "$value": "{radius.100}",
-      "$description": "4px compact controls"
+      "$value": "6px",
+      "$description": "Compact controls"
     },
     "md": {
-      "$value": "{radius.200}",
-      "$description": "8px"
+      "$value": "10px",
+      "$description": "Default controls"
     },
     "lg": {
-      "$value": "{radius.300}",
-      "$description": "16px cards"
+      "$value": "16px",
+      "$description": "Cards"
     },
     "xl": {
-      "$value": "{radius.400}",
-      "$description": "32px"
+      "$value": "32px",
+      "$description": "Large surfaces"
     },
     "2xl": {
-      "$value": "{radius.500}",
-      "$description": "64px"
+      "$value": "64px",
+      "$description": "Extra large surfaces"
     },
     "rounded": {
-      "$value": "{radius.full}",
+      "$value": "400px",
       "$description": "Pills"
     }
   }

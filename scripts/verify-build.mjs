@@ -31,7 +31,8 @@ const flatten = (node, path = [], out = [], type = node.$type) => {
   for (const [key, value] of Object.entries(node)) {
     if (key.startsWith('$') || typeof value !== 'object' || value === null) continue;
     if ('$value' in value) out.push({ path: [...path, key].join('.'), tok: { ...value, $type: value.$type ?? type } });
-    else flatten(value, [...path, key], out, value.$type ?? type);
+    // A role can be both a token and a group (color.bg.brand and color.bg.brand.hover).
+    flatten(value, [...path, key], out, value.$type ?? type);
   }
   return out;
 };
@@ -128,16 +129,16 @@ const expectSpot = (selector, name, value) => {
   const got = spot(selector, name);
   if (got !== value) fail(`spot ${selector} ${name}: "${got}" ≠ "${value}"`);
 };
-expectSpot(':root', '--motion-curve-linear', 'cubic-bezier(0, 0.0009, 1, 1)');
-expectSpot(':root', '--opacity-00', '0%');
-expectSpot(':root', '--opacity-100', '20%');
-expectSpot(':root', '--font-family-font-1', '"Rethink Sans"');
-expectSpot(':root', '--shadow-xs', '0 var(--shadow-y-100) var(--shadow-blur-100) var(--shadow-spread-0) rgb(0 0 0 / 0.16)');
-expectSpot(':root', '--color-bg-surface-canvas', 'var(--color-gray-950)');
-expectSpot('[data-theme="light"]', '--color-bg-surface-canvas', 'var(--color-white)');
-expectSpot(':root', '--text-leading-lg', 'var(--font-height-500)');
-expectSpot(':root', '--text-leading-xl', 'var(--font-height-400)');
-expectSpot(':root', '--text-face-display', 'var(--font-family-font-1), sans-serif');
+expectSpot(':root', '--motion-easing-linear', 'cubic-bezier(0, 0.0009, 1, 1)');
+expectSpot(':root', '--opacity-0', '0%');
+expectSpot(':root', '--opacity-10', '10%');
+expectSpot(':root', '--text-face-display', '"Rethink Sans"');
+expectSpot(':root', '--shadow-xs', '0px var(--shadow-y-100) var(--shadow-blur-100) var(--shadow-spread-0) var(--color-shadow-xs)');
+expectSpot(':root', '--color-bg-canvas', 'var(--color-gray-950)');
+expectSpot('[data-theme="light"]', '--color-bg-canvas', 'var(--color-gray-50)');
+expectSpot(':root', '--text-leading-lg', '30px');
+expectSpot(':root', '--text-leading-xl', '31px');
+expectSpot(':root', '--spacing-sm', '12px');
 expectSpot(':root', '--typo-heading-2', 'normal normal var(--text-weight-bold) normal var(--text-size-3xl)/var(--text-leading-2xl) var(--text-face-display)');
 
 const rootCount = allExpected.get(':root')?.size ?? 0;

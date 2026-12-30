@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/dtcg-format.2025.10.json",
   "gradient": {
-    "$description": "Linear gradients, top to bottom.",
+    "$description": "Linear gradients from the Figma paint styles, top to bottom.",
     "$type": "gradient",
     "primary": {
       "$value": [

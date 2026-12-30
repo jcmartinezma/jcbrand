@@ -2,22 +2,22 @@
   "$schema": "../../schemas/dtcg-format.2025.10.json",
   "border": {
     "width": {
-      "$description": "Widths.",
+      "$description": "Stroke widths.",
       "$type": "dimension",
       "sm": {
-        "$value": "{border.100}",
-        "$description": "1px hairline"
+        "$value": "1px",
+        "$description": "Hairline"
       },
       "md": {
-        "$value": "{border.200}",
+        "$value": "2px",
         "$description": "2px"
       },
       "lg": {
-        "$value": "{border.300}",
+        "$value": "3px",
         "$description": "3px"
       },
       "xl": {
-        "$value": "{border.400}",
+        "$value": "4px",
         "$description": "4px"
       }
     }

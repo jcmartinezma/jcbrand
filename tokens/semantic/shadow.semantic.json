@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schemas/dtcg-format.2025.10.json",
+  "shadow": {
+    "$description": "Shadow parts. Composites assemble offset, blur, spread and the semantic shadow color.",
+    "y": {
+      "100": {
+        "$value": "1px",
+        "$description": "1px"
+      },
+      "200": {
+        "$value": "2px",
+        "$description": "2px"
+      },
+      "300": {
+        "$value": "4px",
+        "$description": "4px"
+      },
+      "400": {
+        "$value": "6px",
+        "$description": "6px"
+      },
+      "500": {
+        "$value": "8px",
+        "$description": "8px"
+      },
+      "600": {
+        "$value": "12px",
+        "$description": "12px"
+      },
+      "700": {
+        "$value": "24px",
+        "$description": "24px"
+      },
+      "$description": "Vertical offsets.",
+      "$type": "dimension"
+    },
+    "blur": {
+      "100": {
+        "$value": "2px",
+        "$description": "2px"
+      },
+      "200": {
+        "$value": "4px",
+        "$description": "4px"
+      },
+      "300": {
+        "$value": "8px",
+        "$description": "8px"
+      },
+      "400": {
+        "$value": "12px",
+        "$description": "12px"
+      },
+      "500": {
+        "$value": "16px",
+        "$description": "16px"
+      },
+      "600": {
+        "$value": "24px",
+        "$description": "24px"
+      },
+      "700": {
+        "$value": "48px",
+        "$description": "48px"
+      },
+      "$description": "Shadow blur radii.",
+      "$type": "dimension"
+    },
+    "spread": {
+      "0": {
+        "$value": "0px",
+        "$description": "No spread"
+      },
+      "100": {
+        "$value": "1px",
+        "$description": "1px"
+      },
+      "$description": "Shadow spreads.",
+      "$type": "dimension"
+    },
+    "opacity": {
+      "100": {
+        "$value": 0.12,
+        "$description": "12%"
+      },
+      "200": {
+        "$value": 0.14,
+        "$description": "14%"
+      },
+      "300": {
+        "$value": 0.16,
+        "$description": "16%"
+      },
+      "400": {
+        "$value": 0.18,
+        "$description": "18%"
+      },
+      "500": {
+        "$value": 0.2,
+        "$description": "20%"
+      },
+      "600": {
+        "$value": 0.22,
+        "$description": "22%"
+      },
+      "$description": "Shadow alphas kept from the Figma semantic scale.",
+      "$type": "number"
+    }
+  }
+}

@@ -49,13 +49,13 @@ Layers match Bravo’s model; **values** are JC’s.
 
 | Layer | Path | What it holds | CSS selector |
 |---|---|---|---|
-| Core | `tokens/core/*.core.json` | Raw palette, type, spacing, radius, motion, blur, opacity, shadow parts, stroke | `:root` |
-| Semantic | `tokens/semantic/*.semantic.json` | Roles that alias core (dark color roles live here) | `:root` |
+| Core | `tokens/core/color.core.json`, `tokens/core/opacity.core.json` | Raw palette and opacity | `:root` |
+| Semantic | `tokens/semantic/*.semantic.json` | Roles. Color aliases core. Type, spacing, radius, motion, blur, border and shadow parts carry their own values. Dark color roles live here | `:root` |
 | Theme | `tokens/theme/light/color.semantic.json` | Color roles that differ in light | `[data-theme="light"]` |
 | Composite | `tokens/composite/*.composite.json` | Typography, shadow, transition, border, gradient shorthands | `:root` |
 
 Naming: path joined with `-`, prefixed with `--`  
-(`color.bg.surface.canvas` → `--color-bg-surface-canvas`).
+(`color.bg.canvas` → `--color-bg-canvas`).
 
 Aliases emit as `var(--target)`. A string that mixes an alias and a literal (`{font.family.font-1}, sans-serif`, `color-mix(...)`) keeps the literal and replaces each `{path}`. The light file uses the same paths as dark; the build nests it under `theme-light` so Style Dictionary does not overwrite `:root` — that prefix does not reach the CSS.
 
@@ -89,9 +89,9 @@ Storybook and docs pages under `pages/` are the visual catalog. Demo components 
 
 - Import once in the global entry, **fonts first**, then tokens.
 - In components, use semantic/composite custom properties only (`--color-bg-*`, `--color-text-*`, `--typo-*`, `--spacing-*`, `--radius-*`, …).
-- Forbidden in component styles: raw hex/`rgb(`/`hsl(`, brand px, hand-written `font-family`, core primitives (`--color-gray-*`, `--spacing-100`, …), and another design system’s scale (Tailwind gray/indigo, default `rounded-md`, etc.).
+- Forbidden in component styles: raw hex/`rgb(`/`hsl(`, brand px, hand-written `font-family`, core primitives (`--color-gray-*`, `--color-yellow-*`, `--opacity-*`), and another design system’s scale (Tailwind gray/indigo, default `rounded-md`, etc.).
 - Typography: no scale classes in HTML (`text-xl`, `font-bold`). Prefer `font: var(--typo-…)` plus a `--text-letterSpacing-*`, or compose face/size/weight/leading/tracking in the component rule.
-- Accent (green): at most one emphasis per view. Respect WCAG AA and the contrast pairs in the guide.
+- Accent (yellow): at most one emphasis per view. Respect WCAG AA and the contrast pairs in the guide.
 - Keep keyboard focus: `:focus-visible`.
 
 Full recipes (CSS, Tailwind, Next.js, Astro) and brand rules: [`reference/guide.md`](reference/guide.md).  

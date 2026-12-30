@@ -3,18 +3,18 @@
   "border": {
     "default": {
       "$type": "border",
-      "$description": "Default neutral outline",
+      "$description": "Default outline",
       "$value": {
-        "color": "{color.border.neutral.base.idle.subtle}",
+        "color": "{color.border.primary}",
         "width": "{border.width.sm}",
         "style": "solid"
       }
     },
     "strong": {
       "$type": "border",
-      "$description": "High-contrast neutral outline",
+      "$description": "High-contrast outline",
       "$value": {
-        "color": "{color.border.neutral.base.idle.strong}",
+        "color": "{color.border.active}",
         "width": "{border.width.sm}",
         "style": "solid"
       }

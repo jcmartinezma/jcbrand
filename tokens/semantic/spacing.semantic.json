@@ -1,46 +1,71 @@
 {
   "$schema": "../../schemas/dtcg-format.2025.10.json",
   "spacing": {
+    "$description": "Spacing scale. Values are direct; there is no core spacing step.",
     "$type": "dimension",
     "2xs": {
-      "$value": "{spacing.100}",
+      "$value": "4px",
       "$description": "4px"
     },
     "xs": {
-      "$value": "{spacing.200}",
+      "$value": "8px",
       "$description": "8px"
     },
     "sm": {
-      "$value": "{spacing.300}",
-      "$description": "16px"
+      "$value": "12px",
+      "$description": "12px"
     },
     "md": {
-      "$value": "{spacing.400}",
-      "$description": "24px"
+      "$value": "16px",
+      "$description": "16px"
     },
     "lg": {
-      "$value": "{spacing.500}",
-      "$description": "32px"
+      "$value": "20px",
+      "$description": "20px"
     },
     "xl": {
-      "$value": "{spacing.600}",
-      "$description": "64px"
+      "$value": "24px",
+      "$description": "24px"
     },
     "2xl": {
-      "$value": "{spacing.700}",
-      "$description": "128px"
+      "$value": "32px",
+      "$description": "32px"
     },
     "3xl": {
-      "$value": "{spacing.800}",
-      "$description": "256px"
+      "$value": "40px",
+      "$description": "40px"
     },
     "4xl": {
-      "$value": "{spacing.900}",
-      "$description": "320px"
+      "$value": "48px",
+      "$description": "48px"
     },
     "5xl": {
-      "$value": "{spacing.1000}",
-      "$description": "400px"
+      "$value": "56px",
+      "$description": "56px"
+    },
+    "6xl": {
+      "$value": "64px",
+      "$description": "64px"
+    },
+    "7xl": {
+      "$value": "88px",
+      "$description": "88px"
+    },
+    "8xl": {
+      "$value": "96px",
+      "$description": "96px"
+    },
+    "9xl": {
+      "$value": "114px",
+      "$description": "114px"
+    },
+    "10xl": {
+      "$value": "125px",
+      "$description": "125px"
+    },
+    "11xl": {
+      "$value": "150px",
+      "$description": "150px"
     }
   }
 }

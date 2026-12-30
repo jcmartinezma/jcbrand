@@ -1,21 +1,15 @@
 // Lee los JSON DTCG de tokens/ y los aplana.
 // Las páginas de Storybook pintan esto: no hay hex ni px copiados a mano.
 import { formatTokenValue } from "../../scripts/format-css.mjs";
-import coreBlur from "../../tokens/core/blur.core.json" with { type: "json" };
-import coreBorder from "../../tokens/core/border.core.json" with { type: "json" };
 import coreColor from "../../tokens/core/color.core.json" with { type: "json" };
-import coreMotion from "../../tokens/core/motion.core.json" with { type: "json" };
 import coreOpacity from "../../tokens/core/opacity.core.json" with { type: "json" };
-import coreRadius from "../../tokens/core/radius.core.json" with { type: "json" };
-import coreShadow from "../../tokens/core/shadow.core.json" with { type: "json" };
-import coreSpacing from "../../tokens/core/spacing.core.json" with { type: "json" };
-import coreTypography from "../../tokens/core/typography.core.json" with { type: "json" };
 import semanticBlur from "../../tokens/semantic/blur.semantic.json" with { type: "json" };
 import semanticBorder from "../../tokens/semantic/border.semantic.json" with { type: "json" };
 import semanticColorDark from "../../tokens/semantic/color.semantic.json" with { type: "json" };
 import semanticColorLight from "../../tokens/theme/light/color.semantic.json" with { type: "json" };
 import semanticMotion from "../../tokens/semantic/motion.semantic.json" with { type: "json" };
 import semanticRadius from "../../tokens/semantic/radius.semantic.json" with { type: "json" };
+import semanticShadow from "../../tokens/semantic/shadow.semantic.json" with { type: "json" };
 import semanticSpacing from "../../tokens/semantic/spacing.semantic.json" with { type: "json" };
 import semanticTypography from "../../tokens/semantic/typography.semantic.json" with { type: "json" };
 import compositeBorder from "../../tokens/composite/border.composite.json" with { type: "json" };
@@ -30,21 +24,15 @@ const ALIAS = /^\{([^}]+)\}$/;
 const FILES = [
   { category: "color", layer: "core", path: "tokens/core/color.core.json", data: coreColor },
   { category: "color", layer: "semantic", path: "tokens/semantic/color.semantic.json", data: semanticColorDark },
-  { category: "typography", layer: "core", path: "tokens/core/typography.core.json", data: coreTypography },
   { category: "typography", layer: "semantic", path: "tokens/semantic/typography.semantic.json", data: semanticTypography },
   { category: "typography", layer: "composite", path: "tokens/composite/typography.composite.json", data: compositeTypography },
-  { category: "spacing", layer: "core", path: "tokens/core/spacing.core.json", data: coreSpacing },
   { category: "spacing", layer: "semantic", path: "tokens/semantic/spacing.semantic.json", data: semanticSpacing },
-  { category: "radius", layer: "core", path: "tokens/core/radius.core.json", data: coreRadius },
   { category: "radius", layer: "semantic", path: "tokens/semantic/radius.semantic.json", data: semanticRadius },
-  { category: "shadow", layer: "core", path: "tokens/core/shadow.core.json", data: coreShadow },
+  { category: "shadow", layer: "semantic", path: "tokens/semantic/shadow.semantic.json", data: semanticShadow },
   { category: "shadow", layer: "composite", path: "tokens/composite/shadow.composite.json", data: compositeShadow },
-  { category: "motion", layer: "core", path: "tokens/core/motion.core.json", data: coreMotion },
   { category: "motion", layer: "semantic", path: "tokens/semantic/motion.semantic.json", data: semanticMotion },
   { category: "motion", layer: "composite", path: "tokens/composite/transition.composite.json", data: compositeTransition },
-  { category: "blur", layer: "core", path: "tokens/core/blur.core.json", data: coreBlur },
   { category: "blur", layer: "semantic", path: "tokens/semantic/blur.semantic.json", data: semanticBlur },
-  { category: "border", layer: "core", path: "tokens/core/border.core.json", data: coreBorder },
   { category: "border", layer: "semantic", path: "tokens/semantic/border.semantic.json", data: semanticBorder },
   { category: "border", layer: "composite", path: "tokens/composite/border.composite.json", data: compositeBorder },
   { category: "gradient", layer: "composite", path: "tokens/composite/gradient.composite.json", data: compositeGradient },
@@ -54,7 +42,7 @@ const FILES = [
 const GROUP_LABELS = {
   "color.base": "White and black",
   "color.gray": "Gray",
-  "color.orange": "Orange",
+  "color.yellow": "Yellow",
   "color.red": "Red",
   "color.green": "Green",
   "color.blue": "Blue",
@@ -63,6 +51,10 @@ const GROUP_LABELS = {
   "color.text": "Text",
   "color.icon": "Icon",
   "color.border": "Border",
+  "color.outline": "Outline",
+  "color.outline-detail": "Outline detail",
+  "color.shadow": "Shadow",
+  "color.illustration": "Illustration",
   "font.family": "Families",
   "font.size": "Sizes",
   "font.weight": "Weights",
@@ -121,7 +113,7 @@ function flatten(node, path = [], type = node?.$type) {
     if (key.startsWith("$") || !value || typeof value !== "object") continue;
     const next = [...path, key];
     if (isToken(value)) tokens.push(normalize(next, { ...value, $type: value.$type ?? type }));
-    else tokens.push(...flatten(value, next, value.$type ?? type));
+    tokens.push(...flatten(value, next, value.$type ?? type));
   }
   return tokens;
 }
@@ -230,7 +222,9 @@ export function paint(token) {
   if (typeof token?.raw === "string" && token.raw.includes("color-mix")) {
     return token.raw.replace(/\{([^}]+)\}/g, (_, ref) => {
       const leaf = resolveLeaf(byPath.get(ref.trim()));
-      return typeof leaf?.raw === "string" ? leaf.raw : "transparent";
+      if (typeof leaf?.raw === "string") return leaf.raw;
+      if (typeof leaf?.raw === "number" && leaf.cssFormat === "percent") return `${Math.round(leaf.raw * 100)}%`;
+      return "transparent";
     });
   }
   const leaf = resolveLeaf(token);

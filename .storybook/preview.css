@@ -5,8 +5,8 @@
 
 html,
 body {
-  background: var(--color-bg-surface-canvas);
-  color: var(--color-text-neutral-base-idle-strong);
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
   font-family: var(--text-face-base);
   font-size: var(--text-size-md);
   font-weight: var(--text-weight-normal);
@@ -17,18 +17,18 @@ body {
 #storybook-root,
 .sb-show-main,
 .docs-story {
-  background: var(--color-bg-surface-canvas);
-  color: var(--color-text-neutral-base-idle-strong);
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
 }
 
 .sbdocs.sbdocs-wrapper {
-  background: var(--color-bg-surface-canvas) !important;
-  color: var(--color-text-neutral-base-idle-strong);
+  background: var(--color-bg-canvas) !important;
+  color: var(--color-text-primary);
   padding-block: var(--spacing-xl) !important;
 }
 
 .sbdocs.sbdocs-content {
-  color: var(--color-text-neutral-base-idle-strong);
+  color: var(--color-text-primary);
   font-family: var(--text-face-base);
   font-size: var(--text-size-md);
   line-height: var(--text-leading-md);
@@ -36,7 +36,7 @@ body {
 }
 
 .sbdocs.sbdocs-content :is(h1, h2, h3, h4, h5, h6) {
-  color: var(--color-text-neutral-base-idle-strong);
+  color: var(--color-text-primary);
   font-family: var(--text-face-display);
   font-weight: var(--text-weight-semibold);
   letter-spacing: var(--text-letterSpacing-xs);
@@ -61,15 +61,15 @@ body {
 }
 
 .sbdocs.sbdocs-content :is(p, li):not(:where(.docs-story *)) {
-  color: var(--color-text-neutral-base-idle-default);
+  color: var(--color-text-secondary);
 }
 
 .sbdocs.sbdocs-content :is(td, th, strong, span):not(:where(.docs-story *)) {
-  color: var(--color-text-neutral-base-idle-strong);
+  color: var(--color-text-primary);
 }
 
 .sbdocs.sbdocs-content a:not(:where(.docs-story *)) {
-  color: var(--color-text-neutral-base-idle-strong);
+  color: var(--color-text-primary);
   text-underline-offset: 0.18em;
   text-decoration-color: var(--color-border-neutral-base-idle-default);
   transition: color var(--motion-speed-fast) var(--motion-easing-out),
@@ -77,14 +77,14 @@ body {
 }
 
 .sbdocs.sbdocs-content a:not(:where(.docs-story *)):hover {
-  color: var(--color-text-neutral-base-hover-default);
+  color: var(--color-text-primary);
   text-decoration-color: var(--color-border-neutral-base-hover-default);
 }
 
 .sbdocs.sbdocs-content :is(code, pre, pre code) {
   font-family: var(--text-face-mono);
-  background: var(--color-bg-surface-raised) !important;
-  color: var(--color-text-neutral-base-idle-strong) !important;
+  background: var(--color-bg-raised) !important;
+  color: var(--color-text-primary) !important;
   border-radius: var(--radius-sm);
 }
 
@@ -119,13 +119,13 @@ body {
 }
 
 .sbdocs nav .toc-list-item.is-active-li:not(:has(> .toc-list))::before {
-  border-left-color: var(--color-text-neutral-base-idle-strong) !important;
+  border-left-color: var(--color-text-primary) !important;
 }
 
 .sbdocs .toc-list a,
 .sbdocs nav .toc-list-item > a,
 .sbdocs-toc--custom a {
-  color: var(--color-text-neutral-base-idle-default);
+  color: var(--color-text-secondary);
   font-family: var(--text-face-base);
   font-size: var(--text-size-sm);
 }
@@ -133,15 +133,15 @@ body {
 .sbdocs .toc-list a[aria-current="true"],
 .sbdocs-toc--custom a[data-active="true"],
 .sbdocs nav .toc-list-item.is-active-li > a {
-  color: var(--color-text-neutral-base-idle-strong);
+  color: var(--color-text-primary);
   font-weight: var(--text-weight-semibold);
 }
 
 .jcbrand-preview,
 .jcbrand-docs {
   min-height: 100%;
-  background: var(--color-bg-surface-canvas);
-  color: var(--color-text-neutral-base-idle-strong);
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
 }
 
 .jc-foundation {
@@ -153,7 +153,7 @@ body {
 .jc-source,
 .jc-empty {
   margin: 0;
-  color: var(--color-text-neutral-base-idle-default);
+  color: var(--color-text-secondary);
   font-family: var(--text-face-mono);
   font-size: var(--text-size-xs);
   line-height: var(--text-leading-sm);
@@ -164,7 +164,7 @@ body {
 .sbdocs.sbdocs-content .jc-group > h3,
 .jc-group > h3 {
   margin: 0 0 var(--spacing-md);
-  color: var(--color-text-neutral-base-idle-strong);
+  color: var(--color-text-primary);
   font: var(--typo-heading-4);
   letter-spacing: var(--text-letterSpacing-sm);
 }
@@ -190,7 +190,7 @@ body {
 .sbdocs.sbdocs-content .jc-subgroup > h4,
 .jc-subgroup > h4 {
   margin: 0 0 var(--spacing-sm);
-  color: var(--color-text-neutral-base-idle-default);
+  color: var(--color-text-secondary);
   font: var(--typo-overline);
   letter-spacing: var(--text-letterSpacing-lg);
 }
@@ -204,7 +204,7 @@ body {
   margin: 0 0 var(--spacing-sm);
   font: var(--typo-caption);
   letter-spacing: var(--text-letterSpacing-sm);
-  color: var(--color-text-neutral-base-disabled-default);
+  color: var(--color-text-disabled);
 }
 
 .jc-color-grid,
@@ -220,7 +220,7 @@ body {
   flex-direction: column;
   gap: var(--spacing-xs);
   padding: var(--spacing-sm);
-  background: var(--color-bg-surface-raised);
+  background: var(--color-bg-raised);
   border: var(--border-width-sm) solid var(--color-border-neutral-base-idle-subtle);
   border-radius: var(--radius-none);
 }
@@ -245,7 +245,7 @@ body {
 .jc-swatch-alpha {
   background-image: repeating-conic-gradient(
     var(--color-bg-neutral-base-idle-strong) 0% 25%,
-    var(--color-bg-surface-canvas) 0% 50%
+    var(--color-bg-canvas) 0% 50%
   );
   background-size: var(--spacing-sm) var(--spacing-sm);
 }
@@ -261,8 +261,8 @@ body {
   font-size: var(--text-size-xs);
   line-height: var(--text-leading-xs);
   letter-spacing: var(--text-letterSpacing-md);
-  color: var(--color-text-neutral-base-idle-strong);
-  background: var(--color-bg-surface-canvas);
+  color: var(--color-text-primary);
+  background: var(--color-bg-canvas);
   padding: 0 var(--spacing-2xs);
   border-radius: var(--radius-none);
 }
@@ -286,13 +286,13 @@ body {
   font-family: var(--text-face-mono);
   font-size: var(--text-size-xs);
   line-height: var(--text-leading-sm);
-  color: var(--color-text-neutral-base-idle-default);
+  color: var(--color-text-secondary);
   overflow-wrap: anywhere;
 }
 
 .jc-type-sample {
   margin: 0;
-  color: var(--color-text-neutral-base-idle-strong);
+  color: var(--color-text-primary);
   font-family: var(--text-face-base);
   font-size: var(--text-size-xl);
   font-weight: var(--text-weight-normal);
@@ -318,7 +318,7 @@ body {
 .jc-bar {
   height: var(--spacing-sm);
   min-width: 1px;
-  background: var(--color-text-neutral-base-idle-strong);
+  background: var(--color-text-primary);
 }
 
 .jc-radius,
@@ -344,15 +344,15 @@ body {
     linear-gradient(90deg, var(--color-bg-action-base-idle-default), transparent 70%),
     repeating-linear-gradient(
       135deg,
-      var(--color-text-neutral-base-idle-strong) 0 8px,
-      var(--color-bg-surface-canvas) 8px 16px
+      var(--color-text-primary) 0 8px,
+      var(--color-bg-canvas) 8px 16px
     );
 }
 
 .jc-blur-pane {
   position: absolute;
   inset: var(--spacing-sm);
-  background: var(--color-bg-surface-overlay);
+  background: var(--color-bg-overlay);
   border: var(--border-width-sm) solid var(--color-border-neutral-base-idle-default);
 }
 
@@ -364,7 +364,7 @@ body {
 
 .jc-opacity-chip {
   height: 100%;
-  background: var(--color-text-neutral-base-idle-strong);
+  background: var(--color-text-primary);
 }
 
 .jc-motion {
@@ -379,7 +379,7 @@ body {
   height: var(--spacing-sm);
   margin: var(--spacing-2xs);
   border-radius: var(--radius-rounded);
-  background: var(--color-text-neutral-base-idle-strong);
+  background: var(--color-text-primary);
   animation-name: jc-motion-slide;
   animation-iteration-count: infinite;
   animation-direction: alternate;
@@ -409,7 +409,7 @@ body {
 .jc-table {
   width: 100%;
   border-collapse: collapse;
-  background: var(--color-bg-surface-raised);
+  background: var(--color-bg-raised);
 }
 
 .jc-table th,
@@ -419,7 +419,7 @@ body {
   padding: var(--spacing-xs) var(--spacing-sm);
   border-bottom: var(--border-width-sm) solid var(--color-border-neutral-base-idle-subtle);
   font-size: var(--text-size-sm);
-  color: var(--color-text-neutral-base-idle-strong);
+  color: var(--color-text-primary);
   background: transparent;
 }
 
@@ -427,7 +427,7 @@ body {
   font-family: var(--text-face-mono);
   font-weight: var(--text-weight-normal);
   letter-spacing: var(--text-letterSpacing-md);
-  color: var(--color-text-neutral-base-idle-default);
+  color: var(--color-text-secondary);
 }
 
 .jc-table code {
@@ -494,7 +494,7 @@ body {
   border: none;
   border-bottom: var(--border-width-sm) solid transparent;
   background: transparent;
-  color: var(--color-text-neutral-base-idle-default);
+  color: var(--color-text-secondary);
   font: var(--typo-label);
   letter-spacing: var(--text-letterSpacing-md);
   cursor: pointer;
@@ -504,17 +504,17 @@ body {
 }
 
 .jc-tabs__tab:hover {
-  color: var(--color-text-neutral-base-hover-default);
+  color: var(--color-text-primary);
 }
 
 .jc-tabs__tab:focus-visible {
-  outline: var(--border-width-sm) solid var(--color-bg-surface-canvas);
+  outline: var(--border-width-sm) solid var(--color-bg-canvas);
   outline-offset: 0;
   box-shadow: 0 0 0 3px var(--color-outline);
 }
 
 .jc-tabs__tab--active {
-  color: var(--color-text-neutral-base-idle-strong);
+  color: var(--color-text-primary);
   border-bottom-color: var(--color-border-neutral-base-idle-strong);
 }
 
@@ -557,7 +557,7 @@ body {
 }
 
 .jc-color-layers__toc .toc-list-item > a {
-  color: var(--color-text-neutral-base-idle-default);
+  color: var(--color-text-secondary);
   text-decoration: none;
   font-family: var(--text-face-base);
   font-size: var(--text-size-sm);
@@ -570,12 +570,12 @@ body {
 
 .jc-color-layers__toc .toc-list .toc-list .toc-list-item > a {
   font-size: var(--text-size-xs);
-  color: var(--color-text-neutral-base-idle-subtle);
+  color: var(--color-text-tertiary);
 }
 
 .jc-color-layers__toc .toc-list-item.is-active-li > a,
 .jc-color-layers__toc .toc-list-item > a[aria-current="true"] {
-  color: var(--color-text-neutral-base-idle-strong);
+  color: var(--color-text-primary);
   font-weight: var(--text-weight-semibold);
   text-decoration: none;
 }
@@ -594,7 +594,7 @@ body {
 
 .jc-icon-group-desc {
   margin: 0 0 var(--spacing-sm);
-  color: var(--color-text-neutral-base-idle-default);
+  color: var(--color-text-secondary);
   font-size: var(--text-size-sm);
   line-height: var(--text-leading-sm);
   max-width: 52rem;
@@ -612,8 +612,8 @@ body {
   flex-direction: column;
   gap: var(--spacing-xs);
   padding: var(--spacing-sm);
-  background: var(--color-bg-surface-raised);
-  border: var(--border-width-sm) solid var(--color-border-neutral-base-idle-subtle);
+  background: var(--color-bg-raised);
+  border: var(--border-default);
   border-radius: var(--radius-none);
 }
 
@@ -626,8 +626,8 @@ body {
   align-items: center;
   justify-content: center;
   min-height: var(--spacing-2xl);
-  background: var(--color-bg-surface-canvas);
-  border: var(--border-width-sm) solid var(--color-border-neutral-base-idle-subtle);
+  background: var(--color-bg-canvas);
+  border: var(--border-default);
   border-radius: var(--radius-none);
 }
 

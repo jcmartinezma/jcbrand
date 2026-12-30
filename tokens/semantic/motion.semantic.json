@@ -1,47 +1,56 @@
 {
   "$schema": "../../schemas/dtcg-format.2025.10.json",
   "motion": {
+    "$description": "Duration, delay and easing. Values are direct.",
     "speed": {
       "$description": "Durations by role.",
       "$type": "duration",
       "instant": {
-        "$value": "{motion.duration.0}"
+        "$value": "0s",
+        "$description": "No duration"
       },
       "fast": {
-        "$value": "{motion.duration.100}",
+        "$value": "0.1s",
         "$description": "Hover and micro"
       },
       "exit": {
-        "$value": "{motion.duration.200}"
+        "$value": "0.15s",
+        "$description": "Exits"
       },
       "normal": {
-        "$value": "{motion.duration.300}"
+        "$value": "0.2s",
+        "$description": "Standard UI"
       },
       "enter": {
-        "$value": "{motion.duration.400}"
+        "$value": "0.3s",
+        "$description": "Entrances"
       },
       "slow": {
-        "$value": "{motion.duration.500}"
+        "$value": "0.4s",
+        "$description": "Larger moves"
       },
       "emphasis": {
-        "$value": "{motion.duration.600}"
+        "$value": "0.6s",
+        "$description": "Emphasis"
       }
     },
     "delay": {
       "$description": "Delays.",
       "$type": "duration",
       "none": {
-        "$value": "{motion.delay.0}"
+        "$value": "0s",
+        "$description": "No delay"
       },
       "short": {
-        "$value": "{motion.delay.100}",
+        "$value": "0.05s",
         "$description": "Stagger"
       },
       "medium": {
-        "$value": "{motion.delay.200}"
+        "$value": "0.1s",
+        "$description": "Short wait"
       },
       "long": {
-        "$value": "{motion.delay.300}",
+        "$value": "0.15s",
         "$description": "Deferred"
       }
     },
@@ -49,18 +58,39 @@
       "$description": "Curves by role.",
       "$type": "cubicBezier",
       "linear": {
-        "$value": "{motion.curve.linear}"
+        "$value": [
+          0,
+          0.0009,
+          1,
+          1
+        ],
+        "$description": "Linear"
       },
       "in": {
-        "$value": "{motion.curve.ease-in}",
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ],
         "$description": "Exits"
       },
       "out": {
-        "$value": "{motion.curve.ease-out}",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
         "$description": "Hover and standard UI"
       },
       "in-out": {
-        "$value": "{motion.curve.ease}",
+        "$value": [
+          0,
+          0,
+          0.2,
+          1
+        ],
         "$description": "Entrances"
       }
     }

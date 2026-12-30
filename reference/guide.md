@@ -9,7 +9,7 @@ How to integrate jcbrand into a project and how to apply the brand. The name and
 ### Install
 
 ```bash
-npm install github:jcmartinezma/jcbrand#semver:^0.3.0
+npm install github:jcmartinezma/jcbrand#semver:^0.4.0
 ```
 
 The repo is public: no `.npmrc`, token or registry is needed. Always use `#semver:…` or `#v<version>`; without `#` it installs `main`, which has no version. If the project still has the old GitHub Packages `.npmrc`, uninstall the package, install with the command above and delete those lines.
@@ -42,8 +42,8 @@ The `body` cannot keep the Tailwind or browser preflight. This is the base, and 
 
 ```css
 body {
-  background: var(--color-bg-surface-canvas);
-  color: var(--color-text-neutral-base-idle-strong);
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
   font-family: var(--text-face-base);
   font-size: var(--text-size-md);
   font-weight: var(--text-weight-normal);
@@ -60,8 +60,8 @@ A component has no type utility: the rule gathers the tokens.
 
 ```css
 .card {
-  background: var(--color-bg-surface-raised);
-  color: var(--color-text-neutral-base-idle-strong);
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
   padding: var(--spacing-md);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
@@ -76,12 +76,12 @@ A component has no type utility: the rule gathers the tokens.
 }
 
 .card a {
-  color: var(--color-text-neutral-base-idle-strong);
+  color: var(--color-text-primary);
   transition: color var(--motion-speed-fast) var(--motion-easing-out);
 }
 
 .card a:hover {
-  color: var(--color-text-neutral-base-hover-default);
+  color: var(--color-text-secondary);
 }
 ```
 
@@ -137,8 +137,8 @@ Do not create type utilities (`text-jc-xl`, `font-jc-bold`) or add `fontSize` or
 @import "tailwindcss";
 
 @theme inline {
-  --color-jc-bg-primary: var(--color-bg-surface-canvas);
-  --color-jc-text-primary: var(--color-text-neutral-base-idle-strong);
+  --color-jc-bg-primary: var(--color-bg-canvas);
+  --color-jc-text-primary: var(--color-text-primary);
   --spacing-jc-md: var(--spacing-md);
   --radius-jc-sm: var(--radius-lg);
   --shadow-jc-sm: var(--shadow-sm);
@@ -161,7 +161,7 @@ Same idea in `tailwind.config.js`, with `var()` so the light theme keeps working
 export default {
   theme: {
     extend: {
-      colors: { "jc-bg-primary": "var(--color-bg-surface-canvas)" /* … */ },
+      colors: { "jc-bg-primary": "var(--color-bg-canvas)" /* … */ },
       spacing: { "jc-md": "var(--spacing-md)" /* … */ },
       borderRadius: { "jc-sm": "var(--radius-lg)" /* … */ },
       boxShadow: { "jc-sm": "var(--shadow-sm)" /* … */ },
@@ -230,22 +230,22 @@ They come from [tokens.md](tokens.md). Contrast ratios were calculated with WCAG
 
 ### Palette and use
 
-The brand is a warm-neutral gray, an almost-black background and an acid green accent. Red is danger. Blue is info and the first data series, not a link or focus color.
+The brand is a neutral gray, an almost-black background and a yellow accent (`--color-yellow-300`, `#FDAA1A`). Red is danger. Green is success. Blue is info and the first data series, not a link or focus color.
 
-Paths follow intent, emphasis and state: `color.<bg|text|icon|border>.<neutral|action|feedback|input|data|surface>…`. `default` is the resting tone, `subtle` is quieter, `strong` is the highest contrast.
+Paths follow the Figma roles: `color.<bg|text|icon|border|illustration>.<role>`. State sits on the role when it changes: `hover`, `active`, `disabled`.
 
 | Role | Token | How it is used |
 |---|---|---|
-| Canvas | `--color-bg-surface-canvas` | Page background. |
-| Raised | `--color-bg-surface-raised` | Panels, dialogs, cards. |
-| Band | `--color-bg-neutral-base-idle-strong` | Sections and strong fills. |
-| Inverse | `--color-bg-neutral-base-idle-default` | Blocks that stay light in the dark theme. |
-| Accent | `--color-bg-action-base-idle-default`, `--color-text-action-base-idle-default`, `--color-icon-action-base-idle-default`, `--color-border-action-base-idle-default` | One emphasis per view. No large fills or every link. |
-| Danger | `--color-bg-action-error-idle-default`, `--color-text-feedback-error-idle-default`, `--color-border-action-error-idle-default` | Error and destructive action. Not a second accent. |
-| Text | `--color-text-neutral-base-idle-strong` body; `idle.default` supporting; `idle.subtle` only if contrast allows | Subtle text is metadata, not a paragraph. |
-| Icon | `--color-icon-neutral-base-idle-strong` and the matching quieter steps | Do not reuse a text token when an icon token exists. |
-| Border | `--color-border-neutral-base-idle-strong` the most visible; `idle.default` and `idle.subtle` are soft dividers | Hover is `--color-border-neutral-base-hover-default`. |
-| Scrim | `--color-bg-surface-overlay` | Modal and scrim. |
+| Canvas | `--color-bg-canvas` | Page background. |
+| Raised | `--color-bg-raised` | Panels, dialogs, cards. |
+| Sunken | `--color-bg-sunken` | Fields and inset surfaces. |
+| Inverse | `--color-bg-inverse` | Blocks that flip against the canvas. |
+| Accent | `--color-bg-brand`, `--color-text-brand`, `--color-icon-brand`, `--color-border-brand` | One emphasis per view. No large fills or every link. Text on the accent fill is `--color-text-on-brand`. |
+| Danger | `--color-bg-danger`, `--color-text-error`, `--color-border-danger` | Error and destructive action. Not a second accent. Text on the danger fill is `--color-text-on-danger`. |
+| Text | `--color-text-primary` body; `--color-text-secondary` supporting; `--color-text-tertiary` only if contrast allows | Tertiary text is metadata, not a paragraph. |
+| Icon | `--color-icon-primary`, `--color-icon-secondary`, `--color-icon-tertiary` | Do not reuse a text token when an icon token exists. |
+| Border | `--color-border-hover` when the edge must be seen; `--color-border-primary` and `--color-border-secondary` are quieter | Hover is `--color-border-hover`. |
+| Scrim | `--color-bg-overlay` | Modal and scrim. |
 
 ### Contrast
 
@@ -253,38 +253,33 @@ Threshold (WCAG AA): text 4.5:1; border, icon and focus 3:1. A pair that does no
 
 | Foreground | On | Dark | Light |
 |---|---|---|---|
-| `--color-text-neutral-base-idle-strong` | `--color-bg-surface-canvas` | 16.02 yes | 15.52 yes |
-| `--color-text-neutral-base-idle-strong` | `--color-bg-surface-raised` | 13.50 yes | 13.50 yes |
-| `--color-text-neutral-base-idle-strong` | `--color-bg-neutral-base-idle-strong` | 7.71 yes | 10.58 yes |
-| `--color-text-neutral-base-idle-strong` | `--color-bg-action-base-idle-default` | 6.98 yes | 12.45 yes |
-| `--color-text-neutral-base-idle-strong` | `--color-bg-action-error-idle-default` | 13.97 yes | 8.98 yes |
-| `--color-text-neutral-base-idle-strong` | `--color-bg-feedback-base-idle-default` | 7.71 yes | 6.68 yes |
-| `--color-text-neutral-base-idle-strong` | `--color-bg-feedback-base-idle-subtle` | 13.50 yes | 10.58 yes |
-| `--color-text-neutral-base-idle-strong` | `--color-bg-neutral-base-selected-default` | ~3.0 no | — |
-| `--color-text-neutral-base-idle-default` | `--color-bg-surface-canvas` | 5.34 yes | 6.01 yes |
-| `--color-text-neutral-base-idle-default` | `--color-bg-surface-raised` | 4.50 no (4.497) | 5.22 yes |
-| `--color-text-neutral-base-hover-default` | `--color-bg-surface-canvas` | 12.55 yes | 3.45 no |
-| `--color-text-neutral-base-idle-subtle` | `--color-bg-surface-canvas` | 3.07 no | 3.45 no |
-| `--color-text-neutral-base-idle-subtle` | `--color-bg-surface-raised` | 2.58 no | — |
-| `--color-text-action-base-idle-default` | `--color-bg-surface-canvas` | 10.75 yes | 2.12 no |
-| `--color-text-action-base-idle-default` | `--color-bg-surface-raised` | 9.06 yes | 1.84 no |
-| `--color-text-feedback-error-idle-default` | `--color-bg-surface-canvas` | 4.58 yes | 6.71 yes |
-| `--color-text-feedback-error-idle-default` | `--color-bg-surface-raised` | 3.86 no | — |
-| `--color-text-action-base-idle-inverse` | `--color-bg-neutral-base-idle-default` | 18.42 yes | 1.15 no |
-| `--color-icon-action-base-idle-default` | `--color-bg-surface-canvas` | — | 2.12 no |
-| `--color-border-neutral-base-idle-strong` | `--color-bg-surface-canvas` | 16.02 yes | 3.45 yes |
-| `--color-border-action-base-idle-default` | `--color-bg-surface-canvas` | 5.38 yes | 1.71 no |
-| `--color-border-neutral-base-idle-default` | `--color-bg-surface-canvas` | 2.08 no | 2.32 no |
-| `--color-border-neutral-base-idle-subtle` | `--color-bg-surface-canvas` | 1.19 no | 1.47 no |
-| `--color-border-action-error-idle-default` | `--color-bg-surface-canvas` | 2.08 no | — |
+| `--color-text-primary` | `--color-bg-canvas` | 18.10 yes | 14.10 yes |
+| `--color-text-primary` | `--color-bg-raised` | 16.48 yes | 18.10 yes |
+| `--color-text-secondary` | `--color-bg-canvas` | 5.89 yes | 6.91 yes |
+| `--color-text-secondary` | `--color-bg-raised` | 5.37 yes | 8.86 yes |
+| `--color-text-tertiary` | `--color-bg-canvas` | 4.52 yes | 2.39 no |
+| `--color-text-brand` | `--color-bg-canvas` | 9.43 yes | 1.50 no |
+| `--color-text-brand` | `--color-bg-raised` | 8.59 yes | 1.92 no |
+| `--color-text-on-brand` | `--color-bg-brand` | 9.43 yes | 9.43 yes |
+| `--color-text-error` | `--color-bg-canvas` | 4.56 yes | 6.67 yes |
+| `--color-text-success` | `--color-bg-canvas` | 9.72 yes | 5.32 yes |
+| `--color-text-info` | `--color-bg-canvas` | 4.99 yes | 5.98 yes |
+| `--color-text-on-danger` | `--color-bg-danger` | 5.15 yes | 5.15 yes |
+| `--color-text-on-inverse` | `--color-bg-inverse` | 14.10 yes | 18.10 yes |
+| `--color-icon-primary` | `--color-bg-canvas` | 14.10 yes | 12.84 yes |
+| `--color-icon-brand` | `--color-bg-canvas` | 9.43 yes | 1.50 no |
+| `--color-border-hover` | `--color-bg-canvas` | 7.52 yes | 6.91 yes |
+| `--color-border-brand` | `--color-bg-canvas` | 9.43 yes | 1.50 no |
+| `--color-border-error` | `--color-bg-canvas` | 5.85 yes | 5.22 yes |
+| `--color-border-primary` | `--color-bg-canvas` | 2.04 no | 2.39 no |
+| `--color-outline` | `--color-bg-canvas` | 2.04 no | 1.36 no |
 
 What to do about the "no" rows:
 
-- `--color-text-neutral-base-idle-default` on `--color-bg-surface-raised` in dark stays at 4.497: for body text use `--color-text-neutral-base-idle-strong`.
-- `--color-text-neutral-base-idle-subtle` in dark (3.07) is fine as a non-text stroke, not as a paragraph. `--color-text-neutral-base-idle-strong` on `--color-bg-neutral-base-selected-default` in dark is not a text background.
-- In light, the readable accent is `--color-text-neutral-base-idle-strong` on top of `--color-bg-action-base-idle-default`; for an icon, `--color-icon-neutral-base-idle-strong` or the accent icon on an accent surface.
-- The text inverse is designed for the dark theme: in light, do not pair `--color-text-action-base-idle-inverse` with `--color-bg-neutral-base-idle-default`.
-- `--color-border-neutral-base-idle-default` and `--color-border-neutral-base-idle-subtle` are soft dividers: they do not mark a boundary that must be seen to understand the UI, and they are not focus.
+- In light, `--color-text-brand` and `--color-icon-brand` fail on the canvas. Put `--color-text-on-brand` on `--color-bg-brand`, or use `--color-text-primary` for the label.
+- `--color-text-tertiary` in light is metadata, not a paragraph.
+- `--color-border-primary` is a quiet divider. When the edge must be seen, use `--color-border-hover`.
+- `--color-outline` is the Figma focus color and does not reach 3:1 on the canvas in either theme. Keep the ring, and do not treat that token as a text or icon color.
 
 ### Focus
 
@@ -314,7 +309,7 @@ Coverage vs token weights:
 
 - **Rethink Sans** has no 300. `--text-weight-light` belongs with `--text-face-mono` only; on the display/base face the browser falls back to 400.
 - **IBM Plex Mono** has no 800. `--text-weight-extrabold` is only real on Rethink Sans; on mono it falls back to 700.
-- Weight 500 exists in the mono Medium file, but there is no semantic `--text-weight-*` for 500 (nor for 900).
+- `--text-weight-medium` is 500. There is no semantic weight for 900.
 
 | Role | Family | Size | Weight | Line height | Tracking |
 |---|---|---|---|---|---|
@@ -326,14 +321,14 @@ Coverage vs token weights:
 
 Prefer a composite when the role matches: `font: var(--typo-body)` and the paired `--text-letterSpacing-*` beside it (`--typo-heading-1` … `--typo-code` are listed in [tokens.md](tokens.md)). Otherwise compose the role in the component rule. Never as scale classes in the HTML.
 
-Also: `--text-leading-xl` (30px) is smaller than `--text-size-2xl` (32px); pairing them by name leaves the line height tight. For an xl title use `--text-leading-2xl`.
+Also: `--text-leading-lg` is 30px and `--text-leading-xl` is 31px. Heading 4 pairs `--text-size-xl` with `--text-leading-xl`.
 
 ### Spacing, radius, shadow and motion
 
 The values are in [tokens.md](tokens.md). This is the usage criteria:
 
-- **Spacing:** inside a control, from `--spacing-2xs` to `--spacing-lg`; from `--spacing-xl` up it is section spacing.
-- **Radius:** `sm` on small controls, `lg` on cards, `xl` and `2xl` on large pieces, `rounded` on pills.
+- **Spacing:** inside a control, from `--spacing-2xs` to `--spacing-xl`; from `--spacing-2xl` up it is section spacing.
+- **Radius:** `sm` on small controls, `md` on default controls, `lg` on cards, `xl` and `2xl` on large pieces, `rounded` on pills.
 - **Shadow:** from `--shadow-xs` to `--shadow-xl`, as they are. Do not draw another one with a loose `rgb()`. In the dark theme a black shadow is barely visible: do not replace it with a glow of another color.
 - **Motion:** enter with `--motion-speed-enter` and `--motion-easing-in-out`; leave with `--motion-speed-exit` and `--motion-easing-in`; the hover change with `--motion-speed-fast` and `--motion-easing-out`. A staggered list uses `--motion-delay-short`; something that must wait, `--motion-delay-long`. Do not invent another curve.
 

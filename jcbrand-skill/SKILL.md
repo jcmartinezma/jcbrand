@@ -24,7 +24,7 @@ If a value in `reference/` does not match `styles/`, `styles/` wins. Do not inve
 ## Install
 
 ```bash
-npm install github:jcmartinezma/jcbrand#semver:^0.3.0
+npm install github:jcmartinezma/jcbrand#semver:^0.4.0
 ```
 
 - Always use `#semver:…` or `#v<version>`. Without `#`, npm installs `main`, which changes without a version. Check the latest tag in Releases to write the range.
@@ -39,14 +39,14 @@ Use only **semantic** and **composite** tokens:
 
 - Color: `--color-bg-*`, `--color-text-*`, `--color-icon-*`, `--color-border-*`, `--color-outline`, `--color-illustration-*` (SVG / illustration fills, lines and labels).
 - Type: `--typo-*` for a whole style (plus a `--text-letterSpacing-*`), or `--text-face-*`, `--text-size-*`, `--text-weight-*`, `--text-leading-*`, `--text-letterSpacing-*`.
-- Spacing: `--spacing-2xs` … `--spacing-5xl` (the named ones, not `--spacing-100`).
+- Spacing: `--spacing-2xs` … `--spacing-11xl`.
 - Radius: `--radius-none|sm|md|lg|xl|2xl|rounded`.
 - Shadow: `--shadow-xs|sm|md|lg|xl|focus`.
 - Motion: `--transition-*`, or `--motion-speed-*`, `--motion-delay-*`, `--motion-easing-*`.
 - Blur: `--blur-none|sm|md|lg|xl|2xl`.
 - Stroke: `--border-width-*`, `--border-default`, `--border-strong`.
 
-Forbidden in components: hex, `rgb(`, `hsl(`, brand px values, a hand-written `font-family`, primitives (`--color-gray-*`, `--color-green-*`, `--color-red-*`, `--color-blue-*`, `--color-white`, `--color-black`, `--font-size-*`, `--spacing-100`, …) and utilities from another scale (Tailwind's gray, indigo or `rounded-md`).
+Forbidden in components: hex, `rgb(`, `hsl(`, brand px values, a hand-written `font-family`, primitives (`--color-gray-*`, `--color-yellow-*`, `--color-green-*`, `--color-red-*`, `--color-blue-*`, `--color-white`, `--color-black`) and utilities from another scale (Tailwind's gray, indigo or `rounded-md`).
 
 Opacity only exists as a primitive (`--opacity-*`). For a scrim use `--color-bg-overlay`.
 
@@ -60,7 +60,7 @@ Families: `--text-face-display` and `--text-face-base` (Rethink Sans), `--text-f
 
 - Copy `styles/`, `src/fonts/`, `src/components/` or `src/icons/` into the target repo.
 - A generic UI: Inter, system-ui as the main family, link blue, shadows or radii from another system.
-- Accent (green) in large blocks or on every link: one emphasis per view. Prefer `--color-text-action-base-*`, `--color-text-feedback-*` or `--color-text-data-*`. In light, put strong neutral text on an accent surface instead of green text on the page background.
+- Accent (yellow) in large blocks or on every link: one emphasis per view. Prefer `--color-text-brand`, `--color-bg-brand` or `--color-icon-brand`. In light, put `--color-text-on-brand` on a brand surface instead of yellow text on the page background.
 - Text below WCAG AA 4.5:1, or border, icon and focus below 3:1.
 - Removing the keyboard ring. Use `:focus-visible`, not only `:hover`.
 - Duplicating colors in a `.light` class: the light theme is already inherited through `data-theme="light"`.
@@ -73,12 +73,12 @@ Run it when integrating the brand into existing UI, after updating if the CHANGE
 - **Color:** `#[0-9a-fA-F]{3,8}`, `rgb(`, `hsl(`, `oklch(`, named colors used as design, Tailwind arbitrary values (`bg-[#`, `text-[#`).
 - **Type:** any `font-family` or `font` shorthand that is not `var(--text-face-…)` or `var(--typo-…)`; loose `font-size`, `font-weight`, `line-height` or `letter-spacing`; Google Fonts or `next/font/google`.
 - **Measure:** px in padding, margin, gap, radius, blur or shadow; durations that are not `var(--motion-…)`.
-- **Primitives** in components (`var(--color-gray-`, `var(--color-green-`, `var(--spacing-100)`, `var(--opacity-`…).
+- **Primitives** in components (`var(--color-gray-`, `var(--color-yellow-`, `var(--color-green-`, `var(--opacity-`…).
 - **Names** that the CHANGELOG marks as renamed or removed.
 
 `transparent`, `currentColor` and a reset `0` can stay.
 
-For each finding, propose **one** semantic token from [reference/tokens.md](../reference/tokens.md), chosen by property (background → `--color-bg-*`/`--color-surface-*`, text → `--color-text-*`, border → `--color-border-*`…).
+For each finding, propose **one** semantic token from [reference/tokens.md](../reference/tokens.md), chosen by property (background → `--color-bg-*`, text → `--color-text-*`, border → `--color-border-*`…).
 
 - If the hex or px value is not on the scale, do not round it to another one: say so and use the token for the **role**.
 - If the old token no longer exists, use the CHANGELOG's replacement; if there is none, the semantic token for the same role.

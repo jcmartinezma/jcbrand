@@ -4,7 +4,22 @@ Changes to `@jcmartinezma/jcbrand`, which is installed directly from this public
 
 A change that only touches the skill or the README does not need a new version.
 
-## Unreleased
+## 0.4.0
+
+### Changed
+
+- **Breaking:** token layers follow the Figma file. Core is only `color` and `opacity`. The orange ramp is `color.yellow` (`--color-yellow-*`). Gray steps use the Figma hex values. Opacity steps are `--opacity-0` … `--opacity-90`.
+- **Breaking:** semantic color roles use the Figma names (`--color-bg-canvas`, `--color-bg-brand`, `--color-text-primary`, `--color-border-primary`, `--color-icon-primary`, `--color-outline`, …). The previous intent × emphasis × state names (`--color-bg-surface-canvas`, `--color-text-neutral-base-idle-strong`, …) are gone.
+- **Breaking:** type, spacing, radius, motion, blur, border width and shadow parts are semantic values. They no longer alias a core scale (`--spacing-100`, `--font-size-*`, `--radius-100`, …). Spacing runs `--spacing-2xs` … `--spacing-11xl`. `--radius-sm` is 6px and `--radius-md` is 10px.
+- Typography, gradient and shadow composites follow the Figma styles. `--typo-label` is medium. `--typo-overline` is 14px. Each elevation shadow is one layer, colored with `--color-shadow-*`.
+- `--border-default` uses `--color-border-primary`. `--border-strong` uses `--color-border-active`. `--transition-*` still points at the motion semantics.
+- Every token JSON entry carries a `$description`.
+
+### Added
+
+- `--color-bg-highlight`.
+
+## Earlier unreleased notes
 
 ### Added
 

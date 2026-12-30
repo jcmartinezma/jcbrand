@@ -1,79 +1,250 @@
 {
   "$schema": "../../schemas/dtcg-format.2025.10.json",
   "color": {
-    "$description": "Primitive color palette",
+    "$description": "Primitive color palette. Core holds color and opacity only.",
     "$type": "color",
     "gray": {
-      "$description": "Neutral ramp",
-      "50": { "$value": "#D1D1D1", "$description": "OKLCH 0.860 0.000 283" },
-      "100": { "$value": "#BCBCBC", "$description": "OKLCH 0.794 0.000 283" },
-      "200": { "$value": "#A7A7A7", "$description": "OKLCH 0.728 0.000 283" },
-      "300": { "$value": "#939393", "$description": "OKLCH 0.662 0.000 283" },
-      "400": { "$value": "#7F7F7F", "$description": "OKLCH 0.596 0.000 283" },
-      "500": { "$value": "#6C6C6C", "$description": "OKLCH 0.530 0.000 283" },
-      "600": { "$value": "#595959", "$description": "OKLCH 0.464 0.000 283" },
-      "700": { "$value": "#474747", "$description": "OKLCH 0.398 0.000 283" },
-      "800": { "$value": "#363636", "$description": "OKLCH 0.332 0.000 283" },
-      "900": { "$value": "#1F1F1F", "$description": "OKLCH 0.240 0.000 283" },
-      "950": { "$value": "#161616", "$description": "OKLCH 0.200 0.000 283" }
+      "50": {
+        "$value": "#E3E3E3",
+        "$description": "Step 50"
+      },
+      "100": {
+        "$value": "#C4C4C4",
+        "$description": "Step 100"
+      },
+      "200": {
+        "$value": "#A7A7A7",
+        "$description": "Step 200"
+      },
+      "300": {
+        "$value": "#939393",
+        "$description": "Step 300"
+      },
+      "400": {
+        "$value": "#7F7F7F",
+        "$description": "Step 400"
+      },
+      "500": {
+        "$value": "#6C6C6C",
+        "$description": "Step 500"
+      },
+      "600": {
+        "$value": "#4A4A4A",
+        "$description": "Step 600"
+      },
+      "700": {
+        "$value": "#363636",
+        "$description": "Step 700"
+      },
+      "800": {
+        "$value": "#262626",
+        "$description": "Step 800"
+      },
+      "900": {
+        "$value": "#1F1F1F",
+        "$description": "Step 900"
+      },
+      "950": {
+        "$value": "#161616",
+        "$description": "Step 950"
+      },
+      "$description": "Neutral ramp"
     },
-    "orange": {
-      "$description": "Orange ramp",
-      "50": { "$value": "#EDAD89", "$description": "OKLCH 0.800 0.090 51" },
-      "100": { "$value": "#E9935F", "$description": "OKLCH 0.740 0.124 51" },
-      "200": { "$value": "#E1782F", "$description": "OKLCH 0.680 0.155 51" },
-      "300": { "$value": "#CF6300", "$description": "OKLCH 0.620 0.162 51" },
-      "400": { "$value": "#B55500", "$description": "OKLCH 0.560 0.146 51" },
-      "500": { "$value": "#9B4800", "$description": "OKLCH 0.500 0.130 51" },
-      "600": { "$value": "#823C00", "$description": "OKLCH 0.440 0.115 51" },
-      "700": { "$value": "#6A2F00", "$description": "OKLCH 0.380 0.099 51" },
-      "800": { "$value": "#532300", "$description": "OKLCH 0.320 0.083 51" },
-      "900": { "$value": "#3D1800", "$description": "OKLCH 0.260 0.068 51" },
-      "950": { "$value": "#280D00", "$description": "OKLCH 0.200 0.052 51" }
+    "yellow": {
+      "50": {
+        "$value": "#FFE9CE",
+        "$description": "OKLCH 0.945 0.043 72.9"
+      },
+      "100": {
+        "$value": "#FFD6A3",
+        "$description": "OKLCH 0.900 0.080 72.9"
+      },
+      "200": {
+        "$value": "#FFC16D",
+        "$description": "OKLCH 0.850 0.124 72.9"
+      },
+      "300": {
+        "$value": "#FDAA1A",
+        "$description": "OKLCH 0.800 0.166 72.9"
+      },
+      "400": {
+        "$value": "#D58D00",
+        "$description": "OKLCH 0.700 0.149 72.9"
+      },
+      "500": {
+        "$value": "#AE7200",
+        "$description": "OKLCH 0.600 0.128 72.9"
+      },
+      "600": {
+        "$value": "#875800",
+        "$description": "OKLCH 0.500 0.107 72.9"
+      },
+      "700": {
+        "$value": "#633F00",
+        "$description": "OKLCH 0.400 0.085 72.9"
+      },
+      "800": {
+        "$value": "#412800",
+        "$description": "OKLCH 0.300 0.064 72.9"
+      },
+      "900": {
+        "$value": "#281600",
+        "$description": "OKLCH 0.220 0.047 72.9"
+      },
+      "950": {
+        "$value": "#160A00",
+        "$description": "OKLCH 0.160 0.034 72.9"
+      },
+      "$description": "Brand yellow ramp"
     },
     "green": {
-      "$description": "Green ramp",
-      "50": { "$value": "#CADA96", "$description": "OKLCH 0.860 0.090 119" },
-      "100": { "$value": "#B3C767", "$description": "OKLCH 0.794 0.124 119" },
-      "200": { "$value": "#9DB42E", "$description": "OKLCH 0.728 0.155 119" },
-      "300": { "$value": "#899F00", "$description": "OKLCH 0.662 0.156 119" },
-      "400": { "$value": "#778A00", "$description": "OKLCH 0.596 0.140 119" },
-      "500": { "$value": "#657500", "$description": "OKLCH 0.530 0.125 119" },
-      "600": { "$value": "#536100", "$description": "OKLCH 0.464 0.109 119" },
-      "700": { "$value": "#424E00", "$description": "OKLCH 0.398 0.094 119" },
-      "800": { "$value": "#323B00", "$description": "OKLCH 0.332 0.078 119" },
-      "900": { "$value": "#222900", "$description": "OKLCH 0.266 0.063 119" },
-      "950": { "$value": "#141900", "$description": "OKLCH 0.200 0.047 119" }
+      "50": {
+        "$value": "#CADA96",
+        "$description": "Step 50"
+      },
+      "100": {
+        "$value": "#B3C767",
+        "$description": "Step 100"
+      },
+      "200": {
+        "$value": "#9DB42E",
+        "$description": "Step 200"
+      },
+      "300": {
+        "$value": "#899F00",
+        "$description": "Step 300"
+      },
+      "400": {
+        "$value": "#778A00",
+        "$description": "Step 400"
+      },
+      "500": {
+        "$value": "#657500",
+        "$description": "Step 500"
+      },
+      "600": {
+        "$value": "#536100",
+        "$description": "Step 600"
+      },
+      "700": {
+        "$value": "#424E00",
+        "$description": "Step 700"
+      },
+      "800": {
+        "$value": "#323B00",
+        "$description": "Step 800"
+      },
+      "900": {
+        "$value": "#222900",
+        "$description": "Step 900"
+      },
+      "950": {
+        "$value": "#141900",
+        "$description": "Step 950"
+      },
+      "$description": "Green ramp"
     },
     "red": {
-      "$description": "Red ramp",
-      "50": { "$value": "#F2A7A4", "$description": "OKLCH 0.800 0.090 22" },
-      "100": { "$value": "#EF8A87", "$description": "OKLCH 0.740 0.124 22" },
-      "200": { "$value": "#E86C6C", "$description": "OKLCH 0.680 0.155 22" },
-      "300": { "$value": "#DD4E53", "$description": "OKLCH 0.620 0.179 22" },
-      "400": { "$value": "#CE2E3C", "$description": "OKLCH 0.560 0.195 22" },
-      "500": { "$value": "#BA0329", "$description": "OKLCH 0.500 0.200 22" },
-      "600": { "$value": "#9D0020", "$description": "OKLCH 0.440 0.177 22" },
-      "700": { "$value": "#810019", "$description": "OKLCH 0.380 0.153 22" },
-      "800": { "$value": "#650011", "$description": "OKLCH 0.320 0.129 22" },
-      "900": { "$value": "#4B000A", "$description": "OKLCH 0.260 0.105 22" },
-      "950": { "$value": "#320005", "$description": "OKLCH 0.200 0.081 22" }
+      "50": {
+        "$value": "#F2A7A4",
+        "$description": "Step 50"
+      },
+      "100": {
+        "$value": "#EF8A87",
+        "$description": "Step 100"
+      },
+      "200": {
+        "$value": "#E86C6C",
+        "$description": "Step 200"
+      },
+      "300": {
+        "$value": "#DD4E53",
+        "$description": "Step 300"
+      },
+      "400": {
+        "$value": "#CE2E3C",
+        "$description": "Step 400"
+      },
+      "500": {
+        "$value": "#BA0329",
+        "$description": "Step 500"
+      },
+      "600": {
+        "$value": "#9D0020",
+        "$description": "Step 600"
+      },
+      "700": {
+        "$value": "#810019",
+        "$description": "Step 700"
+      },
+      "800": {
+        "$value": "#650011",
+        "$description": "Step 800"
+      },
+      "900": {
+        "$value": "#4B000A",
+        "$description": "Step 900"
+      },
+      "950": {
+        "$value": "#320005",
+        "$description": "Step 950"
+      },
+      "$description": "Red ramp"
     },
     "blue": {
-      "$description": "Blue ramp",
-      "50": { "$value": "#8CC4F4", "$description": "OKLCH 0.800 0.090 245" },
-      "100": { "$value": "#61B2F4", "$description": "OKLCH 0.740 0.124 245" },
-      "200": { "$value": "#2D9FF0", "$description": "OKLCH 0.680 0.155 245" },
-      "300": { "$value": "#008CDD", "$description": "OKLCH 0.620 0.156 245" },
-      "400": { "$value": "#007AC1", "$description": "OKLCH 0.560 0.141 245" },
-      "500": { "$value": "#0068A5", "$description": "OKLCH 0.500 0.126 245" },
-      "600": { "$value": "#00578B", "$description": "OKLCH 0.440 0.111 245" },
-      "700": { "$value": "#004671", "$description": "OKLCH 0.380 0.096 245" },
-      "800": { "$value": "#003659", "$description": "OKLCH 0.320 0.081 245" },
-      "900": { "$value": "#002641", "$description": "OKLCH 0.260 0.065 245" },
-      "950": { "$value": "#00182B", "$description": "OKLCH 0.200 0.050 245" }
+      "50": {
+        "$value": "#8CC4F4",
+        "$description": "Step 50"
+      },
+      "100": {
+        "$value": "#61B2F4",
+        "$description": "Step 100"
+      },
+      "200": {
+        "$value": "#2D9FF0",
+        "$description": "Step 200"
+      },
+      "300": {
+        "$value": "#008CDD",
+        "$description": "Step 300"
+      },
+      "400": {
+        "$value": "#007AC1",
+        "$description": "Step 400"
+      },
+      "500": {
+        "$value": "#0068A5",
+        "$description": "Step 500"
+      },
+      "600": {
+        "$value": "#00578B",
+        "$description": "Step 600"
+      },
+      "700": {
+        "$value": "#004671",
+        "$description": "Step 700"
+      },
+      "800": {
+        "$value": "#003659",
+        "$description": "Step 800"
+      },
+      "900": {
+        "$value": "#002641",
+        "$description": "Step 900"
+      },
+      "950": {
+        "$value": "#00182B",
+        "$description": "Step 950"
+      },
+      "$description": "Blue ramp"
     },
-    "white": { "$value": "#FFFFFF" },
-    "black": { "$value": "#000000" }
+    "white": {
+      "$value": "#FFFFFF",
+      "$description": "White"
+    },
+    "black": {
+      "$value": "#000000",
+      "$description": "Black"
+    }
   }
 }

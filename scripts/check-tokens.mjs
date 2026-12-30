@@ -36,7 +36,8 @@ const flatten = (node, path = [], out = [], type = node.$type) => {
   for (const [k, v] of Object.entries(node)) {
     if (k.startsWith("$") || typeof v !== "object" || v === null) continue;
     if ("$value" in v) out.push({ path: [...path, k].join("."), tok: { ...v, $type: v.$type ?? type } });
-    else flatten(v, [...path, k], out, v.$type ?? type);
+    // A Figma role can be both a token and a group (color.bg.brand and color.bg.brand.hover).
+    flatten(v, [...path, k], out, v.$type ?? type);
   }
   return out;
 };

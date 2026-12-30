@@ -9,14 +9,7 @@ const ALIAS = /^\{([^}]+)\}$/;
 /** Output groups, in the order a bundle and the SCSS indexes should list them. */
 export const OUTPUTS = [
   { id: 'core/color', layer: 'core', name: 'color', test: (filePath) => ends(filePath, '/core/color.core.json') },
-  { id: 'core/typography', layer: 'core', name: 'typography', test: (filePath) => ends(filePath, '/core/typography.core.json') },
-  { id: 'core/spacing', layer: 'core', name: 'spacing', test: (filePath) => ends(filePath, '/core/spacing.core.json') },
-  { id: 'core/radius', layer: 'core', name: 'radius', test: (filePath) => ends(filePath, '/core/radius.core.json') },
-  { id: 'core/motion', layer: 'core', name: 'motion', test: (filePath) => ends(filePath, '/core/motion.core.json') },
-  { id: 'core/blur', layer: 'core', name: 'blur', test: (filePath) => ends(filePath, '/core/blur.core.json') },
   { id: 'core/opacity', layer: 'core', name: 'opacity', test: (filePath) => ends(filePath, '/core/opacity.core.json') },
-  { id: 'core/shadow', layer: 'core', name: 'shadow', test: (filePath) => ends(filePath, '/core/shadow.core.json') },
-  { id: 'core/border', layer: 'core', name: 'border', test: (filePath) => ends(filePath, '/core/border.core.json') },
   {
     id: 'semantic/color',
     layer: 'semantic',
@@ -29,6 +22,7 @@ export const OUTPUTS = [
   { id: 'semantic/motion', layer: 'semantic', name: 'motion', test: (filePath) => ends(filePath, '/semantic/motion.semantic.json') },
   { id: 'semantic/blur', layer: 'semantic', name: 'blur', test: (filePath) => ends(filePath, '/semantic/blur.semantic.json') },
   { id: 'semantic/border', layer: 'semantic', name: 'border', test: (filePath) => ends(filePath, '/semantic/border.semantic.json') },
+  { id: 'semantic/shadow', layer: 'semantic', name: 'shadow', test: (filePath) => ends(filePath, '/semantic/shadow.semantic.json') },
   { id: 'composite/typography', layer: 'composite', name: 'typography', test: (filePath) => ends(filePath, '/composite/typography.composite.json') },
   { id: 'composite/shadow', layer: 'composite', name: 'shadow', test: (filePath) => ends(filePath, '/composite/shadow.composite.json') },
   { id: 'composite/transition', layer: 'composite', name: 'transition', test: (filePath) => ends(filePath, '/composite/transition.composite.json') },

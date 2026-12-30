@@ -1,28 +1,30 @@
 {
   "$schema": "../../schemas/dtcg-format.2025.10.json",
   "blur": {
+    "$description": "Backdrop blur.",
     "$type": "dimension",
     "none": {
-      "$value": "{blur.0}"
+      "$value": "0px",
+      "$description": "No blur"
     },
     "sm": {
-      "$value": "{blur.200}",
+      "$value": "8px",
       "$description": "8px"
     },
     "md": {
-      "$value": "{blur.300}",
-      "$description": "16px default backdrop"
+      "$value": "16px",
+      "$description": "Default backdrop"
     },
     "lg": {
-      "$value": "{blur.400}",
+      "$value": "24px",
       "$description": "24px"
     },
     "xl": {
-      "$value": "{blur.500}",
+      "$value": "40px",
       "$description": "40px"
     },
     "2xl": {
-      "$value": "{blur.600}",
+      "$value": "64px",
       "$description": "64px"
     }
   }

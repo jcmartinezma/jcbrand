@@ -5,57 +5,56 @@ import { create } from "storybook/theming";
  * Values match reference/tokens.md (dark = :root, light = data-theme="light").
  */
 const dark = {
-  // --color-bg-surface-canvas / --color-gray-800
-  bgPrimary: "#141414",
-  // --color-bg-surface-raised / --color-gray-700
-  bgSecondary: "#242424",
-  // --color-bg-neutral-base-idle-strong / --color-gray-600
-  bgTertiary: "#4A4A4A",
-  // --color-bg-surface-raised / --color-gray-700 (subtle sidebar hover)
-  bgHover: "#242424",
-  // --color-bg-neutral-base-selected-default / --color-gray-400
-  // Storybook darkens colorSecondary by 0.18 for selected; this keeps white label contrast.
-  bgSelected: "#8A8A8A",
-  // --color-text-neutral-base-idle-strong / --color-gray-100
-  textPrimary: "#EFEFEF",
-  // --color-text-neutral-base-idle-default / --color-gray-400
-  textSecondary: "#8A8A8A",
-  // --color-text-neutral-base-hover-default / --color-gray-200
-  textSecondaryHover: "#D5D5D5",
-  // --color-border-neutral-base-idle-default / --color-gray-600
+  // --color-bg-canvas / --color-gray-950
+  bgPrimary: "#161616",
+  // --color-bg-raised / --color-gray-900
+  bgSecondary: "#1F1F1F",
+  // --color-gray-700
+  bgTertiary: "#363636",
+  // --color-bg-raised
+  bgHover: "#1F1F1F",
+  // --color-gray-400. Storybook darkens colorSecondary by 0.18 for selected.
+  bgSelected: "#7F7F7F",
+  // --color-text-primary
+  textPrimary: "#FFFFFF",
+  // --color-text-secondary / --color-gray-300
+  textSecondary: "#939393",
+  // --color-gray-50
+  textSecondaryHover: "#E3E3E3",
+  // --color-border-primary / --color-gray-600
   borderSecondary: "#4A4A4A",
-  // --color-border-neutral-base-idle-subtle / --color-gray-700
-  borderTertiary: "#242424",
-  // --color-text-action-base-idle-default / --color-green-400
-  accent: "#B4D249",
+  // --color-border-secondary / --color-gray-700
+  borderTertiary: "#363636",
+  // --color-text-brand / --color-yellow-300
+  accent: "#FDAA1A",
   // --radius-sm
-  radiusXs: 4,
+  radiusXs: 6,
 };
 
 const light = {
-  // --color-bg-surface-canvas / --color-white
-  bgPrimary: "#FFFFFF",
-  // --color-bg-surface-raised / --color-gray-100
-  bgSecondary: "#EFEFEF",
-  // --color-bg-neutral-base-idle-strong / --color-gray-200
-  bgTertiary: "#D5D5D5",
-  // --color-bg-neutral-base-hover-subtle / --color-gray-200
-  bgHover: "#D5D5D5",
-  // --color-bg-neutral-base-idle-strong / --color-gray-700 (selected used as-is in light)
-  bgSelected: "#242424",
-  // --color-text-neutral-base-idle-strong / --color-gray-700
-  textPrimary: "#242424",
-  // --color-text-neutral-base-idle-default / --color-gray-500
-  textSecondary: "#636363",
-  // --color-text-neutral-base-hover-default / --color-gray-400
-  textSecondaryHover: "#8A8A8A",
-  // --color-border-neutral-base-idle-default / --color-gray-300
-  borderSecondary: "#AAAAAA",
-  // --color-border-neutral-base-idle-subtle / --color-gray-200
-  borderTertiary: "#D5D5D5",
-  // --color-text-action-base-idle-default / --color-green-500
-  accent: "#A1BE2C",
-  radiusXs: 4,
+  // --color-bg-canvas / --color-gray-50
+  bgPrimary: "#E3E3E3",
+  // --color-bg-raised / --color-white
+  bgSecondary: "#FFFFFF",
+  // --color-gray-100
+  bgTertiary: "#C4C4C4",
+  // --color-gray-100
+  bgHover: "#C4C4C4",
+  // --color-bg-inverse / --color-gray-950
+  bgSelected: "#161616",
+  // --color-text-primary / --color-gray-950
+  textPrimary: "#161616",
+  // --color-text-secondary / --color-gray-600
+  textSecondary: "#4A4A4A",
+  // --color-gray-700
+  textSecondaryHover: "#363636",
+  // --color-border-primary / --color-gray-300
+  borderSecondary: "#939393",
+  // --color-border-secondary / --color-gray-200
+  borderTertiary: "#A7A7A7",
+  // --color-yellow-300. Light canvas fails contrast for yellow text; chrome uses the fill color as accent only.
+  accent: "#FDAA1A",
+  radiusXs: 6,
 };
 
 function buildTheme(palette, { base, brandImage }) {

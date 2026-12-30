@@ -80,31 +80,32 @@ export function contrastPairs() {
 }
 
 const PAGE_BACKGROUNDS = new Set([
-  "--color-bg-surface-canvas",
-  "--color-bg-surface-raised",
-  "--color-bg-neutral-base-idle-strong",
-  "--color-bg-neutral-base-selected-default",
-  "--color-bg-feedback-base-idle-default",
-  "--color-bg-feedback-base-idle-subtle",
-  "--color-bg-action-base-idle-default",
-  "--color-bg-action-error-idle-default",
+  "--color-bg-canvas",
+  "--color-bg-raised",
+  "--color-bg-brand",
+  "--color-bg-danger",
+  "--color-bg-error",
+  "--color-bg-success",
+  "--color-bg-info",
+  "--color-bg-inverse",
 ]);
 
 const FOREGROUNDS = new Set([
-  "--color-text-neutral-base-idle-strong",
-  "--color-text-neutral-base-idle-default",
-  "--color-text-neutral-base-hover-default",
-  "--color-text-neutral-base-idle-subtle",
-  "--color-text-action-base-idle-default",
-  "--color-text-feedback-error-idle-default",
-  "--color-text-action-base-idle-inverse",
-  "--color-icon-neutral-base-idle-strong",
-  "--color-icon-action-base-idle-default",
-  "--color-border-neutral-base-idle-strong",
-  "--color-border-neutral-base-idle-default",
-  "--color-border-neutral-base-idle-subtle",
-  "--color-border-action-base-idle-default",
-  "--color-border-action-error-idle-default",
+  "--color-text-primary",
+  "--color-text-secondary",
+  "--color-text-tertiary",
+  "--color-text-brand",
+  "--color-text-error",
+  "--color-text-on-brand",
+  "--color-text-on-danger",
+  "--color-text-on-inverse",
+  "--color-icon-primary",
+  "--color-icon-brand",
+  "--color-border-primary",
+  "--color-border-hover",
+  "--color-border-brand",
+  "--color-border-error",
+  "--color-outline",
 ]);
 
 // La página no lista cada combinación posible: solo pares de uso (texto, icono y borde
@@ -114,7 +115,7 @@ export function contrastFailures() {
     if (pair.pass || pair.ratio === 1 || !FOREGROUNDS.has(pair.foreground)) return false;
     const inverse = pair.foreground.includes("inverse") || pair.background.includes("inverse");
     if (inverse) return pair.foreground.includes("inverse") && pair.background.includes("inverse");
-    if (pair.role === "border" || pair.role === "icon") return pair.background === "--color-bg-surface-canvas";
+    if (pair.role === "border" || pair.role === "icon") return pair.background === "--color-bg-canvas";
     return PAGE_BACKGROUNDS.has(pair.background);
   });
 }

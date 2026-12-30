@@ -1,13 +1,13 @@
 # jcbrand
 
-**0.3.3**
+**0.4.0**
 
 Design system for the brand of José Carlos Martínez, [jcmartinez.net](https://jcmartinez.net). It includes **tokens** (a single CSS file generated from JSON with [Style Dictionary](https://styledictionary.com)), **fonts** (Rethink Sans and IBM Plex Mono) and a **Storybook** as a visual reference.
 
 ## Install
 
 ```bash
-npm install github:jcmartinezma/jcbrand#semver:^0.3.0
+npm install github:jcmartinezma/jcbrand#semver:^0.4.0
 ```
 
 ## Use
@@ -21,8 +21,8 @@ import brand from '@jcmartinezma/jcbrand/icons/icon-brand.svg';
 
 ```css
 .card {
-  background: var(--color-bg-surface-canvas);
-  color: var(--color-text-neutral-base-idle-strong);
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
 }
 ```
 

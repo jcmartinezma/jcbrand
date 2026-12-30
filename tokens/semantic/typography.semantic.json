@@ -1,134 +1,141 @@
 {
   "$schema": "../../schemas/dtcg-format.2025.10.json",
   "text": {
-    "$description": "Semantic type roles. Compose a style with face, size, weight, leading and letterSpacing, or use a typo composite.",
+    "$description": "Semantic type roles. Values come from Figma; they no longer alias a core type scale.",
     "face": {
       "$description": "Family roles.",
       "$type": "fontFamily",
       "display": {
-        "$value": "{font.family.font-1}, sans-serif",
-        "$description": "Headings and display."
+        "$value": "Rethink Sans",
+        "$description": "Headings and display"
       },
       "base": {
-        "$value": "{font.family.font-2}, sans-serif",
-        "$description": "UI and body."
+        "$value": "Rethink Sans",
+        "$description": "UI and body"
       },
       "mono": {
-        "$value": "{font.family.font-3}, monospace",
-        "$description": "Code, eyebrows and meta."
+        "$value": "IBM Plex Mono",
+        "$description": "Code, eyebrows and meta"
       }
     },
     "size": {
       "$description": "Sizes, smallest to largest.",
       "$type": "dimension",
       "xs": {
-        "$value": "{font.size.100}",
-        "$description": "12px captions"
+        "$value": "12px",
+        "$description": "Captions"
       },
       "sm": {
-        "$value": "{font.size.200}",
-        "$description": "14px controls and supporting text"
+        "$value": "14px",
+        "$description": "Controls and supporting text"
       },
       "md": {
-        "$value": "{font.size.300}",
-        "$description": "16px body"
+        "$value": "16px",
+        "$description": "Body"
       },
       "lg": {
-        "$value": "{font.size.400}",
-        "$description": "20px"
+        "$value": "20px",
+        "$description": "Large body"
       },
       "xl": {
-        "$value": "{font.size.500}",
-        "$description": "24px"
+        "$value": "24px",
+        "$description": "Minor heading"
       },
       "2xl": {
-        "$value": "{font.size.600}",
-        "$description": "32px"
+        "$value": "32px",
+        "$description": "Section title"
       },
       "3xl": {
-        "$value": "{font.size.700}",
-        "$description": "40px"
+        "$value": "40px",
+        "$description": "Title"
       },
       "4xl": {
-        "$value": "{font.size.800}",
-        "$description": "64px"
+        "$value": "64px",
+        "$description": "Display"
       },
       "5xl": {
-        "$value": "{font.size.900}",
-        "$description": "72px"
+        "$value": "72px",
+        "$description": "Large display"
       }
     },
     "weight": {
       "$description": "Weights.",
       "$type": "fontWeight",
       "light": {
-        "$value": "{font.weight.01}",
-        "$description": "300. Mono only."
+        "$value": 300,
+        "$description": "300. Mono only"
       },
       "normal": {
-        "$value": "{font.weight.02}",
+        "$value": 400,
         "$description": "400"
       },
       "medium": {
-        "$value": "{font.weight.03}",
+        "$value": 500,
         "$description": "500"
       },
       "semibold": {
-        "$value": "{font.weight.04}",
+        "$value": 600,
         "$description": "600"
       },
       "bold": {
-        "$value": "{font.weight.05}",
+        "$value": 700,
         "$description": "700"
       },
       "extrabold": {
-        "$value": "{font.weight.06}",
-        "$description": "800. Rethink Sans only."
+        "$value": 800,
+        "$description": "800. Rethink Sans only"
       }
     },
     "leading": {
-      "$description": "Line heights. xl is 30px and sits under the 32px size on purpose.",
+      "$description": "Line heights. lg is 30px and xl is 31px.",
       "$type": "dimension",
       "xs": {
-        "$value": "{font.height.100}"
+        "$value": "14px",
+        "$description": "With size xs"
       },
       "sm": {
-        "$value": "{font.height.200}"
+        "$value": "18px",
+        "$description": "With size sm"
       },
       "md": {
-        "$value": "{font.height.300}"
+        "$value": "21px",
+        "$description": "With size md"
       },
       "lg": {
-        "$value": "{font.height.500}"
+        "$value": "30px",
+        "$description": "30px line height"
       },
       "xl": {
-        "$value": "{font.height.400}"
+        "$value": "31px",
+        "$description": "With size xl"
       },
       "2xl": {
-        "$value": "{font.height.600}"
+        "$value": "44px",
+        "$description": "With size 2xl and 3xl"
       },
       "3xl": {
-        "$value": "{font.height.700}"
+        "$value": "76px",
+        "$description": "With size 4xl"
       }
     },
     "letterSpacing": {
       "$description": "Tracking.",
       "$type": "dimension",
       "xs": {
-        "$value": "{font.spacing.100}",
-        "$description": "Tight, -0.4px"
+        "$value": "-0.4px",
+        "$description": "Tight"
       },
       "sm": {
-        "$value": "{font.spacing.200}",
-        "$description": "Normal, 0px"
+        "$value": "0px",
+        "$description": "Normal"
       },
       "md": {
-        "$value": "{font.spacing.300}",
-        "$description": "Wide, 0.4px"
+        "$value": "0.4px",
+        "$description": "Wide"
       },
       "lg": {
-        "$value": "{font.spacing.400}",
-        "$description": "Wider, 0.8px"
+        "$value": "0.8px",
+        "$description": "Wider"
       }
     }
   }
