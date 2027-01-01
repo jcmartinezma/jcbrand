@@ -43,7 +43,8 @@ export function BrandDocsContainer({ children, context, ...props }) {
 
   return (
     <div className="jcbrand-docs" data-theme={theme}>
-      <DocsContainer context={context} theme={docsTheme} {...props}>
+      {/* Storybook forwards parameters.docs.theme in props; the live toolbar theme must win. */}
+      <DocsContainer context={context} {...props} theme={docsTheme}>
         {children}
       </DocsContainer>
     </div>

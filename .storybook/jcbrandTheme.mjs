@@ -20,7 +20,7 @@ const dark = {
   // --color-text-secondary / --color-gray-300
   textSecondary: "#939393",
   // --color-gray-50
-  textSecondaryHover: "#E3E3E3",
+  textSecondaryHover: "#F2F2F2",
   // --color-border-primary / --color-gray-600
   borderSecondary: "#4A4A4A",
   // --color-border-secondary / --color-gray-700
@@ -33,7 +33,7 @@ const dark = {
 
 const light = {
   // --color-bg-canvas / --color-gray-50
-  bgPrimary: "#E3E3E3",
+  bgPrimary: "#F2F2F2",
   // --color-bg-raised / --color-white
   bgSecondary: "#FFFFFF",
   // --color-gray-100

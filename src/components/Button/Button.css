@@ -15,6 +15,8 @@
 	letter-spacing: var(--text-letterSpacing-md);
 	text-decoration: none;
 	cursor: pointer;
+	position: relative;
+	--btn-focus-outset: calc(var(--border-width-md) + var(--border-width-sm));
 	transition:
 		background-color var(--transition-fast),
 		box-shadow var(--transition-fast),
@@ -48,8 +50,52 @@
 }
 
 .btn:focus-visible {
-	outline: var(--border-width-sm) solid var(--color-outline);
-	outline-offset: var(--border-width-md);
+	outline: none;
+}
+
+.btn:focus-visible::before,
+.btn:focus-visible::after {
+	content: "";
+	position: absolute;
+	inset: calc(-1 * var(--btn-focus-outset));
+	box-sizing: border-box;
+	border-radius: var(--radius-none);
+	pointer-events: none;
+}
+
+.btn:focus-visible::before {
+	border: var(--border-width-sm) solid var(--color-outline);
+}
+
+.btn:focus-visible::after {
+	background-image:
+		linear-gradient(var(--color-outline-detail), var(--color-outline-detail)),
+		linear-gradient(var(--color-outline-detail), var(--color-outline-detail)),
+		linear-gradient(var(--color-outline-detail), var(--color-outline-detail)),
+		linear-gradient(var(--color-outline-detail), var(--color-outline-detail)),
+		linear-gradient(var(--color-outline-detail), var(--color-outline-detail)),
+		linear-gradient(var(--color-outline-detail), var(--color-outline-detail)),
+		linear-gradient(var(--color-outline-detail), var(--color-outline-detail)),
+		linear-gradient(var(--color-outline-detail), var(--color-outline-detail));
+	background-repeat: no-repeat;
+	background-size:
+		var(--spacing-2xs) var(--border-width-sm),
+		var(--border-width-sm) var(--spacing-2xs),
+		var(--spacing-2xs) var(--border-width-sm),
+		var(--border-width-sm) var(--spacing-2xs),
+		var(--spacing-2xs) var(--border-width-sm),
+		var(--border-width-sm) var(--spacing-2xs),
+		var(--spacing-2xs) var(--border-width-sm),
+		var(--border-width-sm) var(--spacing-2xs);
+	background-position:
+		left top,
+		left top,
+		right top,
+		right top,
+		left bottom,
+		left bottom,
+		right bottom,
+		right bottom;
 }
 
 .btn--brand {

@@ -276,7 +276,7 @@
         "$value": "{color.gray.200}",
         "$description": "Illustration fill",
         "subtle": {
-          "$value": "{color.gray.400}",
+          "$value": "{color.gray.300}",
           "$description": "Subtle illustration fill"
         },
         "strong": {

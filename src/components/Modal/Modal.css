@@ -14,7 +14,7 @@
 	border: 0;
 	padding: 0;
 	margin: 0;
-	background: var(--color-bg-surface-overlay);
+	background: var(--color-bg-overlay);
 	backdrop-filter: blur(var(--blur-md));
 	-webkit-backdrop-filter: blur(var(--blur-md));
 	cursor: pointer;
@@ -23,31 +23,32 @@
 .modal__dialog {
 	position: relative;
 	z-index: 1;
+	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
 	align-items: stretch;
-	width: min(
-		100%,
-		calc(var(--spacing-5xl) + var(--spacing-xl) * 3 + var(--spacing-md))
-	);
+	width: min(100%, calc(var(--spacing-11xl) * 4 + var(--spacing-lg)));
 	max-height: min(100%, calc(100vh - var(--spacing-md) * 2));
 	overflow: auto;
-	background: var(--color-bg-surface-raised);
-	box-shadow: var(--shadow-lg);
-	color: var(--color-text-neutral-base-idle-strong);
+	background: var(--color-bg-raised);
+	border: var(--border-width-sm) solid var(--color-border-tertiary);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-xl);
+	color: var(--color-text-primary);
 	outline: none;
 }
 
 .modal__dialog:focus-visible {
 	outline: var(--border-width-sm) solid var(--color-outline);
-	outline-offset: 0;
+	outline-offset: var(--border-width-md);
 }
 
 .modal__close {
 	position: absolute;
-	top: var(--spacing-md);
-	right: var(--spacing-md);
+	top: var(--spacing-xl);
+	right: var(--spacing-xl);
 	z-index: 2;
+	--btn-icon: var(--color-icon-primary);
 }
 
 .modal__image {
@@ -57,7 +58,13 @@
 	flex-shrink: 0;
 	aspect-ratio: 620 / 292;
 	object-fit: cover;
-	background: var(--color-illustration-backdrop);
+	background-image: radial-gradient(
+		circle,
+		var(--color-illustration-fill-subtle) var(--border-width-sm),
+		transparent var(--border-width-sm)
+	);
+	background-size: var(--spacing-lg) var(--spacing-lg);
+	background-position: center;
 	overflow: hidden;
 	pointer-events: none;
 }
@@ -72,19 +79,22 @@
 	margin: 0;
 	font: var(--typo-body);
 	letter-spacing: var(--text-letterSpacing-sm);
-	color: var(--color-text-neutral-base-idle-default);
+	color: var(--color-text-secondary);
 }
 
 .modal__title {
 	margin: 0;
 	font: var(--typo-heading-2);
-	color: var(--color-text-neutral-base-idle-strong);
+	letter-spacing: var(--text-letterSpacing-xs);
+	color: var(--color-text-primary);
 }
 
 .modal__description {
 	margin: 0;
 	font: var(--typo-body);
-	color: var(--color-text-neutral-base-idle-strong);
+	letter-spacing: var(--text-letterSpacing-sm);
+	color: var(--color-text-primary);
+	white-space: pre-wrap;
 }
 
 .modal__body {
@@ -92,7 +102,8 @@
 	flex-direction: column;
 	gap: var(--spacing-md);
 	font: var(--typo-body);
-	color: var(--color-text-neutral-base-idle-strong);
+	letter-spacing: var(--text-letterSpacing-sm);
+	color: var(--color-text-primary);
 }
 
 .modal__body > :first-child {
@@ -107,21 +118,21 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: var(--spacing-xs);
+	gap: var(--spacing-sm);
 	margin: 0;
-	padding: var(--spacing-lg) 0 var(--spacing-sm);
+	padding: var(--spacing-sm) 0;
 	list-style: none;
 	flex-shrink: 0;
 }
 
 .modal__step {
 	display: block;
-	width: 6px;
-	height: 6px;
+	width: calc(var(--spacing-2xs) + var(--border-width-md));
+	height: calc(var(--spacing-2xs) + var(--border-width-md));
 	padding: 0;
 	border: 0;
 	border-radius: var(--radius-rounded);
-	background: var(--color-border-neutral-base-idle-default);
+	background: var(--color-icon-tertiary);
 	cursor: pointer;
 	transition:
 		width var(--transition-fast),
@@ -130,25 +141,33 @@
 }
 
 .modal__step[aria-current="step"] {
-	width: 17px;
-	border-radius: var(--radius-sm);
-	background: var(--color-border-neutral-base-idle-strong);
+	width: calc(var(--spacing-md) + var(--border-width-sm));
+	border-radius: var(--border-width-md);
+	background: var(--color-icon-primary);
 	cursor: default;
 }
 
 .modal__step:focus-visible {
 	outline: var(--border-width-sm) solid var(--color-outline);
-	outline-offset: 2px;
+	outline-offset: var(--border-width-md);
 }
 
-/* Feature (What's new): image → steps → content + actions start */
+/* What's new: illustration → steps → content + actions start */
+.modal--feature .modal__eyebrow {
+	color: var(--color-text-tertiary);
+}
+
+.modal--feature .modal__description {
+	color: var(--color-text-secondary);
+}
+
 .modal--feature .modal__panel {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: var(--spacing-lg);
+	gap: var(--spacing-2xl);
 	flex-shrink: 0;
-	padding: var(--spacing-md) var(--spacing-xl) var(--spacing-xl);
+	padding: var(--spacing-xl) var(--spacing-2xl) var(--spacing-2xl);
 }
 
 .modal--feature .modal__content {
@@ -174,7 +193,7 @@
 	align-items: flex-start;
 	gap: var(--spacing-xs);
 	flex-shrink: 0;
-	padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-md);
+	padding: var(--spacing-2xl) var(--spacing-2xl) var(--spacing-xl);
 }
 
 .modal--default .modal__main {

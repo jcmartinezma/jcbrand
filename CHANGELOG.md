@@ -15,6 +15,9 @@ A change that only touches the skill or the README does not need a new version.
 - `--border-default` uses `--color-border-primary`. `--border-strong` uses `--color-border-active`. `--transition-*` still points at the motion semantics.
 - Every token JSON entry carries a `$description`.
 - **Breaking:** Button roles are `brand`, `primary`, `secondary`, `tertiary` and `danger`. `ghost` is gone. Brand is the yellow fill, primary is the inverse fill, secondary is the outlined control, tertiary is the quiet control, and danger is the red fill. Default role is `brand`.
+- Storybook `Modal` follows the Figma Modal set. Default is the confirm layout. Feature is What's new, with the media band and step dots. The dialog uses `--color-bg-raised`, `--color-border-tertiary`, `--radius-md` and `--shadow-xl`. Close is the tertiary icon button. What's new SVGs paint with `--color-illustration-*`, so they follow the theme.
+- Light `--color-illustration-fill-subtle` is `{color.gray.300}`.
+- Core `--color-gray-50` is `#F2F2F2` (was `#E3E3E3`). Light canvas, highlight, tertiary border, inverse icon, illustration backdrop, and the dark inverse fill, active border, primary icon and illustration strong fill/line/text follow that step.
 
 ### Added
 

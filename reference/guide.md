@@ -253,26 +253,26 @@ Threshold (WCAG AA): text 4.5:1; border, icon and focus 3:1. A pair that does no
 
 | Foreground | On | Dark | Light |
 |---|---|---|---|
-| `--color-text-primary` | `--color-bg-canvas` | 18.10 yes | 14.10 yes |
+| `--color-text-primary` | `--color-bg-canvas` | 18.10 yes | 16.16 yes |
 | `--color-text-primary` | `--color-bg-raised` | 16.48 yes | 18.10 yes |
-| `--color-text-secondary` | `--color-bg-canvas` | 5.89 yes | 6.91 yes |
+| `--color-text-secondary` | `--color-bg-canvas` | 5.89 yes | 7.92 yes |
 | `--color-text-secondary` | `--color-bg-raised` | 5.37 yes | 8.86 yes |
-| `--color-text-tertiary` | `--color-bg-canvas` | 4.52 yes | 2.39 no |
-| `--color-text-brand` | `--color-bg-canvas` | 9.43 yes | 1.50 no |
+| `--color-text-tertiary` | `--color-bg-canvas` | 4.52 yes | 2.74 no |
+| `--color-text-brand` | `--color-bg-canvas` | 9.43 yes | 1.71 no |
 | `--color-text-brand` | `--color-bg-raised` | 8.59 yes | 1.92 no |
 | `--color-text-on-brand` | `--color-bg-brand` | 9.43 yes | 9.43 yes |
-| `--color-text-error` | `--color-bg-canvas` | 4.56 yes | 6.67 yes |
-| `--color-text-success` | `--color-bg-canvas` | 9.72 yes | 5.32 yes |
-| `--color-text-info` | `--color-bg-canvas` | 4.99 yes | 5.98 yes |
+| `--color-text-error` | `--color-bg-canvas` | 4.56 yes | 7.64 yes |
+| `--color-text-success` | `--color-bg-canvas` | 9.72 yes | 6.10 yes |
+| `--color-text-info` | `--color-bg-canvas` | 4.99 yes | 6.86 yes |
 | `--color-text-on-danger` | `--color-bg-danger` | 5.15 yes | 5.15 yes |
-| `--color-text-on-inverse` | `--color-bg-inverse` | 14.10 yes | 18.10 yes |
-| `--color-icon-primary` | `--color-bg-canvas` | 14.10 yes | 12.84 yes |
-| `--color-icon-brand` | `--color-bg-canvas` | 9.43 yes | 1.50 no |
-| `--color-border-hover` | `--color-bg-canvas` | 7.52 yes | 6.91 yes |
-| `--color-border-brand` | `--color-bg-canvas` | 9.43 yes | 1.50 no |
-| `--color-border-error` | `--color-bg-canvas` | 5.85 yes | 5.22 yes |
-| `--color-border-primary` | `--color-bg-canvas` | 2.04 no | 2.39 no |
-| `--color-outline` | `--color-bg-canvas` | 2.04 no | 1.36 no |
+| `--color-text-on-inverse` | `--color-bg-inverse` | 16.16 yes | 18.10 yes |
+| `--color-icon-primary` | `--color-bg-canvas` | 16.16 yes | 14.72 yes |
+| `--color-icon-brand` | `--color-bg-canvas` | 9.43 yes | 1.71 no |
+| `--color-border-hover` | `--color-bg-canvas` | 7.52 yes | 7.92 yes |
+| `--color-border-brand` | `--color-bg-canvas` | 9.43 yes | 1.71 no |
+| `--color-border-error` | `--color-bg-canvas` | 5.85 yes | 5.99 yes |
+| `--color-border-primary` | `--color-bg-canvas` | 2.04 no | 2.74 no |
+| `--color-outline` | `--color-bg-canvas` | 2.04 no | 1.56 no |
 
 What to do about the "no" rows:
 

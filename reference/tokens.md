@@ -85,7 +85,7 @@ Descriptions live on each token in the JSON.
 | `--color-illustration-fill` | `{color.gray.500}` | `{color.gray.200}` | Illustration fill |
 | `--color-illustration-fill-brand` | `{color.yellow.300}` | inherits | Brand illustration fill |
 | `--color-illustration-fill-strong` | `{color.gray.50}` | `{color.gray.600}` | Strong illustration fill |
-| `--color-illustration-fill-subtle` | `{color.gray.700}` | `{color.gray.400}` | Subtle illustration fill |
+| `--color-illustration-fill-subtle` | `{color.gray.700}` | `{color.gray.300}` | Subtle illustration fill |
 | `--color-illustration-line` | `{color.gray.300}` | inherits | Illustration line |
 | `--color-illustration-line-brand` | `{color.yellow.300}` | inherits | Brand illustration line |
 | `--color-illustration-line-strong` | `{color.gray.50}` | `{color.gray.700}` | Strong illustration line |
@@ -148,7 +148,7 @@ Descriptions live on each token in the JSON.
 | `--color-gray-200` | `#A7A7A7` | Step 200 |
 | `--color-gray-300` | `#939393` | Step 300 |
 | `--color-gray-400` | `#7F7F7F` | Step 400 |
-| `--color-gray-50` | `#E3E3E3` | Step 50 |
+| `--color-gray-50` | `#F2F2F2` | Step 50 |
 | `--color-gray-500` | `#6C6C6C` | Step 500 |
 | `--color-gray-600` | `#4A4A4A` | Step 600 |
 | `--color-gray-700` | `#363636` | Step 700 |

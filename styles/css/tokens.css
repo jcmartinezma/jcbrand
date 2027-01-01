@@ -22,7 +22,7 @@
   --color-gray-200: #A7A7A7;
   --color-gray-300: #939393;
   --color-gray-400: #7F7F7F;
-  --color-gray-50: #E3E3E3;
+  --color-gray-50: #F2F2F2;
   --color-gray-500: #6C6C6C;
   --color-gray-600: #4A4A4A;
   --color-gray-700: #363636;
@@ -237,7 +237,7 @@
   --color-illustration-backdrop: var(--color-gray-50);
   --color-illustration-fill: var(--color-gray-200);
   --color-illustration-fill-strong: var(--color-gray-600);
-  --color-illustration-fill-subtle: var(--color-gray-400);
+  --color-illustration-fill-subtle: var(--color-gray-300);
   --color-illustration-line-strong: var(--color-gray-700);
   --color-illustration-line-subtle: var(--color-gray-300);
   --color-illustration-text: var(--color-gray-900);

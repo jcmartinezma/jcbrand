@@ -93,6 +93,41 @@ body {
   border: var(--border-width-sm) solid var(--color-border-neutral-base-idle-subtle);
 }
 
+/*
+ * Canvas "Show code" always mounts Storybook's dark Source theme.
+ * Docs chrome already paints those panels with raised/light surfaces,
+ * so light mode needs token colors that keep contrast on that surface.
+ */
+[data-theme="light"] .sbdocs :is(.docblock-source, .docblock-source pre, .docblock-source code) {
+  background: var(--color-bg-raised) !important;
+  color: var(--color-text-primary) !important;
+}
+
+[data-theme="light"] .sbdocs .docblock-source button {
+  background: var(--color-bg-raised) !important;
+  color: var(--color-text-primary) !important;
+}
+
+[data-theme="light"] .sbdocs :is(.token.comment, .token.prolog, .token.doctype, .token.cdata) {
+  color: var(--color-text-secondary) !important;
+}
+
+[data-theme="light"] .sbdocs :is(.token.punctuation, .token.operator, .token.function, .token.plain, .token.namespace) {
+  color: var(--color-text-primary) !important;
+}
+
+[data-theme="light"] .sbdocs :is(.token.tag, .token.selector, .token.class-name, .token.deleted) {
+  color: var(--color-text-error) !important;
+}
+
+[data-theme="light"] .sbdocs :is(.token.attr-name, .token.property, .token.keyword, .token.atrule, .token.regex, .token.entity) {
+  color: var(--color-text-info) !important;
+}
+
+[data-theme="light"] .sbdocs :is(.token.attr-value, .token.string, .token.char, .token.number, .token.boolean, .token.constant, .token.symbol, .token.inserted, .token.url, .token.variable) {
+  color: var(--color-text-success) !important;
+}
+
 .sbdocs.sbdocs-content hr {
   border: none;
   border-top: var(--border-width-sm) solid var(--color-border-neutral-base-idle-subtle);

@@ -220,7 +220,7 @@ export function Modal({
 				{onClose && (
 					<Button
 						className="modal__close"
-						role="secondary"
+						role="tertiary"
 						iconOnly
 						icon="/icons/icon-close.svg"
 						aria-label={closeLabel}

@@ -3,19 +3,25 @@ import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
 import { Button } from "../Button";
 import { Modal } from "./index.js";
-import zIndexSvg from "./assets/Z-index.svg?raw";
+import zIndexSvg from "./assets/_Whatisnew - Z-index.svg?raw";
+import opacitySvg from "./assets/_Whatisnew - Opacity.svg?raw";
 
-/** Placeholder for Storybook. Replace with your asset per step. */
-const PLACEHOLDER_IMAGE =
-	"data:image/svg+xml," +
-	encodeURIComponent(
-		`<svg xmlns="http://www.w3.org/2000/svg" width="620" height="292" viewBox="0 0 620 292" fill="none">
-			<rect width="620" height="292" fill="#242424"/>
-			<rect x="213" y="133" width="99" height="91" stroke="#EFEFEF" stroke-width="1" fill="#2B2B2B"/>
-			<rect x="262" y="92" width="99" height="91" stroke="#EFEFEF" stroke-width="1" fill="#2B2B2B"/>
-			<rect x="312" y="46" width="99" height="91" stroke="#EFEFEF" stroke-width="1" fill="#2B2B2B"/>
-		</svg>`,
+const DEFAULT_DESCRIPTION =
+	"In a world where creativity knows no bounds, the possibilities are endless. Imagine a place where ideas flow like a river, and innovation is the heartbeat of progress. Here, every thought is a stepping stone towards something greater, and every challenge is an opportunity waiting to be seized.\n\nAs the sun rises on this vibrant landscape, the air buzzes with excitement. People from all walks of life come together, sharing their visions and dreams. Collaboration is the key that unlocks the door to success, and together, they forge a future filled with promise and potential.";
+
+/**
+ * Inlined so the illustration tokens follow the active theme.
+ * @param {string} svg
+ */
+function illustration(svg) {
+	return (
+		<div
+			className="modal__image"
+			aria-hidden="true"
+			dangerouslySetInnerHTML={{ __html: svg }}
+		/>
 	);
+}
 
 /**
  * @param {{ label?: string, children: (api: { open: boolean, setOpen: (open: boolean) => void }) => import("react").ReactNode }} props
@@ -25,7 +31,7 @@ function ModalTrigger({ label = "Open modal", children }) {
 
 	return (
 		<>
-			<Button role="primary" label={label} onClick={() => setOpen(true)} />
+			<Button label={label} onClick={() => setOpen(true)} />
 			{children({ open, setOpen })}
 		</>
 	);
@@ -37,6 +43,12 @@ const meta = {
 	component: Modal,
 	parameters: {
 		layout: "centered",
+		docs: {
+			description: {
+				component:
+					"Dialog from the JCBrand Modal set. Default is the confirm layout. Feature is the What's new layout, with a media band and step dots. The close control is a tertiary icon button. Escape and the scrim dismiss it, and focus stays inside while it is open.",
+			},
+		},
 	},
 	tags: ["autodocs"],
 	argTypes: {
@@ -44,6 +56,7 @@ const meta = {
 		variant: {
 			control: "select",
 			options: ["default", "feature"],
+			description: "Default matches Type=Default. Feature matches Type=Whatisnew.",
 		},
 		eyebrow: { control: "text" },
 		title: { control: "text" },
@@ -71,8 +84,7 @@ const meta = {
 		closeLabel: "Close",
 		eyebrow: "What's new",
 		title: "Title",
-		description:
-			"In a world where creativity knows no bounds, the possibilities are endless. Imagine a place where ideas flow like a river, and innovation is the heartbeat of progress.",
+		description: DEFAULT_DESCRIPTION,
 		image: "",
 		imageAlt: "",
 		video: "",
@@ -102,7 +114,7 @@ export const Default = {
 					actions={
 						<>
 							<Button
-								role="secondary"
+								role="tertiary"
 								label="Cancel"
 								onClick={() => setOpen(false)}
 							/>
@@ -124,9 +136,7 @@ export const Feature = {
 		variant: "feature",
 		eyebrow: "What's new",
 		title: "Z-index tokens",
-		description: "This is sample body copy for the feature modal.",
-		image: PLACEHOLDER_IMAGE,
-		imageAlt: "",
+		description: "Layers now follow a short scale, so stacked surfaces stay in order.",
 	},
 	render: (args) => (
 		<ModalTrigger label="See what's new">
@@ -134,6 +144,7 @@ export const Feature = {
 				<Modal
 					{...args}
 					open={open}
+					media={illustration(zIndexSvg)}
 					onClose={() => {
 						args.onClose?.();
 						setOpen(false);
@@ -173,7 +184,6 @@ export const OpenByDefault = {
 			<>
 				{!args.open && (
 					<Button
-						role="primary"
 						label="Reopen modal"
 						onClick={() => updateArgs({ open: true })}
 					/>
@@ -183,7 +193,7 @@ export const OpenByDefault = {
 					onClose={close}
 					actions={
 						<>
-							<Button role="secondary" label="Cancel" onClick={close} />
+							<Button role="tertiary" label="Cancel" onClick={close} />
 							<Button role="primary" label="Confirm" onClick={close} />
 						</>
 					}
@@ -197,35 +207,16 @@ const WHATS_NEW_STEPS = [
 	{
 		eyebrow: "What's new",
 		title: "Z-index tokens",
-		description: "This is sample body copy for the feature modal.",
+		description: "Layers now follow a short scale, so stacked surfaces stay in order.",
 		actionLabel: "Continue",
-		image: "",
-		video: "",
-		media: (
-			<div
-				className="modal__image"
-				aria-hidden="true"
-				dangerouslySetInnerHTML={{ __html: zIndexSvg }}
-			/>
-		),
+		media: illustration(zIndexSvg),
 	},
 	{
 		eyebrow: "What's new",
-		title: "Clearer shortcuts",
-		description:
-			"Frequent commands now live in one place, with short labels that are easy to scan.",
-		actionLabel: "Continue",
-		image: PLACEHOLDER_IMAGE,
-		video: "",
-	},
-	{
-		eyebrow: "What's new",
-		title: "Ready to go",
-		description:
-			"Close this tour whenever you like. You can always open it again from the menu.",
+		title: "Opacity scale",
+		description: "Transparency now steps from hidden to solid on the same scale.",
 		actionLabel: "Got it",
-		image: PLACEHOLDER_IMAGE,
-		video: "",
+		media: illustration(opacitySvg),
 	},
 ];
 
@@ -236,7 +227,7 @@ export const WhatsNew = {
 		docs: {
 			description: {
 				story:
-					"Multi-step feature tour using `variant=\"feature\"` with `step` / `stepCount` / `onStepChange`.",
+					"Multi-step feature tour using `variant=\"feature\"` with `step` / `stepCount` / `onStepChange`. Each step uses a What's new SVG whose fills, lines and labels follow `--color-illustration-*`.",
 			},
 		},
 	},
@@ -249,7 +240,6 @@ export const WhatsNew = {
 		return (
 			<>
 				<Button
-					role="primary"
 					label="What's new"
 					onClick={() => {
 						setStep(0);
@@ -260,9 +250,6 @@ export const WhatsNew = {
 					variant="feature"
 					open={open}
 					onClose={() => setOpen(false)}
-					image={current.image}
-					imageAlt=""
-					video={current.video}
 					media={current.media}
 					eyebrow={current.eyebrow}
 					title={current.title}

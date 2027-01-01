@@ -147,13 +147,13 @@ export const FocusRing = {
 	parameters: {
 		docs: {
 			description: {
-				story: "Keyboard focus draws the `--color-outline` ring outside the control.",
+				story: "Keyboard focus draws a square outline with corner marks outside the control.",
 			},
 		},
 	},
 	play: async ({ canvasElement }) => {
 		const button = canvasElement.querySelector("button");
-		button?.focus();
+		button?.focus({ focusVisible: true });
 	},
 };
 
