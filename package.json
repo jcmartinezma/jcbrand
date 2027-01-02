@@ -25,6 +25,7 @@
     "./components/LinkRow": "./src/components/LinkRow/index.js",
     "./components/Modal": "./src/components/Modal/index.js",
     "./components/Popover": "./src/components/Popover/index.js",
+    "./components/SegmentedControl": "./src/components/SegmentedControl/index.js",
     "./components/Snackbar": "./src/components/Snackbar/index.js",
     "./components/SystemCard": "./src/components/SystemCard/index.js",
     "./components/Toggle": "./src/components/Toggle/index.js",
