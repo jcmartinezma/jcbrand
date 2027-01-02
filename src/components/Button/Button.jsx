@@ -19,6 +19,10 @@ import "./Button.css";
  * @property {boolean} [disabled]
  * @property {string} [className]
  * @property {string} [aria-label]
+ * @property {string} [aria-haspopup]
+ * @property {boolean} [aria-expanded]
+ * @property {string} [aria-controls]
+ * @property {string} [id]
  * @property {import("react").MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>} [onClick]
  */
 
@@ -39,6 +43,10 @@ export function Button({
 	disabled = false,
 	className,
 	"aria-label": ariaLabel,
+	"aria-haspopup": ariaHasPopup,
+	"aria-expanded": ariaExpanded,
+	"aria-controls": ariaControls,
+	id,
 	onClick,
 }) {
 	const showLeading = !iconOnly && leadingIcon;
@@ -74,7 +82,11 @@ export function Button({
 				className={classes}
 				target={target}
 				rel={rel}
+				id={id}
 				aria-label={iconOnly ? accessibleLabel : undefined}
+				aria-haspopup={ariaHasPopup}
+				aria-expanded={ariaExpanded}
+				aria-controls={ariaControls}
 				aria-disabled={disabled ? true : undefined}
 				tabIndex={disabled ? -1 : undefined}
 				onClick={disabled ? undefined : onClick}
@@ -89,7 +101,11 @@ export function Button({
 			type={type}
 			className={classes}
 			disabled={disabled}
+			id={id}
 			aria-label={iconOnly ? accessibleLabel : undefined}
+			aria-haspopup={ariaHasPopup}
+			aria-expanded={ariaExpanded}
+			aria-controls={ariaControls}
 			onClick={onClick}
 		>
 			{content}
