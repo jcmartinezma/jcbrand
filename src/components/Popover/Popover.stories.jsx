@@ -15,23 +15,33 @@ const SWATCH_OPTIONS = [
 	{
 		value: "blue",
 		label: "Blue",
-		color: "var(--color-bg-data-base-idle-1)",
+		color: "var(--color-bg-data-1)",
 	},
 	{
 		value: "green",
 		label: "Green",
-		color: "var(--color-bg-data-base-idle-2)",
+		color: "var(--color-bg-data-2)",
 	},
 	{
 		value: "red",
 		label: "Red",
-		color: "var(--color-bg-data-base-idle-3)",
+		color: "var(--color-bg-data-3)",
 	},
 	{
 		value: "gray",
 		label: "Gray",
-		color: "var(--color-bg-data-base-idle-4)",
+		color: "var(--color-bg-data-4)",
 	},
+];
+
+const MANY_OPTIONS = [
+	"Open",
+	"Rename",
+	"Duplicate",
+	"Move",
+	"Export",
+	"Share",
+	"Archive",
 ];
 
 /** @type {import('@storybook/react-vite').Meta<typeof Popover>} */
@@ -40,6 +50,12 @@ const meta = {
 	component: Popover,
 	parameters: {
 		layout: "centered",
+		docs: {
+			description: {
+				component:
+					"Menu surface from the JCBrand Popover. The panel uses `--color-bg-raised`, `--color-border-tertiary`, `--radius-md` and `--shadow-xl`. Items are 36px rows in `--typo-body-small`. Hover and keyboard focus wash the row with `--color-bg-highlight`. Destructive actions use `--color-text-error`. A divider separates groups. The panel grows with the number of options.",
+			},
+		},
 	},
 	tags: ["autodocs"],
 	argTypes: {
@@ -87,9 +103,8 @@ function MenuExample(args) {
 			}
 		>
 			<PopoverItem label="Duplicate" onSelect={fn()} />
-			<PopoverItem label="Rename" onSelect={fn()} />
 			<PopoverDivider />
-			<PopoverItem label="Delete" tone="danger" onSelect={fn()} />
+			<PopoverItem label="Delete system" tone="danger" onSelect={fn()} />
 		</Popover>
 	);
 }
@@ -99,6 +114,118 @@ export const Menu = {
 		defaultOpen: true,
 	},
 	render: (args) => <MenuExample {...args} />,
+};
+
+/**
+ * @param {import("react").ComponentProps<typeof Popover>} args
+ */
+function ManyOptionsExample(args) {
+	return (
+		<Popover
+			{...args}
+			trigger={
+				<Button
+					role="primary"
+					iconOnly
+					label="More options"
+					icon="/icons/icon-more.svg"
+				/>
+			}
+		>
+			{MANY_OPTIONS.map((label) => (
+				<PopoverItem key={label} label={label} onSelect={fn()} />
+			))}
+			<PopoverDivider />
+			<PopoverItem label="Delete system" tone="danger" onSelect={fn()} />
+		</Popover>
+	);
+}
+
+export const ManyOptions = {
+	name: "Many options",
+	args: {
+		defaultOpen: true,
+		"aria-label": "System options",
+	},
+	render: (args) => <ManyOptionsExample {...args} />,
+};
+
+/**
+ * @param {import("react").ComponentProps<typeof Popover>} args
+ */
+function WithIconsExample(args) {
+	return (
+		<Popover
+			{...args}
+			trigger={
+				<Button
+					role="primary"
+					iconOnly
+					label="More options"
+					icon="/icons/icon-more.svg"
+				/>
+			}
+		>
+			<PopoverItem
+				label="Duplicate"
+				icon="/icons/icon-copy.svg"
+				onSelect={fn()}
+			/>
+			<PopoverItem label="Rename" icon="/icons/icon-edit.svg" onSelect={fn()} />
+			<PopoverDivider />
+			<PopoverItem
+				label="Delete system"
+				tone="danger"
+				icon="/icons/icon-trash.svg"
+				onSelect={fn()}
+			/>
+		</Popover>
+	);
+}
+
+export const WithIcons = {
+	name: "With icons",
+	args: {
+		defaultOpen: true,
+	},
+	render: (args) => <WithIconsExample {...args} />,
+};
+
+/**
+ * @param {import("react").ComponentProps<typeof Popover>} args
+ */
+function StatesExample(args) {
+	return (
+		<Popover
+			{...args}
+			trigger={
+				<Button
+					role="primary"
+					iconOnly
+					label="More options"
+					icon="/icons/icon-more.svg"
+				/>
+			}
+		>
+			<PopoverItem label="Duplicate" onSelect={fn()} />
+			<PopoverItem label="Rename" disabled onSelect={fn()} />
+			<PopoverDivider />
+			<PopoverItem label="Delete system" tone="danger" onSelect={fn()} />
+			<PopoverItem
+				label="Delete permanently"
+				tone="danger"
+				disabled
+				onSelect={fn()}
+			/>
+		</Popover>
+	);
+}
+
+export const States = {
+	args: {
+		defaultOpen: true,
+	},
+	render: (args) => <StatesExample {...args} />,
 };
 
 /**
@@ -165,7 +292,7 @@ export const SideTop = {
 	},
 	decorators: [
 		(Story) => (
-			<div style={{ paddingTop: "var(--spacing-2xl)" }}>
+			<div style={{ paddingTop: "var(--spacing-8xl)" }}>
 				<Story />
 			</div>
 		),

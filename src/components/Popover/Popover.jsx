@@ -161,6 +161,7 @@ export function Popover({
  * @typedef {object} PopoverItemProps
  * @property {string} label
  * @property {PopoverItemTone} [tone]
+ * @property {string} [icon]
  * @property {boolean} [disabled]
  * @property {boolean} [closeOnSelect]
  * @property {() => void} [onSelect]
@@ -174,6 +175,7 @@ export function Popover({
 export function PopoverItem({
 	label,
 	tone = "default",
+	icon,
 	disabled = false,
 	closeOnSelect = true,
 	onSelect,
@@ -203,7 +205,14 @@ export function PopoverItem({
 				if (closeOnSelect) ctx?.close();
 			}}
 		>
-			{label}
+			{icon ? (
+				<span
+					className="popover__item-icon"
+					style={{ "--popover-item-icon": `url(${icon})` }}
+					aria-hidden="true"
+				/>
+			) : null}
+			<span className="popover__item-label">{label}</span>
 		</button>
 	);
 }
