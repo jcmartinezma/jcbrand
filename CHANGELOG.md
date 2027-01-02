@@ -15,13 +15,20 @@ A change that only touches the skill or the README does not need a new version.
 - `--border-default` uses `--color-border-primary`. `--border-strong` uses `--color-border-active`. `--transition-*` still points at the motion semantics.
 - Every token JSON entry carries a `$description`.
 - **Breaking:** Button roles are `brand`, `primary`, `secondary`, `tertiary` and `danger`. `ghost` is gone. Brand is the yellow fill, primary is the inverse fill, secondary is the outlined control, tertiary is the quiet control, and danger is the red fill. Default role is `brand`.
+- **Breaking:** Badge statuses are `neutral`, `brand`, `success`, `error` and `info`. `tone`, `appearance` and `size` are gone. Neutral, success, error and info sit on `--color-bg-canvas` with a status border and matching text. Brand is the yellow fill with `--color-text-on-brand`. An optional leading icon is off by default.
 - Storybook `Modal` follows the Figma Modal set. Default is the confirm layout. Feature is What's new, with the media band and step dots. The dialog uses `--color-bg-raised`, `--color-border-tertiary`, `--radius-md` and `--shadow-xl`. Close is the tertiary icon button. What's new SVGs paint with `--color-illustration-*`, so they follow the theme.
 - Light `--color-illustration-fill-subtle` is `{color.gray.300}`.
+- Storybook `Popover` follows the Figma Popover. The panel uses `--color-bg-raised`, `--color-border-tertiary`, `--radius-md` and `--shadow-xl`, and grows with the number of options. Menu items are 36px rows in `--typo-body-small`, with an optional leading icon. Hover and keyboard focus use `--color-bg-highlight` and the square focus ring. Destructive items use `--color-text-error`. Dividers use `--color-border-tertiary`.
+- **Breaking:** Storybook `SystemCard` follows the Figma System Card. The card shows the color ramp and type specimen, name, status, version and date. Favorite and the overflow menu sit on the title row. The menu opens a `Popover`. The color accent rail is gone. Hover uses `--color-border-hover` and `--shadow-sm`. Keyboard focus uses the square outline with corner marks. Disabled and loading states are included. Loading skeleton blocks sweep a narrow shine mixed from `--color-text-primary` and `--color-bg-canvas`.
+- **Breaking:** Storybook `Snackbar` follows the Figma Snackbar set. Statuses are `neutral`, `success`, `warning`, `error` and `info`. The surface uses `--color-bg-raised`, `--color-border-secondary`, `--radius-md` and `--shadow-md`. Each status has its own icon. An optional description sits under the message. Close is the small tertiary icon button.
 - Core `--color-gray-50` is `#F2F2F2` (was `#E3E3E3`). Light canvas, highlight, tertiary border, inverse icon, illustration backdrop, and the dark inverse fill, active border, primary icon and illustration strong fill/line/text follow that step.
 
 ### Added
 
 - `--color-bg-highlight`.
+- Storybook `SegmentedControl` follows the Figma Segmented Control set. Sizes are small (32) and medium (40). The selected segment uses `--color-bg-inverse`, `--color-text-on-inverse` and `--shadow-xs`. An idle segment on hover or keyboard focus uses `--color-bg-canvas` and `--color-text-primary`. Keyboard focus draws the square outline with corner marks. Labels and the leading icon are optional.
+- Storybook `Input` follows the Figma Input set. The field is 32px tall on `--color-bg-raised`, with `--radius-sm` and `--typo-body-small`. Placeholder uses `--color-text-placeholder` and filled text uses `--color-text-primary`. Hover, focus, error and disabled change the border. The leading search icon and the `⌘K` shortcut are optional and on by default.
+- Storybook `CommandPalette` follows the Figma Command Palette set. The panel uses `--color-bg-raised`, `--color-border-tertiary`, `--radius-md` and `--shadow-xl`. The empty query shows grouped actions. A typed query shows matches under Results, or the empty state when nothing matches. The selected row uses `--color-bg-highlight` and a `--color-border-brand` rail.
 
 ## Earlier unreleased notes
 

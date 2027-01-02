@@ -29,7 +29,7 @@ npm install github:jcmartinezma/jcbrand#semver:^0.4.0
 
 - Always use `#semver:…` or `#v<version>`. Without `#`, npm installs `main`, which changes without a version. Check the latest tag in Releases to write the range.
 - Import in the global entry, in this order: fonts first, then tokens (use the recipe for the stack).
-- Components: `import { Button } from "@jcmartinezma/jcbrand/components/Button"` (same shape for Badge, LinkCard, LinkRow, Modal, Popover, Snackbar, SystemCard, Toggle). Icons: `@jcmartinezma/jcbrand/icons/<file>` and `@jcmartinezma/jcbrand/icons/social|stack/<file>`.
+- Components: `import { Button } from "@jcmartinezma/jcbrand/components/Button"` (same shape for Badge, CommandPalette, Input, LinkCard, LinkRow, Modal, Popover, SegmentedControl, Snackbar, SystemCard, Toggle). Icons: `@jcmartinezma/jcbrand/icons/<file>` and `@jcmartinezma/jcbrand/icons/social|stack/<file>`.
 - Dark theme is the default: do not set any attribute. Light is opt-in with `data-theme="light"` on `<html>`. Do not use `prefers-color-scheme`.
 - Update: `npm update @jcmartinezma/jcbrand` (within the range). For another version, change the range. Read the CHANGELOG: if it renamed or removed tokens, run the audit.
 
