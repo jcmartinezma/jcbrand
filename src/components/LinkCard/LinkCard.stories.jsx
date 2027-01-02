@@ -8,6 +8,12 @@ const meta = {
 	component: LinkCard,
 	parameters: {
 		layout: "centered",
+		docs: {
+			description: {
+				component:
+					"Project link from the JCBrand Link Card set. Title uses `--typo-body` and `--color-text-primary`. Description uses `--typo-body-small` and `--color-text-secondary`. The idle border is `--color-border-tertiary`; hover and keyboard focus use `--color-border-hover`.",
+			},
+		},
 	},
 	tags: ["autodocs"],
 	argTypes: {
@@ -35,7 +41,12 @@ const meta = {
 	},
 	decorators: [
 		(Story) => (
-			<div style={{ width: "min(100vw - 2rem, 20rem)" }}>
+			<div
+				style={{
+					width:
+						"min(100vw - 2rem, calc(var(--spacing-11xl) * 2 + var(--spacing-2xs)))",
+				}}
+			>
 				<Story />
 			</div>
 		),
@@ -45,6 +56,12 @@ const meta = {
 export default meta;
 
 export const Default = {};
+
+export const Hover = {
+	args: {
+		className: "link-card--hover",
+	},
+};
 
 export const ImageOnly = {
 	args: {
