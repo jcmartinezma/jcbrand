@@ -21,6 +21,7 @@
     "./styles/css/tokens.css": "./styles/css/tokens.css",
     "./components/Badge": "./src/components/Badge/index.js",
     "./components/Button": "./src/components/Button/index.js",
+    "./components/Input": "./src/components/Input/index.js",
     "./components/LinkCard": "./src/components/LinkCard/index.js",
     "./components/LinkRow": "./src/components/LinkRow/index.js",
     "./components/Modal": "./src/components/Modal/index.js",

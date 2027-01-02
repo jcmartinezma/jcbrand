@@ -1,0 +1,95 @@
+.input {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-xs);
+	width: 100%;
+	height: var(--spacing-2xl);
+	padding: 0 var(--spacing-sm);
+	border: var(--border-width-sm) solid var(--color-border-primary);
+	border-radius: var(--radius-sm);
+	background: var(--color-bg-raised);
+	transition: border-color var(--transition-fast);
+}
+
+.input:hover:not(.input--disabled):not(.input--error),
+.input--hover:not(.input--disabled):not(.input--error) {
+	border-color: var(--color-border-hover);
+}
+
+.input:focus-within:not(.input--disabled),
+.input--focus:not(.input--disabled) {
+	border-color: var(--color-border-brand);
+}
+
+.input--error:not(.input--disabled):not(:focus-within):not(.input--focus) {
+	border-color: var(--color-border-error);
+}
+
+.input--disabled {
+	border-color: var(--color-border-disabled);
+	cursor: not-allowed;
+}
+
+.input__icon {
+	display: block;
+	width: var(--spacing-md);
+	height: var(--spacing-md);
+	flex-shrink: 0;
+	background-color: var(--color-icon-primary);
+	mask: var(--input-icon-src) center / contain no-repeat;
+	-webkit-mask: var(--input-icon-src) center / contain no-repeat;
+}
+
+.input__control {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--color-text-primary);
+	font: var(--typo-body-small);
+	letter-spacing: var(--text-letterSpacing-sm);
+	outline: none;
+}
+
+.input__control::placeholder {
+	color: var(--color-text-placeholder);
+	opacity: 1;
+}
+
+.input__control:disabled {
+	color: var(--color-text-disabled);
+	cursor: not-allowed;
+}
+
+.input__control:disabled::placeholder {
+	color: var(--color-text-disabled);
+}
+
+.input__shortcut {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	min-width: var(--spacing-xl);
+	height: var(--spacing-xl);
+	padding: 0 var(--spacing-2xs);
+	border-radius: var(--radius-sm);
+	background: var(--color-bg-raised);
+	color: var(--color-text-secondary);
+	font: var(--typo-code);
+	letter-spacing: var(--text-letterSpacing-md);
+	white-space: nowrap;
+	pointer-events: none;
+	user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.input {
+		transition: none;
+	}
+}

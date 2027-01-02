@@ -1,0 +1,23 @@
+.input-story {
+	width: 232px;
+}
+
+.input-story--states {
+	width: auto;
+}
+
+.input-story__grid {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-xl);
+}
+
+.input-story__row {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: var(--spacing-xl);
+}
+
+.input-story__row .input {
+	width: 232px;
+}
