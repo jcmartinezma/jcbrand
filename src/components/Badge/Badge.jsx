@@ -1,39 +1,42 @@
 import "./Badge.css";
 
 /**
- * @typedef {"neutral" | "info" | "success" | "danger"} BadgeTone
- * @typedef {"subtle" | "solid"} BadgeAppearance
- * @typedef {"small" | "medium"} BadgeSize
+ * @typedef {"neutral" | "brand" | "success" | "error" | "info"} BadgeStatus
  *
  * @typedef {object} BadgeProps
- * @property {BadgeTone} [tone]
- * @property {BadgeAppearance} [appearance]
- * @property {BadgeSize} [size]
+ * @property {BadgeStatus} [status]
  * @property {string} label
+ * @property {boolean} [leadingIcon]
+ * @property {string} [icon]
  * @property {string} [className]
  */
 
 /**
- * Compact status or category label. Not interactive.
+ * Compact status label. Not interactive.
  *
  * @param {BadgeProps} props
  */
 export function Badge({
-	tone = "neutral",
-	appearance = "subtle",
-	size = "medium",
+	status = "neutral",
 	label,
+	leadingIcon = false,
+	icon = "/icons/icon-check.svg",
 	className,
 }) {
-	const classes = [
-		"badge",
-		`badge--${tone}`,
-		`badge--${appearance}`,
-		`badge--${size}`,
-		className,
-	]
+	const classes = ["badge", `badge--${status}`, className]
 		.filter(Boolean)
 		.join(" ");
 
-	return <span className={classes}>{label}</span>;
+	return (
+		<span className={classes}>
+			{leadingIcon ? (
+				<span
+					className="badge__icon"
+					style={{ "--badge-icon-src": `url(${icon})` }}
+					aria-hidden="true"
+				/>
+			) : null}
+			{label}
+		</span>
+	);
 }
