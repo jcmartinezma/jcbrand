@@ -1,28 +1,37 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import { Badge } from "../Badge";
+import { Button } from "../Button";
+import { Popover } from "../Popover";
+import "../Button/Button.css";
 import "./SystemCard.css";
 
 /**
- * @typedef {"neutral" | "info" | "success" | "danger"} SystemCardBadgeTone
- * @typedef {"subtle" | "solid"} SystemCardBadgeAppearance
+ * @typedef {"neutral" | "brand" | "success" | "error" | "info"} SystemCardBadgeStatus
+ * @typedef {"palette" | "empty"} SystemCardPreview
  *
  * @typedef {object} SystemCardProps
  * @property {string} [title]
- * @property {string} [eyebrow]
- * @property {import("react").ReactNode} [eyebrowIcon]
- * @property {string} [image]
- * @property {string} [imageAlt]
- * @property {import("react").ReactNode} [media]
- * @property {import("react").ReactNode} [mediaActions]
+ * @property {string[]} [palette]
+ * @property {SystemCardPreview} [preview]
+ * @property {string} [typeSpecimen]
+ * @property {string} [fonts]
+ * @property {string} [emptyLabel]
  * @property {string} [badge]
- * @property {SystemCardBadgeTone} [badgeTone]
- * @property {SystemCardBadgeAppearance} [badgeAppearance]
+ * @property {SystemCardBadgeStatus} [badgeStatus]
  * @property {string} [version]
  * @property {string} [timestamp]
- * @property {import("react").ReactNode} [meta]
- * @property {import("react").ReactNode} [actions]
- * @property {import("react").ReactNode} [children]
- * @property {string} [accent] CSS color for the left accent rail (omit or empty for none)
+ * @property {boolean} [favorite]
+ * @property {boolean} [defaultFavorite]
+ * @property {(favorite: boolean) => void} [onFavoriteChange]
+ * @property {boolean} [showFavorite]
+ * @property {boolean} [showMenu]
+ * @property {boolean} [showStatus]
+ * @property {boolean} [showVersion]
+ * @property {boolean} [showDate]
+ * @property {import("react").ReactNode} [menu]
+ * @property {boolean} [menuDefaultOpen]
+ * @property {boolean} [disabled]
+ * @property {boolean} [loading]
  * @property {string} [href]
  * @property {string} [target]
  * @property {string} [rel]
@@ -33,29 +42,35 @@ import "./SystemCard.css";
  */
 
 /**
- * System library card. Static by default; pass `href` or `onClick` to make it clickable.
- * Optional `accent` draws a color rail on the leading edge.
- * Nested controls (`mediaActions`, `actions`) stay interactive above the hit target.
+ * Summary card for a design system. The whole card opens the system.
+ * Favorite and the overflow menu stay interactive above the hit target.
+ * The overflow menu opens a Popover.
  *
  * @param {SystemCardProps} props
  */
 export function SystemCard({
 	title = "",
-	eyebrow = "",
-	eyebrowIcon,
-	image = "",
-	imageAlt = "",
-	media,
-	mediaActions,
+	palette = [],
+	preview,
+	typeSpecimen = "",
+	fonts = "",
+	emptyLabel = "No colors yet",
 	badge = "",
-	badgeTone = "neutral",
-	badgeAppearance = "subtle",
+	badgeStatus = "neutral",
 	version = "",
 	timestamp = "",
-	meta,
-	actions,
-	children,
-	accent = "",
+	favorite: favoriteProp,
+	defaultFavorite = false,
+	onFavoriteChange,
+	showFavorite = true,
+	showMenu = true,
+	showStatus = true,
+	showVersion = true,
+	showDate = true,
+	menu,
+	menuDefaultOpen = false,
+	disabled = false,
+	loading = false,
 	href,
 	target,
 	rel,
@@ -65,108 +80,183 @@ export function SystemCard({
 	"aria-label": ariaLabel,
 }) {
 	const titleId = useId();
-	const isLink = Boolean(href);
-	const isButton = !isLink && typeof onClick === "function";
+	const favoriteControlled = favoriteProp !== undefined;
+	const [uncontrolledFavorite, setUncontrolledFavorite] = useState(defaultFavorite);
+	const favorite = favoriteControlled ? Boolean(favoriteProp) : uncontrolledFavorite;
+	const isLink = Boolean(href) && !disabled && !loading;
+	const isButton = !isLink && typeof onClick === "function" && !disabled && !loading;
 	const isInteractive = isLink || isButton;
-	const hasAccent = Boolean(accent);
 	const resolvedTarget = target ?? (external && href ? "_blank" : undefined);
 	const resolvedRel =
 		rel ?? (resolvedTarget === "_blank" ? "noopener noreferrer" : undefined);
+	const resolvedPreview =
+		preview ?? (palette.length > 0 ? "palette" : "empty");
+	const showSpecimen = Boolean(typeSpecimen || fonts);
+	const showBadge = showStatus && Boolean(badge);
+	const showVersionText = showVersion && Boolean(version);
+	const showDateText = showDate && Boolean(timestamp);
+	const hasMeta = showBadge || showVersionText || showDateText;
+	const hasActions = !loading && ((showFavorite) || (showMenu && Boolean(menu)));
+	const hitLabel = ariaLabel || title || undefined;
 
 	const classes = [
 		"system-card",
 		isInteractive && "system-card--interactive",
-		hasAccent && "system-card--accent",
+		disabled && "system-card--disabled",
+		loading && "system-card--loading",
 		className,
 	]
 		.filter(Boolean)
 		.join(" ");
 
-	const hasMedia = Boolean(media || image || mediaActions);
-	const hasEyebrow = Boolean(eyebrow || eyebrowIcon);
-	const hasStatusMeta = Boolean(badge || version || timestamp);
-	const hasMeta = hasStatusMeta || Boolean(meta);
-	const hasBody = Boolean(hasEyebrow || title || hasMeta || actions || children);
+	/**
+	 * @param {import("react").MouseEvent<HTMLButtonElement>} event
+	 */
+	const toggleFavorite = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (disabled || loading) return;
+		const next = !favorite;
+		if (!favoriteControlled) setUncontrolledFavorite(next);
+		onFavoriteChange?.(next);
+	};
 
-	const mediaNode = hasMedia ? (
-		<div className="system-card__media">
-			{media
-				? media
-				: image
-					? (
-							<img
-								className="system-card__image"
-								src={image}
-								alt={imageAlt}
-							/>
-						)
-					: (
-							<div className="system-card__image system-card__image--empty" aria-hidden="true" />
-						)}
-			{mediaActions ? (
-				<div className="system-card__media-actions">{mediaActions}</div>
-			) : null}
+	const previewNode = loading ? (
+		<div className="system-card__preview" aria-hidden="true">
+			<div className="system-card__skeleton system-card__skeleton--palette" />
+			<div className="system-card__skeleton-type">
+				<div className="system-card__skeleton system-card__skeleton--specimen" />
+				<div className="system-card__skeleton system-card__skeleton--fonts" />
+			</div>
 		</div>
-	) : null;
-
-	const metaNode = hasMeta ? (
-		<div className="system-card__meta">
-			{badge ? (
-				<Badge
-					label={badge}
-					tone={badgeTone}
-					appearance={badgeAppearance}
-				/>
-			) : null}
-			{version ? <span className="system-card__meta-text">{version}</span> : null}
-			{timestamp ? <span className="system-card__meta-text">{timestamp}</span> : null}
-			{meta}
-		</div>
-	) : null;
-
-	const bodyNode = hasBody ? (
-		<div className="system-card__body">
-			{(hasEyebrow || title || children) && (
-				<div className="system-card__content">
-					{hasEyebrow ? (
-						<div className="system-card__eyebrow">
-							{eyebrowIcon ? (
-								<span className="system-card__eyebrow-icon" aria-hidden="true">
-									{eyebrowIcon}
-								</span>
-							) : null}
-							{eyebrow ? <span className="system-card__eyebrow-text">{eyebrow}</span> : null}
-						</div>
-					) : null}
-					{title ? (
-						<h3 id={titleId} className="system-card__title">
-							{title}
-						</h3>
-					) : null}
-					{children}
+	) : (
+		<div className="system-card__preview">
+			{resolvedPreview === "empty" ? (
+				<div className="system-card__palette system-card__palette--empty">
+					<span className="system-card__empty">{emptyLabel}</span>
+				</div>
+			) : (
+				<div className="system-card__palette" aria-hidden="true">
+					{palette.map((color, index) => (
+						<span
+							key={`${color}-${index}`}
+							className="system-card__swatch"
+							style={{ background: color }}
+						/>
+					))}
 				</div>
 			)}
-			{(hasMeta || actions) && (
-				<div className="system-card__footer">
-					{metaNode}
-					{actions ? <div className="system-card__actions">{actions}</div> : null}
+			{showSpecimen ? (
+				<div className="system-card__specimen">
+					{typeSpecimen ? (
+						<span className="system-card__specimen-mark">{typeSpecimen}</span>
+					) : null}
+					{fonts ? <span className="system-card__fonts">{fonts}</span> : null}
 				</div>
-			)}
+			) : null}
 		</div>
-	) : null;
+	);
 
-	const hitLabel = ariaLabel || title || undefined;
+	const identityNode = loading ? (
+		<div className="system-card__identity" aria-hidden="true">
+			<div className="system-card__header">
+				<div className="system-card__skeleton system-card__skeleton--title" />
+				<div className="system-card__skeleton-actions">
+					<div className="system-card__skeleton system-card__skeleton--action" />
+					<div className="system-card__skeleton system-card__skeleton--action" />
+				</div>
+			</div>
+			<div className="system-card__meta">
+				<div className="system-card__skeleton system-card__skeleton--status" />
+				<div className="system-card__skeleton system-card__skeleton--version" />
+				<div className="system-card__skeleton system-card__skeleton--date" />
+			</div>
+		</div>
+	) : (
+		<div className="system-card__identity">
+			<div className="system-card__header">
+				{title ? (
+					<h3 id={titleId} className="system-card__title">
+						{title}
+					</h3>
+				) : (
+					<span className="system-card__title" />
+				)}
+				{hasActions ? (
+					<div className="system-card__actions">
+						{showFavorite ? (
+							<button
+								type="button"
+								className={[
+									"btn",
+									"btn--tertiary",
+									"btn--small",
+									"btn--icon-only",
+									"system-card__favorite",
+									disabled && "btn--disabled",
+								]
+									.filter(Boolean)
+									.join(" ")}
+								aria-pressed={favorite}
+								aria-label={favorite ? "Remove from favourites" : "Favourite"}
+								disabled={disabled}
+								onClick={toggleFavorite}
+							>
+								<span
+									className="btn__icon"
+									style={{
+										"--btn-icon-src": favorite
+											? "url(/icons/icon-star-fill.svg)"
+											: "url(/icons/icon-star.svg)",
+									}}
+									aria-hidden="true"
+								/>
+							</button>
+						) : null}
+						{showMenu && menu ? (
+							<Popover
+								align="end"
+								defaultOpen={menuDefaultOpen}
+								aria-label="System options"
+								trigger={
+									<Button
+										role="tertiary"
+										size="small"
+										iconOnly
+										label="More options"
+										icon="/icons/icon-more.svg"
+										disabled={disabled}
+									/>
+								}
+							>
+								{menu}
+							</Popover>
+						) : null}
+					</div>
+				) : null}
+			</div>
+			{hasMeta ? (
+				<div className="system-card__meta">
+					{showBadge ? <Badge label={badge} status={badgeStatus} /> : null}
+					{showVersionText ? (
+						<span className="system-card__meta-text">{version}</span>
+					) : null}
+					{showDateText ? (
+						<span className="system-card__meta-text">{timestamp}</span>
+					) : null}
+				</div>
+			) : null}
+		</div>
+	);
 
 	return (
 		<article
 			className={classes}
-			aria-labelledby={title ? titleId : undefined}
-			style={
-				hasAccent
-					? { "--system-card-accent": accent }
-					: undefined
-			}
+			aria-labelledby={title && !loading ? titleId : undefined}
+			aria-busy={loading || undefined}
+			aria-disabled={disabled || undefined}
 		>
+			{loading ? <span className="system-card__sr">Loading</span> : null}
 			{isLink ? (
 				<a
 					className="system-card__hit"
@@ -186,8 +276,8 @@ export function SystemCard({
 					onClick={onClick}
 				/>
 			) : null}
-			{mediaNode}
-			{bodyNode}
+			{previewNode}
+			{identityNode}
 		</article>
 	);
 }

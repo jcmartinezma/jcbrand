@@ -1,55 +1,28 @@
-import { useState } from "react";
 import { fn } from "storybook/test";
-import { Button } from "../Button";
-import {
-	Popover,
-	PopoverDivider,
-	PopoverItem,
-	PopoverLabel,
-	PopoverSection,
-	PopoverSwatchGroup,
-} from "../Popover";
-import { Toggle } from "../Toggle";
+import { PopoverDivider, PopoverItem } from "../Popover";
 import { SystemCard } from "./index.js";
 
-const PREVIEW_IMAGE =
-	"data:image/svg+xml," +
-	encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" fill="none">
-  <rect width="640" height="400" fill="#2B2B2B"/>
-  <text x="320" y="200" text-anchor="middle" dominant-baseline="middle" fill="#EFEFEF" font-family="system-ui, sans-serif" font-size="28">Preview image</text>
-</svg>`);
-
-const SWATCH_OPTIONS = [
-	{ value: "none", label: "None", none: true },
-	{
-		value: "blue",
-		label: "Blue",
-		color: "var(--color-bg-data-base-idle-1)",
-	},
-	{
-		value: "green",
-		label: "Green",
-		color: "var(--color-bg-data-base-idle-2)",
-	},
-	{
-		value: "red",
-		label: "Red",
-		color: "var(--color-bg-data-base-idle-3)",
-	},
-	{
-		value: "gray",
-		label: "Gray",
-		color: "var(--color-bg-data-base-idle-4)",
-	},
+const PALETTE = [
+	"var(--color-white)",
+	"var(--color-gray-50)",
+	"var(--color-gray-100)",
+	"var(--color-gray-200)",
+	"var(--color-gray-300)",
+	"var(--color-gray-400)",
+	"var(--color-gray-500)",
+	"var(--color-gray-600)",
+	"var(--color-gray-700)",
+	"var(--color-gray-800)",
+	"var(--color-gray-900)",
 ];
 
-/**
- * @param {string} value
- */
-function accentFromSwatch(value) {
-	const option = SWATCH_OPTIONS.find((item) => item.value === value);
-	return option?.color ?? "";
-}
+const MENU = (
+	<>
+		<PopoverItem label="Duplicate" onSelect={fn()} />
+		<PopoverDivider />
+		<PopoverItem label="Delete system" tone="danger" onSelect={fn()} />
+	</>
+);
 
 /** @type {import('@storybook/react-vite').Meta<typeof SystemCard>} */
 const meta = {
@@ -57,33 +30,45 @@ const meta = {
 	component: SystemCard,
 	parameters: {
 		layout: "centered",
+		docs: {
+			description: {
+				component:
+					"Summary card for a design system. The preview shows the color ramp and type specimen, or an empty palette. The title uses `--typo-heading-4` and `--color-text-primary`. Status, version and date sit under the name. Favorite and the overflow menu stay above the card hit target. The menu opens a Popover. Hover uses `--color-border-hover` and `--shadow-sm`. Keyboard focus draws the square outline with corner marks. Loading replaces the card with skeleton blocks and a narrow shine.",
+			},
+		},
 	},
 	tags: ["autodocs"],
 	argTypes: {
 		title: { control: "text" },
-		eyebrow: { control: "text" },
-		image: { control: "text" },
-		imageAlt: { control: "text" },
-		badge: { control: "text" },
-		badgeTone: {
+		preview: {
 			control: "select",
-			options: ["neutral", "info", "success", "danger"],
+			options: ["palette", "empty"],
 		},
-		badgeAppearance: {
+		typeSpecimen: { control: "text" },
+		fonts: { control: "text" },
+		emptyLabel: { control: "text" },
+		badge: { control: "text" },
+		badgeStatus: {
 			control: "select",
-			options: ["subtle", "solid"],
+			options: ["neutral", "brand", "success", "error", "info"],
 		},
 		version: { control: "text" },
 		timestamp: { control: "text" },
-		accent: { control: "text" },
+		favorite: { control: "boolean" },
+		showFavorite: { control: "boolean" },
+		showMenu: { control: "boolean" },
+		showStatus: { control: "boolean" },
+		showVersion: { control: "boolean" },
+		showDate: { control: "boolean" },
+		disabled: { control: "boolean" },
+		loading: { control: "boolean" },
 		href: { control: "text" },
 		external: { control: "boolean" },
-		eyebrowIcon: { table: { disable: true } },
-		media: { table: { disable: true } },
-		mediaActions: { table: { disable: true } },
-		meta: { table: { disable: true } },
-		actions: { table: { disable: true } },
-		children: { table: { disable: true } },
+		palette: { table: { disable: true } },
+		menu: { table: { disable: true } },
+		menuDefaultOpen: { table: { disable: true } },
+		defaultFavorite: { table: { disable: true } },
+		onFavoriteChange: { table: { disable: true } },
 		onClick: { table: { disable: true } },
 		className: { table: { disable: true } },
 		target: { table: { disable: true } },
@@ -91,140 +76,108 @@ const meta = {
 		"aria-label": { table: { disable: true } },
 	},
 	args: {
-		title: "New system",
-		eyebrow: "Futura",
-		image: PREVIEW_IMAGE,
-		imageAlt: "System preview",
+		title: "Bravo",
+		palette: PALETTE,
+		preview: "palette",
+		typeSpecimen: "Ag",
+		fonts: "Domine, Asap, IBM Plex Mono",
 		badge: "Draft",
-		badgeTone: "neutral",
-		badgeAppearance: "subtle",
+		badgeStatus: "neutral",
 		version: "v0.1.0",
-		timestamp: "18 d ago",
-		accent: "",
-		href: "",
+		timestamp: "7 days ago",
+		showFavorite: true,
+		showMenu: true,
+		showStatus: true,
+		showVersion: true,
+		showDate: true,
+		disabled: false,
+		loading: false,
+		href: "#system",
 		external: false,
+		menu: MENU,
+		onFavoriteChange: fn(),
+		onClick: fn(),
 	},
+	decorators: [
+		(Story) => (
+			<div style={{ width: "min(100vw - 2rem, 360px)" }}>
+				<Story />
+			</div>
+		),
+	],
 };
 
 export default meta;
 
-/**
- * @param {import("react").ComponentProps<typeof SystemCard>} args
- */
-function SystemCardDemo(args) {
-	const [favourite, setFavourite] = useState(false);
-	const [color, setColor] = useState(() => {
-		if (!args.accent) return "none";
-		const match = SWATCH_OPTIONS.find((item) => item.color === args.accent);
-		return match?.value ?? "none";
-	});
-	const accent = accentFromSwatch(color) || args.accent;
+export const Default = {};
 
-	return (
-		<SystemCard
-			{...args}
-			accent={accent}
-			eyebrowIcon={<span style={{ font: "var(--typo-caption)" }}>Ag</span>}
-			mediaActions={
-				<Popover
-					align="end"
-					trigger={
-						<Button
-							role="primary"
-							size="small"
-							iconOnly
-							label="More options"
-							icon="/icons/icon-more.svg"
-						/>
-					}
-				>
-					<PopoverSection>
-						<PopoverLabel>Color</PopoverLabel>
-						<PopoverSwatchGroup
-							options={SWATCH_OPTIONS}
-							value={color}
-							onChange={setColor}
-						/>
-					</PopoverSection>
-					<PopoverDivider />
-					<PopoverItem label="Duplicate" onSelect={fn()} />
-					<PopoverItem label="Delete system" tone="danger" onSelect={fn()} />
-				</Popover>
-			}
-			actions={
-				<Toggle
-					appearance="icon"
-					pressed={favourite}
-					onPressedChange={setFavourite}
-					icon="/icons/icon-star.svg"
-					aria-label="Favourite"
-				/>
-			}
-		/>
-	);
-}
-
-export const Default = {
-	name: "Static",
-	render: (args) => <SystemCardDemo {...args} href={undefined} onClick={undefined} />,
+export const Hover = {
+	args: {
+		className: "system-card--hover",
+	},
 };
 
-export const WithAccent = {
+export const Focus = {
 	args: {
-		accent: "var(--color-bg-data-base-idle-1)",
+		className: "system-card--focus",
 	},
-	render: (args) => <SystemCardDemo {...args} href={undefined} onClick={undefined} />,
+	play: async ({ canvasElement }) => {
+		const hit = canvasElement.querySelector(".system-card__hit");
+		if (hit instanceof HTMLElement) hit.focus({ focusVisible: true });
+	},
+};
+
+export const Favorited = {
+	args: {
+		defaultFavorite: true,
+	},
+};
+
+export const Menu = {
+	args: {
+		menuDefaultOpen: true,
+	},
+	decorators: [
+		(Story) => (
+			<div
+				style={{
+					width: "min(100vw - 2rem, 360px)",
+					paddingBottom: "var(--spacing-8xl)",
+				}}
+			>
+				<Story />
+			</div>
+		),
+	],
+};
+
+export const Empty = {
+	args: {
+		title: "Untitled",
+		preview: "empty",
+		palette: [],
+		badge: "Draft",
+		version: "",
+		timestamp: "",
+	},
+};
+
+export const Disabled = {
+	args: {
+		disabled: true,
+		href: undefined,
+	},
+};
+
+export const Loading = {
+	args: {
+		loading: true,
+		href: undefined,
+	},
 };
 
 export const Clickable = {
 	args: {
 		href: "#system",
 	},
-	render: (args) => <SystemCardDemo {...args} />,
-};
-
-export const WithClickHandler = {
-	args: {
-		onClick: fn(),
-	},
-	render: (args) => (
-		<SystemCardDemo {...args} href={undefined} onClick={args.onClick} />
-	),
-};
-
-export const WithoutMediaActions = {
-	render: (args) => {
-		const [favourite, setFavourite] = useState(false);
-
-		return (
-			<SystemCard
-				{...args}
-				href={undefined}
-				eyebrowIcon={<span style={{ font: "var(--typo-caption)" }}>Ag</span>}
-				mediaActions={undefined}
-				actions={
-					<Toggle
-						appearance="icon"
-						pressed={favourite}
-						onPressedChange={setFavourite}
-						icon="/icons/icon-star.svg"
-						aria-label="Favourite"
-					/>
-				}
-			/>
-		);
-	},
-};
-
-export const StaticMinimal = {
-	args: {
-		title: "Untitled",
-		eyebrow: "",
-		image: "",
-		badge: "Draft",
-		version: "",
-		timestamp: "",
-		href: "",
-	},
-	render: (args) => <SystemCard {...args} href={undefined} />,
 };
