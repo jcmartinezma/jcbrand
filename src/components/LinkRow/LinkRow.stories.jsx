@@ -16,6 +16,12 @@ const meta = {
 	component: LinkRow,
 	parameters: {
 		layout: "centered",
+		docs: {
+			description: {
+				component:
+					"Social or project row from the JCBrand Link Row set. Medium uses a `--spacing-3xl` icon and an optional tag. Small uses a `--spacing-xl` icon. Title uses `--typo-body`, description uses `--typo-body-small`, and the tag uses `--typo-caption`. The idle rule is `--color-border-tertiary`; hover and keyboard focus shift the row and use `--color-border-hover`.",
+			},
+		},
 	},
 	tags: ["autodocs"],
 	argTypes: {
@@ -59,6 +65,12 @@ const meta = {
 export default meta;
 
 export const Medium = {};
+
+export const Hover = {
+	args: {
+		className: "link-row--hover",
+	},
+};
 
 export const Small = {
 	args: {
