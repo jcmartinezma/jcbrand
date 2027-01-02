@@ -75,7 +75,7 @@
         "$description": "Secondary border"
       },
       "tertiary": {
-        "$value": "{color.gray.50}",
+        "$value": "{color.gray.100}",
         "$description": "Quiet divider"
       },
       "hover": {

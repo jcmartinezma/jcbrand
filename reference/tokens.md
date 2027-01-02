@@ -54,7 +54,7 @@ Descriptions live on each token in the JSON.
 | `--color-border-primary` | `{color.gray.600}` | `{color.gray.300}` | Default border |
 | `--color-border-secondary` | `{color.gray.700}` | `{color.gray.200}` | Secondary border |
 | `--color-border-success` | `{color.green.400}` | `{color.green.100}` | Success border |
-| `--color-border-tertiary` | `{color.gray.800}` | `{color.gray.50}` | Quiet divider |
+| `--color-border-tertiary` | `{color.gray.800}` | `{color.gray.100}` | Quiet divider |
 | `--color-icon-brand` | `{color.yellow.300}` | inherits | Brand icon |
 | `--color-icon-data-1` | `{color.blue.300}` | `{color.blue.600}` | Data series 1 icon |
 | `--color-icon-data-2` | `{color.green.100}` | `{color.green.400}` | Data series 2 icon |
